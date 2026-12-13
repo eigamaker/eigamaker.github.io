@@ -981,3 +981,40 @@ body {
         transition: none;
     }
 }
+
+/* Carry the home palette into the questionnaire. */
+@font-face {
+    font-family: DM;
+    src: url(/assets/fonts/dm.ttf);
+    font-weight: 100 1000;
+    font-display: swap;
+}
+body {
+    background: #fffaf1;
+    color: #211f32;
+    font-family: DM, "Noto Sans CJK JP", sans-serif;
+}
+.container {
+    border: 2px solid #211f32;
+    box-shadow: 0 6px #211f32;
+}
+.progress-fill { background: #6943e8; }
+.progress-text { color: #5931cd; }
+.progress-text::before {
+    content: "";
+    display: inline-block;
+    width: 54px;
+    height: 46px;
+    background: url(/assets/img/friends.svg) center / contain no-repeat;
+    vertical-align: middle;
+    margin-inline-end: 10px;
+}
+.option-btn:focus-visible { outline: 3px solid #6943e8; outline-offset: 2px; }
+@media (max-width: 600px) {
+    body { padding: 12px; }
+    .container { padding: 18px 12px; }
+    .question-text { font-size: 1.12rem; }
+    .option-btn { padding: 12px; }
+    .nav-buttons { flex-wrap: wrap; }
+    .nav-buttons .nav-btn { padding: 9px; font-size: 13px; }
+}

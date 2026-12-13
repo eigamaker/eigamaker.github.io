@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profilecode - Discover Your Personality Type | Free MBTI & Enneagram Test</title>
-    <meta name="description" content="Take free personality tests including MBTI, 16 Personality Test, and Enneagram. Discover your type, strengths, weaknesses, careers, and relationships.">
+    <meta name="description" content="Take a free 40-question personality test. Meet 16 travel companions, compare everyday strengths and find one small experiment to try today.">
     <link rel="canonical" href="https://profilecode.codes/en/">
         <!-- hreflang -->
     <link rel="alternate" hreflang="en" href="https://profilecode.codes/en/" />
@@ -21,241 +21,11 @@
     <meta property="twitter:url" content="https://profilecode.codes/en/">
     <meta property="twitter:title" content="Profilecode - Discover Your Personality Type">
     <meta property="twitter:description" content="Free MBTI, 16 Personality Test, and Enneagram tests.">
-    
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f5f5f5;
-        }
-        .navbar {
-            background: white;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            padding: 15px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-        .nav-links a {
-            color: #333;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-        .nav-links a:hover {
-            color: #667eea;
-        }
-        .logo {
-            font-size: 1.5em;
-            font-weight: bold;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 80px 20px;
-            text-align: center;
-        }
-        .hero h1 {
-            font-size: 3em;
-            margin-bottom: 20px;
-        }
-        .hero p {
-            font-size: 1.3em;
-            margin-bottom: 40px;
-            opacity: 0.9;
-        }
-        .cta-button {
-            display: inline-block;
-            background: white;
-            color: #667eea;
-            padding: 18px 40px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-size: 1.2em;
-            font-weight: bold;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 60px 20px;
-        }
-        .section {
-            margin-bottom: 60px;
-        }
-        .section h2 {
-            font-size: 2.5em;
-            margin-bottom: 30px;
-            text-align: center;
-            color: #333;
-        }
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-        .card {
-            background: white;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-        }
-        .card h3 {
-            color: #667eea;
-            font-size: 1.5em;
-            margin-bottom: 15px;
-        }
-        .card p {
-            margin-bottom: 20px;
-            color: #666;
-        }
-        .card-link {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        .card-link:hover {
-            text-decoration: underline;
-        }
-        .footer {
-            background: #333;
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-        }
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        .footer-links a {
-            color: white;
-            text-decoration: none;
-        }
-        .footer-links a:hover {
-            text-decoration: underline;
-        }
-        .lang-switcher {
-            margin-top: 20px;
-        }
-        .lang-switcher a {
-            color: #ccc;
-            text-decoration: none;
-            margin: 0 10px;
-        }
-        .lang-switcher a:hover {
-            color: white;
-        }
-        @media (max-width: 768px) {
-            .nav-links {
-                flex-direction: column;
-                gap: 15px;
-            }
-            .hero h1 {
-                font-size: 2em;
-            }
-            .card-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* --- P4 refine layer: modern indigo/violet, glass hero, focus rings --- */
-        body { background: #f6f7fb; color: #16181f; }
-        .navbar {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(8px);
-            box-shadow: 0 1px 2px rgba(20,20,43,.06), 0 8px 24px rgba(20,20,43,.05);
-        }
-        .nav-links a:hover { color: #6a5cf0; }
-        .logo {
-            background: linear-gradient(135deg, #6a5cf0 0%, #7c3aed 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-        }
-        .hero {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, #6a5cf0 0%, #7c3aed 100%);
-        }
-        .hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 15% 20%, rgba(255,255,255,.16), transparent 45%),
-                radial-gradient(circle at 85% 80%, rgba(255,255,255,.12), transparent 50%);
-            pointer-events: none;
-        }
-        .hero > * { position: relative; z-index: 1; }
-        .cta-button {
-            border-radius: 999px;
-            color: #6a5cf0;
-            min-height: 48px;
-        }
-        .section h2 { color: #16181f; }
-        .card {
-            border: 1px solid #e4e6f0;
-            border-radius: 20px;
-            box-shadow: 0 1px 2px rgba(20,20,43,.06), 0 8px 24px rgba(20,20,43,.08);
-        }
-        .card:hover { border-color: #a78bfa; }
-        .card h3, .card-link { color: #6a5cf0; }
-        a:focus-visible, button:focus-visible {
-            outline: 3px solid #22d3ee;
-            outline-offset: 2px;
-            border-radius: 8px;
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                transition-duration: 0.001ms !important;
-                animation-duration: 0.001ms !important;
-            }
-            .card:hover, .cta-button:hover { transform: none !important; }
-        }
-    </style>
   <!-- pc:head v1 -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#667eea">
-  <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <meta name="theme-color" content="#fffaf1">
   <meta property="og:image" content="https://profilecode.codes/assets/img/og/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -263,78 +33,131 @@
   <meta name="twitter:image" content="https://profilecode.codes/assets/img/og/og-default.png">
   <script src="/assets/js/analytics.js"></script>
   <!-- /pc:head -->
+  <link rel="stylesheet" href="/assets/css/home.css">
+  <script defer src="/assets/js/home.js"></script>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">Profilecode</div>
-            <ul class="nav-links">
-                <li><a href="/en/">Home</a></li>
-                <li><a href="/en/mbti/">MBTI</a></li>
-                <li><a href="/en/16-personality-test/">16 Personality Test</a></li>
-                <li><a href="/en/enneagram/">Enneagram</a></li>
-                <li><a href="/contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-    
-    <section class="hero">
-        <h1>Discover Your Personality Type</h1>
-        <p>Take free personality tests and gain deep insights into yourself</p>
-        <a href="/test.html?lang=en" class="cta-button">Start Free Test</a>
-    </section>
-    
-    <div class="container">
-        <section class="section">
-            <h2>Our Personality Tests</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <h3>MBTI Test</h3>
-                    <p>Discover your Myers-Briggs Type Indicator (MBTI) personality type. Explore all 16 types including INTJ, ENFP, INFJ, and more.</p>
-                    <a href="/en/mbti/" class="card-link">Learn More →</a>
-                </div>
-                <div class="card">
-                    <h3>16 Personality Test</h3>
-                    <p>Take our comprehensive 16 personality test based on MBTI. Get detailed results about your strengths, weaknesses, careers, and relationships.</p>
-                    <a href="/en/16-personality-test/" class="card-link">Take Test →</a>
-                </div>
-                <div class="card">
-                    <h3>Enneagram Test</h3>
-                    <p>Discover your Enneagram type (1-9) and understand your core motivations, fears, and growth paths.</p>
-                    <a href="/en/enneagram/" class="card-link">Learn More →</a>
-                </div>
-            </div>
-        </section>
-        
-        <section class="section">
-            <h2>Why Profilecode?</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <h3>Free & Comprehensive</h3>
-                    <p>All our personality tests are completely free. No registration required. Get detailed results instantly.</p>
-                </div>
-                <div class="card">
-                    <h3>Science-Based</h3>
-                    <p>Our tests are based on established personality frameworks like MBTI and Enneagram, used by millions worldwide.</p>
-                </div>
-                <div class="card">
-                    <h3>Detailed Insights</h3>
-                    <p>Get comprehensive analysis including strengths, weaknesses, career matches, relationship insights, and growth tips.</p>
-                </div>
-            </div>
-        </section>
+<header>
+  <a class="brand" href="/en/"><i aria-hidden="true"></i>Profilecode</a>
+  <nav>
+    <a href="#types">Personality types</a>
+    <a href="/en/mbti/">MBTI</a>
+    <a href="/en/enneagram/">Enneagram</a>
+  </nav>
+  <a class="language" href="/ja/">日本語</a>
+  <a class="mini" href="/test.html?lang=en">Take the test ↗</a>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="label">Free personality test</div>
+      <h1>Meet your<br><em>inner self.</em></h1>
+      <p>When you plan a trip, what comes first — the place or the people? Explore the strengths behind your everyday choices in 40 questions.</p>
+      <a class="start" href="/test.html?lang=en">Find my type <span>→</span></a>
+      <small>40 questions　·　5 minutes　·　No sign-up</small>
     </div>
-    
-    <footer class="footer">
-        <div class="footer-links">
-            <a href="/en/mbti/">MBTI</a>
-            <a href="/en/16-personality-test/">16 Personality Test</a>
-            <a href="/en/enneagram/">Enneagram</a>
-            <a href="/privacy-policy.html">Privacy Policy</a>
-            <a href="/eula.html">EULA</a>
-            <a href="/contact">Contact</a>
-        </div>
-        <div class="lang-switcher">
+    <div class="art">
+      <object data="/assets/img/friends.svg" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
+      <button class="cast"><span>↝ Surprise me</span></button>
+    </div>
+  </section>
+  <section id="types">
+    <div class="heading">
+      <h2>Explore the 16 types</h2>
+      <button id="prev" aria-label="Previous types">←</button>
+      <button id="next" aria-label="Next types">→</button>
+    </div>
+    <p class="intro">Picture a trip with friends. Which line sounds like you? Open a card for the rest of the story and a small experiment to try at home.</p>
+    <div class="deck">
+      <a href="/en/mbti/enfp/">
+        <img src="/assets/img/characters/mbti-enfp.svg" alt="" width="130" height="130">
+        <strong>ENFP</strong><b>“What if we shot a movie here?”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/intj/">
+        <img src="/assets/img/characters/mbti-intj.svg" alt="" width="130" height="130">
+        <strong>INTJ</strong><b>“Let’s work back from sunset.”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/isfp/">
+        <img src="/assets/img/characters/mbti-isfp.svg" alt="" width="130" height="130">
+        <strong>ISFP</strong><b>“Can we stay for this light?”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/estj/">
+        <img src="/assets/img/characters/mbti-estj.svg" alt="" width="130" height="130">
+        <strong>ESTJ</strong><b>“I’ll get tickets. Seats?”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/infp/">
+        <img src="/assets/img/characters/mbti-infp.svg" alt="" width="130" height="130">
+        <strong>INFP</strong><b>“A postcard to my future self?”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/entp/">
+        <img src="/assets/img/characters/mbti-entp.svg" alt="" width="130" height="130">
+        <strong>ENTP</strong><b>“What if we flip the map?”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/istj/">
+        <img src="/assets/img/characters/mbti-istj.svg" alt="" width="130" height="130">
+        <strong>ISTJ</strong><b>“Last train’s earlier on Saturdays.”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/esfp/">
+        <img src="/assets/img/characters/mbti-esfp.svg" alt="" width="130" height="130">
+        <strong>ESFP</strong><b>“I know this song!”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/enfj/">
+        <img src="/assets/img/characters/mbti-enfj.svg" alt="" width="130" height="130">
+        <strong>ENFJ</strong><b>“Tell them about the stars!”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/intp/">
+        <img src="/assets/img/characters/mbti-intp.svg" alt="" width="130" height="130">
+        <strong>INTP</strong><b>“Why does the line bend here?”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/isfj/">
+        <img src="/assets/img/characters/mbti-isfj.svg" alt="" width="130" height="130">
+        <strong>ISFJ</strong><b>“I found that tea you liked.”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/estp/">
+        <img src="/assets/img/characters/mbti-estp.svg" alt="" width="130" height="130">
+        <strong>ESTP</strong><b>“Could we catch that ferry?”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/infj/">
+        <img src="/assets/img/characters/mbti-infj.svg" alt="" width="130" height="130">
+        <strong>INFJ</strong><b>“Would a break feel good?”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/entj/">
+        <img src="/assets/img/characters/mbti-entj.svg" alt="" width="130" height="130">
+        <strong>ENTJ</strong><b>“What can we skip for the island?”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/istp/">
+        <img src="/assets/img/characters/mbti-istp.svg" alt="" width="130" height="130">
+        <strong>ISTP</strong><b>“Can I see that wheel?”</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/en/mbti/esfj/">
+        <img src="/assets/img/characters/mbti-esfj.svg" alt="" width="130" height="130">
+        <strong>ESFJ</strong><b>“Let’s find a table for everyone.”</b><span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <a href="/en/16-personality-test/">How the test works ↗</a>
+  </section>
+  <section class="detour">
+    <div class="label">A quick detour · Just for fun</div>
+    <h2>You reach the beach. It pours.</h2>
+    <p>What’s your first move? Pick a response, then compare notes with a friend.</p>
+    <details><summary>Find shelter first</summary><p>You’ve given everyone a dry spot to regroup. How would it feel if someone did that for you?</p></details>
+    <details><summary>Look for a rainy-day photo</summary><p>A sea of umbrellas, a city upside down in a puddle. What would you call the photo you never planned to take?</p></details>
+    <details><summary>Ask what everyone wants</summary><p>Half the group wants a nap. The rest want a walk in the rain. If splitting up is an option, which would you choose?</p></details>
+    <p>Your answer might change with your mood or your travel companions. When you read your result, notice both what fits and what surprises you.</p>
+    <a class="start" href="/test.html?lang=en">Take the full test <span>→</span></a>
+  </section>
+</main>
+<footer>
+  <div><b>Profilecode</b>
+    <a href="/en/mbti/">MBTI</a>
+    <a href="/en/enneagram/">Enneagram</a>
+    <a href="/privacy-policy.html">Privacy</a>
+    <a href="/eula.html">Terms</a>
+    <a href="/contact.html">Contact</a>
+    <a href="https://apps.apple.com/jp/app/profilecode-codes/id6747016000">App Store</a>
+    <a href="https://play.google.com/store/apps/details?id=com.profilecode.profilecode">Google Play</a>
+  </div>
+  <div class="lang-switcher">
             <a href="/en/">English</a>
             <a href="/ja/">日本語</a>
             <a href="/ko/">한국어</a>
@@ -349,8 +172,6 @@
             <a href="/hi/">हिन्दी</a>
             <a href="/ar/">العربية</a>
         </div>
-        <p style="margin-top: 20px; color: #999;">© 2024 Profilecode. All rights reserved.</p>
-    </footer>
+</footer>
 </body>
 </html>
-

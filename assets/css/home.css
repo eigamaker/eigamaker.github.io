@@ -1,0 +1,89 @@
+@font-face{font-family:DM;src:url(/assets/fonts/dm.ttf);font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#211f32;--purple:#6943e8;--paper:#fffaf1;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:550 16px DM,"Noto Sans CJK JP",sans-serif}
+header,section,footer{width:min(1160px,89%);margin:auto}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:0;padding:0}
+a:hover{color:var(--purple)}
+:focus-visible{outline:3px dashed var(--purple);outline-offset:3px}
+header,nav,.brand,.start,.heading,footer div,.label{display:flex;align-items:center}
+header{height:92px;gap:26px;border-bottom:1px solid #211f3226;font-weight:700}
+.brand{font-size:27px;letter-spacing:-1.5px;gap:12px}
+i{width:16px;height:16px;margin:9px;background:var(--purple);border-radius:50%;box-shadow:0 -10px var(--purple),0 10px var(--purple),10px 0 var(--purple),-10px 0 var(--purple);transform:rotate(22deg)}
+i:after{content:"";display:block;background:var(--paper);width:9px;height:9px;border-radius:50%;margin:3.5px}
+nav{margin:auto;gap:36px}
+.language{font-size:14px}
+.mini,.start{border-radius:50px;background:var(--ink);color:white;padding:13px 23px}
+.mini:hover,.start:hover{background:#4932ac;color:white;transform:translateY(-3px)}
+.hero{display:grid;grid-template-columns:47% 53%;align-items:center;padding:58px 0 72px}
+.label{color:var(--purple);text-transform:uppercase;letter-spacing:2px;font-size:13px;font-weight:850;gap:9px}
+.label:before{content:"✳︎";font-size:24px;line-height:1}
+h1{font-size:clamp(62px,7.65vw,102px);font-weight:900;line-height:.99;letter-spacing:-.055em;margin:25px 0 36px}
+em{font-style:normal;color:var(--purple);position:relative;white-space:nowrap}
+em:after{content:"";position:absolute;left:1%;bottom:-.07em;width:96%;height:.1em;border-top:.055em solid #ff9751;border-radius:50%;transform:rotate(-2deg)}
+:lang(ja) h1{font-size:min(5.6vw,74px);line-height:1.26;letter-spacing:-.055em}
+p{max-width:450px;color:#5c5869;font-size:19px;line-height:1.6;margin:0 0 30px}
+:lang(ja) p{font-size:17px;line-height:1.95}
+.start{width:fit-content;font-size:20px;font-weight:750;background:var(--purple);gap:30px;padding:18px 30px;box-shadow:0 4px var(--ink);border:2px solid var(--ink)}
+.start span{font-size:28px;line-height:1}
+small{display:block;margin-top:21px;color:#595466}
+.art{position:relative;aspect-ratio:6/5;width:100%;border-radius:40%}
+object{display:block;width:100%;pointer-events:none;animation:drift 5s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(-8px) rotate(1deg)}}
+.art:hover object{filter:drop-shadow(0 7px 0 #211f3214)}
+#types{border-top:1px solid #211f3226;padding:48px 0 68px}
+.heading{gap:10px}
+h2{font-size:clamp(28px,3.6vw,48px);letter-spacing:-.05em;margin:0 auto 0 0;font-weight:850}
+.heading button{border:1.5px solid;width:46px;height:46px;border-radius:50%;font-size:23px}
+.heading button:hover{color:white;background:var(--ink)}
+.deck{display:flex;gap:18px;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:32px 0}
+.deck a{position:relative;flex:0 0 calc((100% - 54px)/4);background:#ffdcec;border:2px solid transparent;padding:26px 0;text-align:center;border-radius:26px;scroll-snap-align:start}
+.deck a:nth-child(4n+2){background:#ded6ff}
+.deck a:nth-child(4n+3){background:#c1efdf}
+.deck a:nth-child(4n){background:#ffe699}
+.deck strong{display:block;font-size:32px;letter-spacing:-1px}
+.deck span{position:absolute;right:18px;top:12px;font-size:25px}
+.deck a:hover,.deck a:focus{border-color:var(--ink);color:var(--ink);outline-offset:-5px}
+.deck a:is(:hover,:focus) img{transform:rotate(-9deg) scale(1.12)}
+.deck img{mix-blend-mode:multiply;max-width:84%;height:auto}
+a,img,button{transition:transform .25s,background-color .25s}
+footer{border-top:1px solid #211f3226;padding:40px 0;font-size:14px}
+footer div{gap:18px;flex-wrap:wrap;margin-bottom:28px}
+footer b{font-size:21px;margin-right:auto}
+@media(max-width:950px){
+ nav{display:none}.brand{margin-right:auto}.deck a{flex-basis:calc((100% - 36px)/3)}
+}
+@media(max-width:740px){
+ header{height:72px;gap:12px;width:92%}.brand{font-size:21px;gap:4px}i{transform:scale(.78) rotate(22deg)}
+ .mini{padding:10px 12px;font-size:13px}.language{font-size:12px}
+ .hero{grid-template-columns:100%;text-align:center;padding:42px 0 28px;gap:22px}
+ .label{justify-content:center;font-size:11px}
+ h1{font-size:min(15vw,82px);margin:18px 0 27px}
+ :lang(ja) h1{font-size:min(10.7vw,60px)}
+ p,:lang(ja) p{font-size:15px;margin:0 auto 23px;line-height:1.7}
+ .start{margin:auto;font-size:17px;padding:13px 26px}
+ .art{max-width:400px;margin:auto}
+ #types{padding:30px 0}.heading button{width:36px;height:36px;font-size:19px}
+ .deck{gap:10px;padding:20px 0}.deck a{flex-basis:calc(50% - 5px);font-size:13px;padding-top:32px}
+ .deck span{top:4px;right:14px}.deck strong{font-size:26px}
+}
+@media(max-width:380px){.mini{display:none}h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}object{animation:none}*{transition:none}
+ .deck a:is(:hover,:focus) img,.start:hover,.mini:hover{transform:none}
+}
+.cast{position:absolute;inset:0 0 -18px;display:flex;align-items:end;justify-content:center;border-radius:42%}
+.cast span{background:white;border:1.5px solid;border-radius:30px;padding:7px 18px;font-weight:700;font-size:14px;transform:rotate(-4deg);box-shadow:0 3px var(--ink)}
+.cast:hover span{background:#ffce39}
+@media(max-width:740px){.hero{padding-bottom:55px}}
+#types .intro,.detour p{max-width:44em;margin:18px 0 0;font-size:16px}
+.deck b{display:block;padding:6px 12px;line-height:1.65;text-wrap:balance}
+.detour{border-top:1px solid #211f3226;padding:50px 0 70px}
+.detour h2{margin-top:16px}
+.detour>p{margin:22px 0}
+.detour details{max-width:760px;background:white;border:1px solid #211f3240;border-radius:18px;margin-bottom:12px}
+.detour summary{padding:18px 22px;cursor:pointer;font-weight:750}
+.detour details[open]{background:#eee8ff;border-color:var(--purple)}
+.detour details p{padding:0 22px 22px;margin:0}
+.detour summary:hover{color:var(--purple)}

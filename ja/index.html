@@ -4,328 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profilecode - あなたのプロフィールを診断</title>
-    <meta name="description" content="Profilecodeは、あなたの性格を診断し、より深い自己理解を提供します。MBTI診断や16タイプ性格診断（16 Personality Test）を利用できます。">
+    <meta name="description" content="無料の性格診断と16タイプ図鑑。友だちとの旅を描いた16のエピソードから、自分の強みや人との違いを探そう。全40問、約5分。">
     <link rel="canonical" href="https://profilecode.codes/ja/">
     
     <!-- hreflang -->
     <link rel="alternate" hreflang="ja" href="https://profilecode.codes/ja/" />
     <link rel="alternate" hreflang="en" href="https://profilecode.codes/en/" />
     <link rel="alternate" hreflang="x-default" href="https://profilecode.codes/en/" />
-    
-    <!-- i18n scripts -->
-    <script src="/js/translations.js"></script>
-    <script src="/js/i18n.js"></script>
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .container {
-            max-width: 800px;
-            width: 100%;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            padding: 60px 40px;
-            text-align: center;
-            position: relative;
-        }
-        h1 {
-            font-size: 3em;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .subtitle {
-            font-size: 1.3em;
-            color: #666;
-            margin-bottom: 40px;
-        }
-        .description {
-            font-size: 1.1em;
-            color: #555;
-            margin-bottom: 50px;
-            line-height: 1.8;
-        }
-        .buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
-        }
-        .btn {
-            display: inline-block;
-            padding: 15px 30px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-size: 1.1em;
-            font-weight: bold;
-            transition: transform 0.2s, box-shadow 0.2s;
-            cursor: pointer;
-        }
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-        .btn-secondary {
-            background: #f0f0f0;
-            color: #333;
-        }
-        .store-badges {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
-        .store-badge {
-            height: 60px;
-            transition: transform 0.2s;
-        }
-        .store-badge:hover {
-            transform: scale(1.05);
-        }
-        .features {
-            margin-top: 60px;
-            text-align: left;
-        }
-        .features h2 {
-            text-align: center;
-            margin-bottom: 30px;
-            color: #333;
-        }
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
-        }
-        .feature {
-            padding: 20px;
-            background: #f9f9f9;
-            border-radius: 10px;
-            display: block;
-            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-        }
-        .feature:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            background: #f0f0f0;
-        }
-        .feature h3 {
-            margin-bottom: 10px;
-            color: #667eea;
-        }
-        .footer {
-            margin-top: 60px;
-            padding-top: 30px;
-            border-top: 1px solid #eee;
-            font-size: 0.9em;
-            color: #666;
-        }
-        .footer a {
-            color: #667eea;
-            text-decoration: none;
-            margin: 0 10px;
-        }
-        .footer a:hover {
-            text-decoration: underline;
-        }
-        .lang-switcher {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            max-width: 300px;
-            justify-content: flex-end;
-        }
-        .lang-btn {
-            padding: 8px 12px;
-            border: 2px solid #667eea;
-            border-radius: 5px;
-            background: white;
-            color: #667eea;
-            font-size: 0.85em;
-            cursor: pointer;
-            transition: all 0.3s;
-            white-space: nowrap;
-        }
-        .lang-btn:hover {
-            background: #f8f9ff;
-            transform: translateY(-1px);
-        }
-        .lang-btn.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-color: transparent;
-        }
-        .lang-btn-more {
-            padding: 8px 12px;
-            border: 2px solid #ccc;
-            border-radius: 5px;
-            background: white;
-            color: #666;
-            font-size: 0.85em;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .lang-btn-more:hover {
-            background: #f5f5f5;
-            border-color: #667eea;
-            color: #667eea;
-        }
-        .lang-dropdown {
-            position: absolute;
-            top: 100%;
-            right: 0;
-            margin-top: 8px;
-            background: white;
-            border: 2px solid #667eea;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            padding: 8px;
-            display: none;
-            flex-direction: column;
-            gap: 4px;
-            min-width: 180px;
-            max-height: 300px;
-            overflow-y: auto;
-            z-index: 1000;
-        }
-        .lang-dropdown.show {
-            display: flex;
-        }
-        .lang-dropdown .lang-btn {
-            width: 100%;
-            text-align: left;
-            border: none;
-            border-radius: 4px;
-            padding: 10px 12px;
-            font-size: 0.9em;
-        }
-        @media (max-width: 768px) {
-            body { padding: 10px; }
-            .container { padding: 30px 20px; border-radius: 15px; }
-            h1 { font-size: 2em; margin-bottom: 15px; }
-            .subtitle { font-size: 1.1em; margin-bottom: 30px; }
-            .description { font-size: 1em; margin-bottom: 30px; line-height: 1.6; }
-            .buttons { flex-direction: column; gap: 15px; }
-            .btn { width: 100%; padding: 18px 30px; font-size: 1em; min-height: 48px; }
-            .store-badges { flex-direction: column; align-items: center; gap: 15px; }
-            .store-badge { height: 50px; }
-            .feature-grid { grid-template-columns: 1fr; gap: 20px; }
-            .lang-switcher {
-                position: relative;
-                top: auto;
-                right: auto;
-                justify-content: center;
-                margin-bottom: 20px;
-                max-width: 100%;
-            }
-            .lang-btn { padding: 10px 14px; font-size: 0.85em; min-height: 44px; }
-            .lang-dropdown {
-                position: fixed;
-                bottom: 20px;
-                left: 50%;
-                transform: translateX(-50%);
-                right: auto;
-                max-width: calc(100% - 40px);
-                max-height: 50vh;
-            }
-            .footer { margin-top: 40px; padding-top: 20px; font-size: 0.85em; text-align: center; }
-            .footer a { display: block; margin: 10px 0; }
-        }
-
-        /* --- P4 refine layer: modern indigo/violet, glass card, focus rings --- */
-        body {
-            background:
-                radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.16), transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(255, 255, 255, 0.12), transparent 50%),
-                linear-gradient(135deg, #6a5cf0 0%, #7c3aed 100%);
-        }
-        .container {
-            background: rgba(255, 255, 255, 0.98);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            border-radius: 24px;
-            box-shadow: 0 12px 32px rgba(20, 20, 43, 0.14), 0 24px 60px rgba(20, 20, 43, 0.18);
-        }
-        h1 {
-            background: linear-gradient(135deg, #6a5cf0 0%, #7c3aed 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-        }
-        .btn {
-            border-radius: 999px;
-            min-height: 48px;
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #6a5cf0 0%, #7c3aed 100%);
-        }
-        .feature {
-            background: #f7f7fd;
-            border: 1px solid #e4e6f0;
-            border-radius: 16px;
-        }
-        .feature:hover {
-            border-color: #a78bfa;
-        }
-        .feature h3 { color: #6a5cf0; }
-        .lang-btn, .lang-btn-more { border-radius: 999px; }
-        .lang-btn { border-color: #6a5cf0; color: #6a5cf0; }
-        .lang-btn.active,
-        .lang-dropdown .lang-btn.active {
-            background: linear-gradient(135deg, #6a5cf0 0%, #7c3aed 100%);
-        }
-        .lang-dropdown { border-color: #6a5cf0; }
-        .footer a, .feature h3 { color: #6a5cf0; }
-        a:focus-visible, button:focus-visible {
-            outline: 3px solid #22d3ee;
-            outline-offset: 2px;
-            border-radius: 8px;
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                transition-duration: 0.001ms !important;
-                animation-duration: 0.001ms !important;
-            }
-            .btn:hover, .feature:hover, .store-badge:hover, .lang-btn:hover {
-                transform: none !important;
-            }
-        }
-    </style>
   <!-- pc:head v1 -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#667eea">
-  <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <meta name="theme-color" content="#fffaf1">
   <meta property="og:image" content="https://profilecode.codes/assets/img/og/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -333,146 +23,145 @@
   <meta name="twitter:image" content="https://profilecode.codes/assets/img/og/og-default.png">
   <script src="/assets/js/analytics.js"></script>
   <!-- /pc:head -->
+  <link rel="stylesheet" href="/assets/css/home.css">
+  <script defer src="/assets/js/home.js"></script>
 </head>
 <body>
-    <div class="container">
-        <div class="lang-switcher">
-            <button class="lang-btn" onclick="window.location.href='/ja/'">日本語</button>
-            <button class="lang-btn" onclick="window.location.href='/en/'">English</button>
-            <div style="position: relative;">
-                <button class="lang-btn-more" onclick="toggleLangDropdown()" aria-label="More languages">
-                    <span>🌐</span><span>More</span>
-                </button>
-                <div class="lang-dropdown" id="langDropdown">
-                    <button class="lang-btn" onclick="switchLanguage('ar')">العربية</button>
-                    <button class="lang-btn" onclick="switchLanguage('de')">Deutsch</button>
-                    <button class="lang-btn" onclick="switchLanguage('es')">Español</button>
-                    <button class="lang-btn" onclick="switchLanguage('fr')">Français</button>
-                    <button class="lang-btn" onclick="switchLanguage('hi')">हिन्दी</button>
-                    <button class="lang-btn" onclick="switchLanguage('id')">Bahasa Indonesia</button>
-                    <button class="lang-btn" onclick="switchLanguage('it')">Italiano</button>
-                    <button class="lang-btn" onclick="switchLanguage('ko')">한국어</button>
-                    <button class="lang-btn" onclick="switchLanguage('pt')">Português</button>
-                    <button class="lang-btn" onclick="switchLanguage('zh')">简体中文</button>
-                    <button class="lang-btn" onclick="switchLanguage('zh_hant')">繁體中文</button>
-                </div>
-            </div>
-        </div>
-        
-        <h1 data-i18n="title">Profilecode</h1>
-        <p class="subtitle" data-i18n="subtitle">あなたのプロフィールを診断</p>
-        <p class="description" data-i18n="description">
-            Profilecodeは、科学的に検証された性格診断ツールです。<br>
-            MBTI診断や16タイプ性格診断（16 Personality Test）を通じて、より深い自己理解を提供します。
-        </p>
-        
-        <div class="buttons">
-            <a href="/test.html" class="btn btn-primary" data-i18n="startTest">ウェブ診断を始める</a>
-            <a href="https://apps.apple.com/jp/app/profilecode-codes/id6747016000" class="btn btn-secondary" data-i18n="downloadApp">アプリをダウンロード</a>
-        </div>
-        
-        <div class="store-badges">
-            <a href="https://apps.apple.com/jp/app/profilecode-codes/id6747016000" target="_blank" rel="noopener noreferrer">
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83" alt="App Storeからダウンロード" class="store-badge">
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.profilecode.profilecode" target="_blank" rel="noopener noreferrer">
-                <img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" alt="Google Playで手に入れよう" class="store-badge" style="height: 60px;">
-            </a>
-        </div>
-        
-        <div class="features">
-            <h2 data-i18n="features">主な機能</h2>
-            <div class="feature-grid">
-                <a href="/mbti/" class="feature" style="text-decoration: none; color: inherit;">
-                    <h3 data-i18n="featureMBTI">MBTI診断</h3>
-                    <p data-i18n="featureMBTIDesc">16の性格タイプからあなたのタイプを診断します。</p>
-                </a>
-                <a href="/16-personality-test/" class="feature" style="text-decoration: none; color: inherit;">
-                    <h3 data-i18n="feature16PF">16タイプ性格診断</h3>
-                    <p data-i18n="feature16PFDesc">16タイプからあなたの性格タイプを診断します。</p>
-                </a>
-                <a href="/enneagram/" class="feature" style="text-decoration: none; color: inherit;">
-                    <h3>Enneagram</h3>
-                    <p>9つの性格タイプからあなたのタイプを診断します。</p>
-                </a>
-            </div>
-        </div>
-        
-        <div class="footer">
-            <a href="/privacy-policy.html" data-i18n="privacyPolicy" data-link-type="privacy-policy">プライバシーポリシー</a>
-            <a href="/eula.html" data-i18n="eula" data-link-type="eula">利用規約</a>
-            <a href="/contact" data-i18n="contact">お問い合わせ</a>
-            <a href="/en/">English Home</a>
-        </div>
+<header>
+  <a class="brand" href="/ja/"><i aria-hidden="true"></i>Profilecode</a>
+  <nav>
+    <a href="#types">タイプ図鑑</a>
+    <a href="/ja/mbti/">MBTI</a>
+    <a href="/ja/enneagram/">エニアグラム</a>
+  </nav>
+  <a class="language" href="/en/">English</a>
+  <a class="mini" href="/test.html?lang=ja">診断する ↗</a>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="label">無料性格診断</div>
+      <h1>知らない自分に、<br><em>会いにいこう。</em></h1>
+      <p>友だちとの旅行、最初に決めるのは行き先？ それとも、誰を誘うか？ 40問に答えて、いつもの選択に隠れたあなたの強みを探そう。</p>
+      <a class="start" href="/test.html?lang=ja">無料で診断を始める <span>→</span></a>
+      <small>全40問　·　約5分　·　登録不要</small>
     </div>
-    
-    <script>
-        function toggleLangDropdown() {
-            const dropdown = document.getElementById('langDropdown');
-            if (dropdown) dropdown.classList.toggle('show');
-        }
-        document.addEventListener('click', function(event) {
-            const container = document.querySelector('.lang-switcher');
-            const dropdown = document.getElementById('langDropdown');
-            if (container && dropdown && !container.contains(event.target)) dropdown.classList.remove('show');
-        });
-        function switchLanguage(lang) {
-            if (typeof i18n !== 'undefined') {
-                i18n.setLanguage(lang);
-                // 英語/日本語はURLで切る方針なので、en/ja以外は同ページでUI翻訳のみ
-                document.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang } }));
-            }
-            const dropdown = document.getElementById('langDropdown');
-            if (dropdown) dropdown.classList.remove('show');
-        }
-        function updateEULAAndPPLinks() {
-            const lang = (typeof i18n !== 'undefined') ? i18n.getCurrentLanguage() : 'ja';
-            const langPathMap = {
-                'en': '',
-                'ar': '/ar',
-                'de': '/de',
-                'es': '/es',
-                'fr': '/fr',
-                'hi': '/hi',
-                'id': '/id',
-                'it': '/it',
-                'ja': '/ja',
-                'ko': '/ko',
-                'pt': '/pt',
-                'zh': '/zh',
-                'zh_hant': '/zh_hant'
-            };
-            const langPath = langPathMap[lang] || '';
-            document.querySelectorAll('[data-link-type]').forEach(element => {
-                const linkType = element.getAttribute('data-link-type');
-                if (linkType === 'eula') {
-                    element.href = (lang === 'en') ? '/eula.html' : `/eula${langPath}.html`;
-                } else if (linkType === 'privacy-policy') {
-                    element.href = (lang === 'en') ? '/privacy-policy.html' : `/privacy-policy${langPath}.html`;
-                }
-            });
-        }
-        function updatePageContent() {
-            if (typeof i18n === 'undefined') return;
-            document.querySelectorAll('[data-i18n]').forEach(element => {
-                const key = element.getAttribute('data-i18n');
-                const translation = i18n.t(key);
-                if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
-                    element.placeholder = translation;
-                } else {
-                    element.innerHTML = translation;
-                }
-            });
-            updateEULAAndPPLinks();
-        }
-        document.addEventListener('languageChanged', function() {
-            updatePageContent();
-        });
-        document.addEventListener('DOMContentLoaded', function() {
-            if (typeof i18n !== 'undefined') i18n.setLanguage('ja');
-            updatePageContent();
-        });
-    </script>
+    <div class="art">
+      <object data="/assets/img/friends.svg" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
+      <button class="cast"><span>↝ タイプをランダムに見る</span></button>
+    </div>
+  </section>
+  <section id="types">
+    <div class="heading">
+      <h2>16タイプ図鑑</h2>
+      <button id="prev" aria-label="前へ">←</button>
+      <button id="next" aria-label="次へ">→</button>
+    </div>
+    <p class="intro">友だちと旅に出たら、あなたが言いそうなひと言はどれ？ カードを開くと、旅の続きと日常で試せるヒントが読めます。</p>
+    <div class="deck">
+      <a href="/ja/mbti/enfp/">
+        <img src="/assets/img/characters/mbti-enfp.svg" alt="" width="130" height="130">
+        <strong>ENFP</strong><b>「この街で映画を撮るなら？」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/intj/">
+        <img src="/assets/img/characters/mbti-intj.svg" alt="" width="130" height="130">
+        <strong>INTJ</strong><b>「夕日から逆算しよう」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/isfp/">
+        <img src="/assets/img/characters/mbti-isfp.svg" alt="" width="130" height="130">
+        <strong>ISFP</strong><b>「この光、あと少し見てたい」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/estj/">
+        <img src="/assets/img/characters/mbti-estj.svg" alt="" width="130" height="130">
+        <strong>ESTJ</strong><b>「切符は私。席、お願い！」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/infp/">
+        <img src="/assets/img/characters/mbti-infp.svg" alt="" width="130" height="130">
+        <strong>INFP</strong><b>「未来の自分に手紙を書こう」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/entp/">
+        <img src="/assets/img/characters/mbti-entp.svg" alt="" width="130" height="130">
+        <strong>ENTP</strong><b>「地図を逆さにしてみない？」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/istj/">
+        <img src="/assets/img/characters/mbti-istj.svg" alt="" width="130" height="130">
+        <strong>ISTJ</strong><b>「帰りの最終、土曜は早いよ」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/esfp/">
+        <img src="/assets/img/characters/mbti-esfp.svg" alt="" width="130" height="130">
+        <strong>ESFP</strong><b>「今の曲、みんなで踊ろう！」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/enfj/">
+        <img src="/assets/img/characters/mbti-enfj.svg" alt="" width="130" height="130">
+        <strong>ENFJ</strong><b>「あの話、みんなにも聞かせて」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/intp/">
+        <img src="/assets/img/characters/mbti-intp.svg" alt="" width="130" height="130">
+        <strong>INTP</strong><b>「この路線、なぜここで曲がる？」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/isfj/">
+        <img src="/assets/img/characters/mbti-isfj.svg" alt="" width="130" height="130">
+        <strong>ISFJ</strong><b>「前に好きって言ってたお茶だよ」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/estp/">
+        <img src="/assets/img/characters/mbti-estp.svg" alt="" width="130" height="130">
+        <strong>ESTP</strong><b>「一本早い船、まだ乗れるかも」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/infj/">
+        <img src="/assets/img/characters/mbti-infj.svg" alt="" width="130" height="130">
+        <strong>INFJ</strong><b>「本当は、少し休みたい？」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/entj/">
+        <img src="/assets/img/characters/mbti-entj.svg" alt="" width="130" height="130">
+        <strong>ENTJ</strong><b>「島に行くなら、何を削ろう？」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/istp/">
+        <img src="/assets/img/characters/mbti-istp.svg" alt="" width="130" height="130">
+        <strong>ISTP</strong><b>「その車輪、ちょっと見せて」</b><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/ja/mbti/esfj/">
+        <img src="/assets/img/characters/mbti-esfj.svg" alt="" width="130" height="130">
+        <strong>ESFJ</strong><b>「全員で乾杯できる店にしよう」</b><span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <a href="/ja/16-personality-test/">診断の仕組みを見る ↗</a>
+  </section>
+  <section class="detour">
+    <div class="label">旅のミニゲーム・採点なし</div>
+    <h2>海に着いたら、土砂降り。</h2>
+    <p>こんなとき、まずどうする？ 選んだ答えを開いて、友だちの答えと比べてみよう。</p>
+    <details><summary>先に屋根のある場所を探す</summary><p>天気が変わる前に、みんなが一息つける場所を確保する。そんな気配り、あなたが旅先でしてもらったらどう感じる？</p></details>
+    <details><summary>雨の日にしか撮れない写真を探す</summary><p>傘の花、濡れた石畳、逆さまに映る街。予定が崩れたおかげで見つけたものに、写真のタイトルをつけるなら？</p></details>
+    <details><summary>みんなに「どうしたい？」と聞く</summary><p>「宿で昼寝」と「雨の中を散歩」で真っ二つ。別行動もありだとしたら、あなた自身はどっちに行きたい？</p></details>
+    <p>同じ人でも、旅の仲間やその日の気分で答えは変わります。診断結果も、当てはまるところと違うところを探しながら読んでみてください。</p>
+    <a class="start" href="/test.html?lang=ja">40問で自分を知る <span>→</span></a>
+  </section>
+</main>
+<footer>
+  <div><b>Profilecode</b>
+    <a href="/ja/mbti/">MBTI</a>
+    <a href="/ja/enneagram/">エニアグラム</a>
+    <a href="/privacy-policy.html">プライバシー</a>
+    <a href="/eula.html">利用規約</a>
+    <a href="/contact.html">お問い合わせ</a>
+    <a href="https://apps.apple.com/jp/app/profilecode-codes/id6747016000">App Store</a>
+    <a href="https://play.google.com/store/apps/details?id=com.profilecode.profilecode">Google Play</a>
+  </div>
+  <div class="lang-switcher">
+            <a href="/en/">English</a>
+            <a href="/ja/">日本語</a>
+            <a href="/ko/">한국어</a>
+            <a href="/zh/">简体中文</a>
+            <a href="/zh_hant/">繁體中文</a>
+            <a href="/fr/">Français</a>
+            <a href="/es/">Español</a>
+            <a href="/de/">Deutsch</a>
+            <a href="/pt/">Português</a>
+            <a href="/it/">Italiano</a>
+            <a href="/id/">Bahasa Indonesia</a>
+            <a href="/hi/">हिन्दी</a>
+            <a href="/ar/">العربية</a>
+        </div>
+</footer>
 </body>
 </html>
-
