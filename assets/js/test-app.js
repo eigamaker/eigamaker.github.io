@@ -84,7 +84,12 @@ function updatePageContent() {
     i18n.updateLanguageButtons();
     
     // HTMLのlang属性を更新（i18n.jsで既に更新されているが、念のため）
-    document.documentElement.lang = i18n.getCurrentLanguage();
+    const language = i18n.getCurrentLanguage();
+    document.documentElement.lang = language.replace('_', '-');
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('a[data-i18n="backToTop"],a[data-i18n="backToTopButton"]').forEach(link => {
+        link.href = '/' + language + '/';
+    });
 }
 
 // 言語変更イベントをリッスン
