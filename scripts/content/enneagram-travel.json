@@ -1,0 +1,453 @@
+{
+  "fr": {
+    "intro": "Un train annulé, neuf réactions. Quel besoin guide ton premier réflexe ?",
+    "profiles": [
+      [
+        "Bien faire",
+        "Tu relis les conditions de remboursement. À quel moment la solution est-elle assez bonne ?"
+      ],
+      [
+        "Aider",
+        "Tu portes les sacs des autres. De quelle aide as-tu besoin ?"
+      ],
+      [
+        "Réussir",
+        "Tu veux arriver à l’heure malgré tout. Que veux-tu sauver de cette journée ?"
+      ],
+      [
+        "Être soi",
+        "Tu tenais à ce trajet précis. Quel souvenir lui donnait son sens ?"
+      ],
+      [
+        "Comprendre",
+        "Tu compares tous les itinéraires. Quelle information te manque vraiment ?"
+      ],
+      [
+        "Se rassurer",
+        "Tu prévois un plan B. À qui confier une vérification ?"
+      ],
+      [
+        "Explorer",
+        "Tu imagines une nouvelle escale. Quelle déception mérite aussi sa place ?"
+      ],
+      [
+        "Décider",
+        "Tu prends la parole au guichet. Qui aimerait aussi parler ?"
+      ],
+      [
+        "Préserver la paix",
+        "Tu rapproches deux avis opposés. Quel trajet choisirais-tu pour toi ?"
+      ]
+    ]
+  },
+  "es": {
+    "intro": "Un tren cancelado, nueve reacciones. ¿Qué necesidad guía tu primer impulso?",
+    "profiles": [
+      [
+        "Hacerlo bien",
+        "Revisas las condiciones del reembolso. ¿Cuándo basta con una buena solución?"
+      ],
+      [
+        "Ayudar",
+        "Llevas las maletas de los demás. ¿Qué ayuda necesitas tú?"
+      ],
+      [
+        "Lograr la meta",
+        "Quieres llegar a tiempo. ¿Qué parte del día quieres salvar?"
+      ],
+      [
+        "Ser tú",
+        "Ese trayecto era especial. ¿Qué recuerdo le daba sentido?"
+      ],
+      [
+        "Comprender",
+        "Comparas todas las rutas. ¿Qué dato te falta de verdad?"
+      ],
+      [
+        "Buscar seguridad",
+        "Preparas un plan B. ¿Qué podrías delegar?"
+      ],
+      [
+        "Explorar",
+        "Imaginas otra parada. ¿Qué decepción necesitas reconocer?"
+      ],
+      [
+        "Tomar el mando",
+        "Hablas en la taquilla. ¿Quién más quiere intervenir?"
+      ],
+      [
+        "Mantener la paz",
+        "Acercas dos posturas. ¿Qué ruta prefieres tú?"
+      ]
+    ]
+  },
+  "pt": {
+    "intro": "Um trem cancelado, nove reações. O que motiva seu primeiro impulso?",
+    "profiles": [
+      [
+        "Fazer bem feito",
+        "Você confere as regras de reembolso. Quando uma solução já está boa?"
+      ],
+      [
+        "Ajudar",
+        "Você carrega as malas dos outros. Que ajuda gostaria de receber?"
+      ],
+      [
+        "Alcançar a meta",
+        "Você quer chegar a tempo. Que parte do dia quer preservar?"
+      ],
+      [
+        "Ser você",
+        "A rota tinha um valor especial. Que lembrança ela traz?"
+      ],
+      [
+        "Entender",
+        "Você compara os trajetos. Que informação ainda faz falta?"
+      ],
+      [
+        "Buscar segurança",
+        "Você prepara um plano B. O que pode delegar?"
+      ],
+      [
+        "Explorar",
+        "Você imagina outra parada. Que decepção merece atenção?"
+      ],
+      [
+        "Assumir a frente",
+        "Você fala no guichê. Quem mais gostaria de falar?"
+      ],
+      [
+        "Manter a paz",
+        "Você concilia duas opiniões. Qual rota prefere?"
+      ]
+    ]
+  },
+  "de": {
+    "intro": "Ein Zug fällt aus, neun Reaktionen. Was steckt hinter deinem ersten Impuls?",
+    "profiles": [
+      [
+        "Es richtig machen",
+        "Du prüfst die Erstattung. Wann ist eine Lösung gut genug?"
+      ],
+      [
+        "Helfen",
+        "Du trägst fremde Taschen. Welche Hilfe brauchst du?"
+      ],
+      [
+        "Das Ziel erreichen",
+        "Du willst pünktlich sein. Was möchtest du vom Tag retten?"
+      ],
+      [
+        "Du selbst sein",
+        "Diese Strecke war dir wichtig. Welche Erinnerung steckt dahinter?"
+      ],
+      [
+        "Verstehen",
+        "Du vergleichst alle Routen. Welche Information fehlt wirklich?"
+      ],
+      [
+        "Sicherheit finden",
+        "Du planst eine Alternative. Wer könnte etwas für dich prüfen?"
+      ],
+      [
+        "Entdecken",
+        "Du siehst schon einen neuen Zwischenstopp. Was enttäuscht dich trotzdem?"
+      ],
+      [
+        "Führung übernehmen",
+        "Du gehst zum Schalter. Wer möchte auch etwas sagen?"
+      ],
+      [
+        "Frieden bewahren",
+        "Du vermittelst zwischen zwei Vorschlägen. Welche Route möchtest du?"
+      ]
+    ]
+  },
+  "it": {
+    "intro": "Un treno cancellato, nove reazioni. Cosa guida il tuo primo impulso?",
+    "profiles": [
+      [
+        "Fare bene",
+        "Controlli le regole del rimborso. Quando una soluzione è abbastanza buona?"
+      ],
+      [
+        "Aiutare",
+        "Porti le borse degli altri. Che aiuto vorresti tu?"
+      ],
+      [
+        "Raggiungere la meta",
+        "Vuoi arrivare in orario. Quale parte della giornata vuoi salvare?"
+      ],
+      [
+        "Essere autentici",
+        "Quel percorso era speciale. Quale ricordo lo rendeva unico?"
+      ],
+      [
+        "Capire",
+        "Confronti tutti i percorsi. Quale dato manca davvero?"
+      ],
+      [
+        "Cercare sicurezza",
+        "Prepari un piano B. Cosa potresti delegare?"
+      ],
+      [
+        "Esplorare",
+        "Immagini una nuova tappa. Quale delusione merita spazio?"
+      ],
+      [
+        "Prendere il comando",
+        "Parli allo sportello. Chi altro vorrebbe intervenire?"
+      ],
+      [
+        "Mantenere la pace",
+        "Avvicini due opinioni. Quale percorso preferisci tu?"
+      ]
+    ]
+  },
+  "id": {
+    "intro": "Kereta dibatalkan, sembilan reaksi. Apa yang mendorong tindakan pertamamu?",
+    "profiles": [
+      [
+        "Melakukan hal yang benar",
+        "Kamu memeriksa aturan pengembalian dana. Kapan solusi sudah cukup baik?"
+      ],
+      [
+        "Membantu",
+        "Kamu membawa tas teman. Bantuan apa yang kamu butuhkan?"
+      ],
+      [
+        "Mencapai tujuan",
+        "Kamu ingin tiba tepat waktu. Bagian hari mana yang paling penting?"
+      ],
+      [
+        "Menjadi diri sendiri",
+        "Rute ini istimewa. Kenangan apa yang membuatnya berarti?"
+      ],
+      [
+        "Memahami",
+        "Kamu membandingkan rute. Informasi apa yang benar-benar kurang?"
+      ],
+      [
+        "Mencari kepastian",
+        "Kamu menyiapkan rencana cadangan. Siapa yang bisa membantu memeriksa?"
+      ],
+      [
+        "Menjelajah",
+        "Kamu membayangkan tempat singgah baru. Apa yang tetap membuatmu kecewa?"
+      ],
+      [
+        "Memimpin",
+        "Kamu bicara di loket. Siapa lagi yang ingin bicara?"
+      ],
+      [
+        "Menjaga kedamaian",
+        "Kamu mendamaikan dua pendapat. Rute mana yang kamu sukai?"
+      ]
+    ]
+  },
+  "ko": {
+    "intro": "열차가 취소됐어요. 아홉 가지 반응 중 내 첫 행동을 이끄는 마음은 무엇인가요?",
+    "profiles": [
+      [
+        "제대로 하기",
+        "환불 규정을 확인해요. 어느 정도면 충분히 좋은 해결책일까요?"
+      ],
+      [
+        "돕기",
+        "친구 짐을 들어 줘요. 나에게 필요한 도움은 뭘까요?"
+      ],
+      [
+        "목표 달성",
+        "제시간에 도착하고 싶어요. 오늘 꼭 지키고 싶은 일정은요?"
+      ],
+      [
+        "나다움",
+        "그 길은 특별했어요. 어떤 추억이 담겨 있나요?"
+      ],
+      [
+        "이해하기",
+        "모든 경로를 비교해요. 정말 필요한 정보는 무엇일까요?"
+      ],
+      [
+        "안전 찾기",
+        "대안을 준비해요. 누구와 확인을 나눠 맡을까요?"
+      ],
+      [
+        "탐험하기",
+        "새로운 경유지를 떠올려요. 그래도 아쉬운 점은 뭔가요?"
+      ],
+      [
+        "주도하기",
+        "창구로 나서요. 또 누가 이야기하고 싶을까요?"
+      ],
+      [
+        "평화 지키기",
+        "두 의견을 조율해요. 내가 원하는 경로는요?"
+      ]
+    ]
+  },
+  "zh": {
+    "intro": "列车取消了，九种反应背后，你最在意什么？",
+    "profiles": [
+      [
+        "把事做好",
+        "你查看退票规则。怎样的方案就算够好了？"
+      ],
+      [
+        "帮助别人",
+        "你帮朋友拿行李。自己需要什么帮助？"
+      ],
+      [
+        "达成目标",
+        "你想准时到达。今天最想保住哪项安排？"
+      ],
+      [
+        "忠于自己",
+        "这条路线很特别。它承载着什么回忆？"
+      ],
+      [
+        "弄清原理",
+        "你比较所有路线。真正缺少的是哪条信息？"
+      ],
+      [
+        "寻求安心",
+        "你准备备用方案。可以请谁一起确认？"
+      ],
+      [
+        "探索可能",
+        "你想到一个新去处。心里还有什么遗憾？"
+      ],
+      [
+        "掌握主动",
+        "你上前和工作人员沟通。还有谁也想说说看？"
+      ],
+      [
+        "维持和谐",
+        "你调和两种意见。你自己想走哪条路？"
+      ]
+    ]
+  },
+  "zh_hant": {
+    "intro": "列車取消了，九種反應背後，你最在意什麼？",
+    "profiles": [
+      [
+        "把事做好",
+        "你查看退票規定。怎樣的方案就算夠好了？"
+      ],
+      [
+        "幫助別人",
+        "你幫朋友拿行李。自己需要什麼幫助？"
+      ],
+      [
+        "達成目標",
+        "你想準時抵達。今天最想保住哪項安排？"
+      ],
+      [
+        "忠於自己",
+        "這條路線很特別。它承載著什麼回憶？"
+      ],
+      [
+        "弄清原理",
+        "你比較所有路線。真正缺少的是哪項資訊？"
+      ],
+      [
+        "尋求安心",
+        "你準備備案。可以請誰一起確認？"
+      ],
+      [
+        "探索可能",
+        "你想到一個新去處。心裡還有什麼遺憾？"
+      ],
+      [
+        "掌握主動",
+        "你上前和站務員溝通。還有誰也想說說看？"
+      ],
+      [
+        "維持和諧",
+        "你調和兩種意見。你自己想走哪條路？"
+      ]
+    ]
+  },
+  "ar": {
+    "intro": "أُلغي القطار. تسعة ردود فعل، فما الدافع وراء تصرفك الأول؟",
+    "profiles": [
+      [
+        "الإتقان",
+        "تراجع شروط استرداد المال. متى يكون الحل جيدًا بما يكفي؟"
+      ],
+      [
+        "المساعدة",
+        "تحمل حقائب الأصدقاء. ما المساعدة التي تحتاجها أنت؟"
+      ],
+      [
+        "الإنجاز",
+        "تريد الوصول في الموعد. ما أهم ما تبقى من اليوم؟"
+      ],
+      [
+        "الأصالة",
+        "لهذا الطريق معنى خاص. ما الذكرى المرتبطة به؟"
+      ],
+      [
+        "الفهم",
+        "تقارن كل الطرق. ما المعلومة التي تنقصك فعلًا؟"
+      ],
+      [
+        "الأمان",
+        "تضع خطة بديلة. من يمكنه مساعدتك في التحقق؟"
+      ],
+      [
+        "الاستكشاف",
+        "تتخيل محطة جديدة. ما الذي ما زال يحزنك؟"
+      ],
+      [
+        "المبادرة",
+        "تتحدث إلى الموظف. من يريد التحدث أيضًا؟"
+      ],
+      [
+        "الانسجام",
+        "توفّق بين رأيين. أي طريق تفضّل أنت؟"
+      ]
+    ]
+  },
+  "hi": {
+    "intro": "ट्रेन रद्द हो गई। नौ प्रतिक्रियाओं में आपकी पहली पसंद के पीछे क्या वजह है?",
+    "profiles": [
+      [
+        "सही करना",
+        "आप पैसे वापसी के नियम पढ़ते हैं। कब कोई हल काफ़ी अच्छा होता है?"
+      ],
+      [
+        "मदद करना",
+        "आप दोस्तों का सामान उठाते हैं। आपको कैसी मदद चाहिए?"
+      ],
+      [
+        "लक्ष्य पाना",
+        "आप समय पर पहुँचना चाहते हैं। आज की कौन सी योजना बचाना चाहते हैं?"
+      ],
+      [
+        "अपनी पहचान",
+        "यह रास्ता खास था। कौन सी याद इससे जुड़ी है?"
+      ],
+      [
+        "समझना",
+        "आप रास्तों की तुलना करते हैं। किस जानकारी की सच में कमी है?"
+      ],
+      [
+        "सुरक्षा",
+        "आप दूसरी योजना बनाते हैं। जाँच में कौन मदद कर सकता है?"
+      ],
+      [
+        "खोज",
+        "आप नया पड़ाव सोचते हैं। फिर भी किस बात का अफ़सोस है?"
+      ],
+      [
+        "नेतृत्व",
+        "आप काउंटर पर बात करते हैं। और कौन बोलना चाहता है?"
+      ],
+      [
+        "मेलजोल",
+        "आप दो रायों में सुलह कराते हैं। खुद कौन सा रास्ता चाहते हैं?"
+      ]
+    ]
+  }
+}

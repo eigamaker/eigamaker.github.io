@@ -87,3 +87,44 @@ footer b{font-size:21px;margin-right:auto}
 .detour details[open]{background:#eee8ff;border-color:var(--purple)}
 .detour details p{padding:0 22px 22px;margin:0}
 .detour summary:hover{color:var(--purple)}
+
+/* Travel stories and localized headings */
+.travel { overflow-wrap: anywhere; }
+.travel .hero h1 { font-size: min(6.6vw, 86px); line-height: 1.12; }
+.travel .heading h2 { margin-inline: 0 auto; }
+.travel .heading button { flex-shrink: 0; }
+.travel .deck span { inset-inline: auto 15px; }
+.travel .story { max-width: 720px; padding: 50px 0 70px; }
+.story img { display: block; margin: 24px 0; }
+.story h1 { font-size: clamp(32px, 5vw, 64px); line-height: 1.18; }
+.story h2 { font-size: 24px; }
+.story p { max-width: none; margin-block: 10px 30px; }
+.story .start { margin-block: 28px; }
+.travel:is(:lang(ar),:lang(hi)) :is(h1,h2,.label) { letter-spacing: normal; line-height: 1.5; }
+.travel:is(:lang(ko),:lang(zh)) .hero h1 { font-size: min(6vw, 78px); line-height: 1.32; }
+.travel:lang(ko) { word-break: keep-all; }
+.travel:lang(zh-Hant) { font-family: DM, "Noto Sans CJK TC", sans-serif; }
+html[lang="zh"] .travel { font-family: DM, "Noto Sans CJK SC", sans-serif; }
+.travel:lang(ko) { font-family: DM, "Noto Sans CJK KR", sans-serif; }
+[dir="rtl"] .brand { margin-right: 0; }
+[dir="rtl"] footer div { direction: rtl; }
+@media(max-width:1050px) {
+  .travel nav { display: none; }
+  .travel header .brand { margin: 0; }
+  .travel .language { margin-inline-start: auto; }
+}
+@media(max-width:740px) {
+  .travel .hero h1 { font-size: min(13vw, 76px); }
+  .travel:is(:lang(ko),:lang(zh)) .hero h1 { font-size: min(12vw, 68px); }
+  .travel .story { padding: 32px 0; }
+  .travel .story .start { margin-inline: 0; }
+}
+@media(max-width:460px) {
+  .travel .mini { display:none; }
+  .travel .heading h2 { font-size:22px; }
+}
+.nine { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:12px; }
+.nine a { display:grid; justify-items:center; align-content:start; padding:16px; text-align:center; background:#eee8ff; border-radius:20px; }
+.nine a:nth-child(even) { background:#ffe699; }
+.nine img { margin:0 0 12px; }
+.story .start { max-width:100%; }
