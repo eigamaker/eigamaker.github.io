@@ -13,6 +13,41 @@ Grow Profilecode's useful traffic and conversions:
 2. **Secondary**: organic search clicks (Search Console), engagement rate on
    landing pages, test start rate (`test_started` / sessions on test pages).
 
+## Site theme (stay inside it)
+
+Profilecode is a **personality-type site**: personality tests (MBTI-style
+16 types, Enneagram, DISC, 16PF), type descriptions, compatibility, travel
+stories per type, and self-understanding, plus the Profilecode app.
+Every change must serve visitors who come for that. Improving how well the
+existing pages do their job is the work; changing what the site is about is
+not.
+
+- Do **not** add content outside the theme (news, generic travel guides,
+  unrelated SEO pages, trending-keyword pages) even if a query has volume.
+- Do **not** retarget the site at a country, language or audience because
+  of one cycle's numbers. Localization work only for languages the site
+  already supports, and only when sustained, real (non-bot) traffic shows it.
+- When in doubt whether something fits the theme, do not do it; note the
+  idea in the PR body instead.
+
+## Reading the data (what does NOT count as evidence)
+
+- **Small samples**: do not act on a segment with fewer than ~100 sessions
+  in the window, or on a % change whose absolute change is under ~20
+  sessions/users. With the site's current traffic, many cycles should end
+  with only small, safe fixes (titles, meta descriptions, CTAs, broken
+  links) or no change.
+- **Likely bots / crawlers**: a country, source or page spike that is mostly
+  `Direct`, with very low engagement rate or average session duration, or
+  that appears suddenly from data-center-heavy countries (e.g. Singapore,
+  China, US cloud regions), is treated as non-human. Call it out in the PR
+  body; never base a change on it.
+- **Country numbers alone never justify a change.** Use them only to
+  explain other signals (e.g. a language page that real searchers reach).
+- Prefer signals tied to the theme: Search Console queries about types /
+  tests, landing pages for type descriptions and tests, the test funnel
+  (`test_started` → `test_completed` → app click).
+
 ## Each cycle
 
 1. Read `analytics/reports/latest.md` (this cycle's data) and
@@ -58,5 +93,7 @@ experiments log, and say so in the PR body.
   `assets/js/analytics.js`; you may add new ones for new measurement.
 - Keep all 11 languages working; if you change shared text, change it in
   every language file that has it, or limit the change to en/ja pages.
-- Do not invent data. Quote numbers from the report.
+- Do not invent data. Quote numbers from the report, with absolute counts,
+  not only percentages.
+- Stay inside the site theme (see "Site theme" above).
 - Do not push, merge or create PRs yourself; the workflow does that.

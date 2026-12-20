@@ -100,10 +100,17 @@ const GA4_REPORTS = {
     metrics: ['activeUsers', 'sessions'],
     limit: 20,
   },
+  // Engagement per country/channel helps spot bot traffic (Direct-heavy,
+  // near-zero engagement spikes).
   countries: {
     dimensions: ['country'],
-    metrics: ['activeUsers', 'sessions'],
+    metrics: ['activeUsers', 'sessions', 'engagementRate', 'averageSessionDuration'],
     limit: 20,
+  },
+  countryChannels: {
+    dimensions: ['country', 'sessionDefaultChannelGroup'],
+    metrics: ['sessions', 'engagementRate', 'averageSessionDuration'],
+    limit: 30,
   },
   events: {
     dimensions: ['eventName'],
