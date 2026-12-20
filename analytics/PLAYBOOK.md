@@ -52,6 +52,20 @@ not.
 
 1. Read `analytics/reports/latest.md` (this cycle's data) and
    `analytics/experiments.md` (past changes).
+   Then **always write the analysis report** to
+   `/tmp/auto-improve/analysis.md`, in Japanese, as a web-analytics expert
+   explaining to the site owner — even when nothing will be changed and
+   even for small movements. Sections:
+   - **今回の要点** (3 lines max).
+   - **誤解しやすい点**: movements that look important but are not (likely
+     bots, small samples, seasonality, tracking artifacts), each with the
+     evidence (absolute numbers, channel, engagement) and why.
+   - **本当の注目点**: real signals worth watching, with numbers, and how
+     confident you are (low / medium / high).
+   - **確認するとよいこと**: concrete GA4 / Search Console / Cloudflare
+     steps the owner can do to confirm an uncertain reading.
+   - **施策の判断**: what this cycle changes (or why nothing), and ideas
+     that need more data before acting.
 2. **Mark merged experiments**: a row on `main` with status `proposed` was
    merged. Set it to `shipped` and fill `shipped` with the date of the
    commit that added the row
