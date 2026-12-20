@@ -1,0 +1,331 @@
+{
+ "sample": true,
+ "days": 7,
+ "ga4": {
+  "window": {
+   "current": {
+    "startDate": "2026-12-12",
+    "endDate": "2026-12-18"
+   },
+   "previous": {
+    "startDate": "2026-12-05",
+    "endDate": "2026-12-11"
+   }
+  },
+  "reports": {
+   "overview": {
+    "current": [
+     {
+      "activeUsers": 1200,
+      "newUsers": 950,
+      "sessions": 1500,
+      "screenPageViews": 4100,
+      "engagementRate": 0.52,
+      "averageSessionDuration": 95.2,
+      "bounceRate": 0.48
+     }
+    ],
+    "previous": [
+     {
+      "activeUsers": 1000,
+      "newUsers": 820,
+      "sessions": 1290,
+      "screenPageViews": 3500,
+      "engagementRate": 0.55,
+      "averageSessionDuration": 101,
+      "bounceRate": 0.45
+     }
+    ]
+   },
+   "pages": {
+    "current": [
+     {
+      "pagePath": "/en/",
+      "screenPageViews": 900,
+      "activeUsers": 700,
+      "engagementRate": 0.5,
+      "averageSessionDuration": 60
+     },
+     {
+      "pagePath": "/test.html",
+      "screenPageViews": 800,
+      "activeUsers": 420,
+      "engagementRate": 0.71,
+      "averageSessionDuration": 240
+     },
+     {
+      "pagePath": "/ja/",
+      "screenPageViews": 400,
+      "activeUsers": 300,
+      "engagementRate": 0.44,
+      "averageSessionDuration": 50
+     }
+    ],
+    "previous": [
+     {
+      "pagePath": "/en/",
+      "screenPageViews": 700,
+      "activeUsers": 560,
+      "engagementRate": 0.53,
+      "averageSessionDuration": 64
+     },
+     {
+      "pagePath": "/test.html",
+      "screenPageViews": 760,
+      "activeUsers": 400,
+      "engagementRate": 0.7,
+      "averageSessionDuration": 230
+     }
+    ]
+   },
+   "landingPages": {
+    "current": [
+     {
+      "landingPage": "/en/",
+      "sessions": 600,
+      "engagementRate": 0.5,
+      "bounceRate": 0.5,
+      "keyEvents": 40
+     },
+     {
+      "landingPage": "/en/mbti/intj/",
+      "sessions": 120,
+      "engagementRate": 0.35,
+      "bounceRate": 0.65,
+      "keyEvents": 2
+     }
+    ],
+    "previous": [
+     {
+      "landingPage": "/en/",
+      "sessions": 500,
+      "engagementRate": 0.52,
+      "bounceRate": 0.48,
+      "keyEvents": 38
+     }
+    ]
+   },
+   "channels": {
+    "current": [
+     {
+      "sessionDefaultChannelGroup": "Organic Search",
+      "sessions": 900,
+      "engagementRate": 0.5,
+      "keyEvents": 50
+     },
+     {
+      "sessionDefaultChannelGroup": "Direct",
+      "sessions": 400,
+      "engagementRate": 0.55,
+      "keyEvents": 20
+     }
+    ],
+    "previous": [
+     {
+      "sessionDefaultChannelGroup": "Organic Search",
+      "sessions": 760,
+      "engagementRate": 0.52,
+      "keyEvents": 45
+     }
+    ]
+   },
+   "sources": {
+    "current": [
+     {
+      "sessionSource": "google",
+      "sessions": 850,
+      "engagementRate": 0.5
+     }
+    ],
+    "previous": [
+     {
+      "sessionSource": "google",
+      "sessions": 720,
+      "engagementRate": 0.52
+     }
+    ]
+   },
+   "devices": {
+    "current": [
+     {
+      "deviceCategory": "mobile",
+      "sessions": 1000,
+      "engagementRate": 0.47,
+      "averageSessionDuration": 80
+     },
+     {
+      "deviceCategory": "desktop",
+      "sessions": 500,
+      "engagementRate": 0.62,
+      "averageSessionDuration": 130
+     }
+    ],
+    "previous": [
+     {
+      "deviceCategory": "mobile",
+      "sessions": 850,
+      "engagementRate": 0.5,
+      "averageSessionDuration": 85
+     }
+    ]
+   },
+   "languages": {
+    "current": [
+     {
+      "language": "en-us",
+      "activeUsers": 600,
+      "sessions": 750
+     }
+    ],
+    "previous": [
+     {
+      "language": "en-us",
+      "activeUsers": 500,
+      "sessions": 640
+     }
+    ]
+   },
+   "countries": {
+    "current": [
+     {
+      "country": "United States",
+      "activeUsers": 400,
+      "sessions": 500
+     }
+    ],
+    "previous": [
+     {
+      "country": "United States",
+      "activeUsers": 350,
+      "sessions": 430
+     }
+    ]
+   },
+   "events": {
+    "current": [
+     {
+      "eventName": "page_view",
+      "eventCount": 4100,
+      "totalUsers": 1200
+     },
+     {
+      "eventName": "test_started",
+      "eventCount": 420,
+      "totalUsers": 400
+     },
+     {
+      "eventName": "test_completed",
+      "eventCount": 210,
+      "totalUsers": 205
+     },
+     {
+      "eventName": "app_link_clicked",
+      "eventCount": 18,
+      "totalUsers": 17
+     }
+    ],
+    "previous": [
+     {
+      "eventName": "page_view",
+      "eventCount": 3500,
+      "totalUsers": 1000
+     },
+     {
+      "eventName": "test_started",
+      "eventCount": 400,
+      "totalUsers": 380
+     },
+     {
+      "eventName": "test_completed",
+      "eventCount": 230,
+      "totalUsers": 220
+     },
+     {
+      "eventName": "app_link_clicked",
+      "eventCount": 20,
+      "totalUsers": 19
+     }
+    ]
+   }
+  }
+ },
+ "gsc": {
+  "window": {
+   "current": {
+    "startDate": "2026-12-12",
+    "endDate": "2026-12-18"
+   },
+   "previous": {
+    "startDate": "2026-12-05",
+    "endDate": "2026-12-11"
+   }
+  },
+  "reports": {
+   "queries": {
+    "current": [
+     {
+      "query": "mbti test free",
+      "clicks": 40,
+      "impressions": 3000,
+      "ctr": 0.013,
+      "position": 12.4
+     }
+    ],
+    "previous": [
+     {
+      "query": "mbti test free",
+      "clicks": 35,
+      "impressions": 2600,
+      "ctr": 0.013,
+      "position": 13.1
+     }
+    ]
+   },
+   "pages": {
+    "current": [
+     {
+      "page": "https://profilecode.codes/en/",
+      "clicks": 120,
+      "impressions": 5000,
+      "ctr": 0.024,
+      "position": 9.8
+     }
+    ],
+    "previous": []
+   },
+   "queryPage": {
+    "current": [
+     {
+      "query": "intj personality",
+      "page": "https://profilecode.codes/en/mbti/intj/",
+      "clicks": 3,
+      "impressions": 900,
+      "ctr": 0.0033,
+      "position": 8.2
+     },
+     {
+      "query": "mbti test free",
+      "page": "https://profilecode.codes/en/",
+      "clicks": 40,
+      "impressions": 3000,
+      "ctr": 0.013,
+      "position": 12.4
+     }
+    ],
+    "previous": []
+   },
+   "countries": {
+    "current": [
+     {
+      "country": "usa",
+      "clicks": 80,
+      "impressions": 4000,
+      "ctr": 0.02,
+      "position": 11
+     }
+    ],
+    "previous": []
+   }
+  }
+ }
+}

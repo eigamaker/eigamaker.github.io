@@ -4,6 +4,7 @@
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
+    "google-auth-library": "^11.4.1",
     "png-to-ico": "^3.0.2",
     "qrcode-generator": "^2.0.4"
   }

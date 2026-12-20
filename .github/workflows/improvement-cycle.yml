@@ -1,0 +1,254 @@
+# Analytics-driven auto-improvement cycle.
+#
+#   1. analyze+implement: fetch GA4 / Search Console data → Claude reads
+#      analytics/PLAYBOOK.md, picks ≤2 improvements, edits the site → PR.
+#   2. review: Claude reviews the PR against analytics/REVIEW.md. On
+#      REQUEST_CHANGES it gets one round to fix, then is reviewed again.
+#   3. merge (optional): if the review approves and repository variable
+#      AUTO_MERGE is "true", the PR is squash-merged and the site deployed.
+#      Otherwise the approved PR waits for a human merge.
+#
+# Setup (repository Settings → Secrets and variables → Actions):
+#   secrets: CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY
+#            GOOGLE_SERVICE_ACCOUNT_JSON  (service account key JSON)
+#   variables: GA4_PROPERTY_ID (numeric), GSC_SITE_URL (e.g. sc-domain:profilecode.codes)
+#              AUTO_MERGE ("true" to merge approved PRs automatically; default off)
+#              CLAUDE_MODEL (optional, default claude-sonnet-5-5)
+#   Settings → Actions → General: "Allow GitHub Actions to create and approve pull requests".
+
+name: Improvement cycle
+
+on:
+  schedule:
+    # Mon and Thu 00:00 UTC (09:00 JST) — roughly every 3.5 days.
+    # For a weekly cycle use: "0 0 * * 1"
+    - cron: "0 0 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Analysis window in days (compared with the window before it)"
+        default: "7"
+
+concurrency:
+  group: improvement-cycle
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  id-token: write
+
+env:
+  CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+
+jobs:
+  improve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      pr: ${{ steps.pr.outputs.number }}
+      branch: ${{ steps.branch.outputs.name }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch analytics
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+        run: node scripts/analytics/fetch-analytics.mjs --days "${{ inputs.days || '7' }}"
+
+      - name: Create branch
+        id: branch
+        run: |
+          name="auto-improve/$(date -u +%Y-%m-%d)-${{ github.run_number }}"
+          git checkout -b "$name"
+          mkdir -p /tmp/auto-improve
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Analyze and implement (Claude)
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            You are running the scheduled analytics-driven improvement cycle for this
+            static website (profilecode.codes, served from this repository).
+            Follow analytics/PLAYBOOK.md exactly, step by step.
+            This cycle's data is in analytics/reports/latest.md (raw JSON next to it).
+            Today is the date in the newest analytics/reports/*.json "generatedAt".
+            Do not commit, push or open a PR: the workflow does that from your working tree
+            and from /tmp/auto-improve/pr-title.txt and /tmp/auto-improve/pr-body.md.
+          claude_args: |
+            --model ${{ env.CLAUDE_MODEL }}
+            --max-turns 80
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(node:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(mkdir:*),Bash(cat:*),Bash(head:*),Bash(grep:*)"
+
+      - name: Commit and open PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed."; exit 0
+          fi
+          title="$(cat /tmp/auto-improve/pr-title.txt 2>/dev/null || echo "自動改善 $(date -u +%Y-%m-%d)")"
+          [ -s /tmp/auto-improve/pr-body.md ] || echo "Analytics report: analytics/reports/latest.md" > /tmp/auto-improve/pr-body.md
+          git commit -q -m "auto-improve: $title"
+          git push -q origin "${{ steps.branch.outputs.name }}"
+          gh label create auto-improve --color 0E8A16 --description "Analytics-driven automatic improvement" 2>/dev/null || true
+          url=$(gh pr create --base main --head "${{ steps.branch.outputs.name }}" \
+                 --title "$title" --body-file /tmp/auto-improve/pr-body.md --label auto-improve)
+          echo "number=${url##*/}" >> "$GITHUB_OUTPUT"
+          echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
+
+  review:
+    needs: improve
+    if: needs.improve.outputs.pr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PR: ${{ needs.improve.outputs.pr }}
+      BRANCH: ${{ needs.improve.outputs.branch }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.improve.outputs.branch }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Automated checks
+        id: checks
+        run: |
+          mkdir -p /tmp/auto-review
+          if node scripts/audit-seo.mjs > /tmp/auto-review/checks.txt 2>&1; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+          cat /tmp/auto-review/checks.txt
+
+      - name: Review (Claude)
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            You are the independent reviewer for an automatically generated website change.
+            Review `git diff origin/main...HEAD` in this checkout (PR #${{ env.PR }}) strictly
+            against analytics/REVIEW.md. Output of the automated checks is in
+            /tmp/auto-review/checks.txt — a failing check means REQUEST_CHANGES.
+            You did not write this change; be skeptical and concrete.
+            Write the verdict and review files exactly as analytics/REVIEW.md describes.
+          claude_args: |
+            --model ${{ env.CLAUDE_MODEL }}
+            --max-turns 40
+            --allowedTools "Read,Glob,Grep,Write(//tmp/auto-review/**),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(node:*),Bash(ls:*),Bash(cat:*),Bash(grep:*)"
+
+      - name: Post review
+        id: verdict
+        run: |
+          v="$(tr -d '[:space:]' < /tmp/auto-review/verdict.txt 2>/dev/null || echo REQUEST_CHANGES)"
+          [ "$v" = "APPROVE" ] || v="REQUEST_CHANGES"
+          echo "v=$v" >> "$GITHUB_OUTPUT"
+          { echo "## 自動レビュー（1回目）: $v"; echo; cat /tmp/auto-review/review.md 2>/dev/null; } > /tmp/auto-review/comment.md
+          gh pr comment "$PR" --body-file /tmp/auto-review/comment.md
+
+      - name: Fix review findings (Claude, one round)
+        if: steps.verdict.outputs.v != 'APPROVE'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            A reviewer requested changes on this automatically generated website change.
+            The review is in /tmp/auto-review/review.md and check output in
+            /tmp/auto-review/checks.txt. Fix every finding, following analytics/PLAYBOOK.md
+            guardrails. If a finding means the change should be dropped, revert that change
+            with Edit and update analytics/experiments.md accordingly.
+            Run node scripts/audit-seo.mjs at the end. Do not commit or push.
+          claude_args: |
+            --model ${{ env.CLAUDE_MODEL }}
+            --max-turns 60
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(node:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(cat:*),Bash(grep:*)"
+
+      - name: Push fixes and re-check
+        if: steps.verdict.outputs.v != 'APPROVE'
+        id: recheck
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -q -m "auto-improve: address review"; git push -q origin "$BRANCH"; }
+          node scripts/audit-seo.mjs > /tmp/auto-review/checks.txt 2>&1 || true
+          rm -f /tmp/auto-review/verdict.txt /tmp/auto-review/review.md
+
+      - name: Re-review (Claude)
+        if: steps.verdict.outputs.v != 'APPROVE'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            You are the independent reviewer for an automatically generated website change.
+            Review `git diff origin/main...HEAD` in this checkout (PR #${{ env.PR }}) strictly
+            against analytics/REVIEW.md. Output of the automated checks is in
+            /tmp/auto-review/checks.txt — a failing check means REQUEST_CHANGES.
+            You did not write this change; be skeptical and concrete.
+            Write the verdict and review files exactly as analytics/REVIEW.md describes.
+          claude_args: |
+            --model ${{ env.CLAUDE_MODEL }}
+            --max-turns 40
+            --allowedTools "Read,Glob,Grep,Write(//tmp/auto-review/**),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(node:*),Bash(ls:*),Bash(cat:*),Bash(grep:*)"
+
+
+      - name: Final verdict
+        id: final
+        run: |
+          if [ "${{ steps.verdict.outputs.v }}" = "APPROVE" ]; then
+            v=APPROVE
+          else
+            v="$(tr -d '[:space:]' < /tmp/auto-review/verdict.txt 2>/dev/null || echo REQUEST_CHANGES)"
+            [ "$v" = "APPROVE" ] || v="REQUEST_CHANGES"
+            { echo "## 自動レビュー（修正後）: $v"; echo; cat /tmp/auto-review/review.md 2>/dev/null; } > /tmp/auto-review/comment.md
+            gh pr comment "$PR" --body-file /tmp/auto-review/comment.md
+          fi
+          echo "v=$v" >> "$GITHUB_OUTPUT"
+          if [ "$v" = "APPROVE" ]; then
+            gh label create auto-approved --color 1D76DB 2>/dev/null || true
+            gh pr edit "$PR" --add-label auto-approved
+          else
+            gh label create needs-human --color D93F0B 2>/dev/null || true
+            gh pr edit "$PR" --add-label needs-human
+          fi
+
+      - name: Merge and deploy
+        if: steps.final.outputs.v == 'APPROVE' && vars.AUTO_MERGE == 'true'
+        run: |
+          gh pr merge "$PR" --squash --delete-branch
+          # Merges made with GITHUB_TOKEN do not trigger push workflows, so start the deploy explicitly.
+          gh workflow run deploy.yml --ref main

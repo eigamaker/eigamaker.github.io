@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main # デプロイをトリガーするブランチ
+  workflow_dispatch: # 自動改善サイクルの自動マージ後に呼び出す
 
 permissions:
   contents: write
