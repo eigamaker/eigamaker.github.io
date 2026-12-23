@@ -11,6 +11,13 @@
     <link rel="alternate" hreflang="ja" href="https://profilecode.codes/ja/" />
     <link rel="alternate" hreflang="en" href="https://profilecode.codes/en/" />
     <link rel="alternate" hreflang="x-default" href="https://profilecode.codes/en/" />
+  <!-- planet -->
+  <meta name="theme-color" content="#4db5f0">
+  <link rel="preload" as="image" href="/assets/planet/img/hero-ja.webp" media="(min-aspect-ratio: 95/100)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/planet/img/hero-ja-m.webp" media="not all and (min-aspect-ratio: 95/100)" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/planet/font/maru-900-ja.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/planet/planet.css">
+  <!-- /planet -->
   <!-- pc:head v1 -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -23,145 +30,208 @@
   <meta name="twitter:image" content="https://profilecode.codes/assets/img/og/og-default.png">
   <script src="/assets/js/analytics.js"></script>
   <!-- /pc:head -->
-  <link rel="stylesheet" href="/assets/css/home.css">
-  <script defer src="/assets/js/home.js"></script>
 </head>
-<body>
+<body style="--hero:url(/assets/planet/img/hero-ja.webp);--hero-m:url(/assets/planet/img/hero-ja-m.webp)">
+<canvas id="world" aria-hidden="true"></canvas>
 <header>
-  <a class="brand" href="/ja/"><i aria-hidden="true"></i>Profilecode</a>
-  <nav>
-    <a href="#types">タイプ図鑑</a>
-    <a href="/ja/mbti/">MBTI</a>
-    <a href="/ja/enneagram/">エニアグラム</a>
-  </nav>
-  <a class="language" href="/en/">English</a>
-  <a class="mini" href="/test.html?lang=ja">診断する ↗</a>
+  <a class="brand" href="/ja/"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="#86cc6d"/><path d="M8 27a13 13 0 0 0 24 0c-6-5-18-5-24 0" fill="#3aa5ea"/><rect x="13" y="4" width="12" height="9" rx="3" fill="#e8432e"/><path d="M15 6.500h8v3h-8z" fill="#fff"/></svg>Profilecode</a>
+  <nav aria-label="メイン"><a href="#types">16タイプ図鑑</a><a href="/ja/mbti/">MBTI</a><a href="/ja/enneagram/">エニアグラム</a><a href="#futari">相性</a></nav>
+  <a class="lang" href="/en/" lang="en">English</a>
+  <a class="btn small" href="/test.html?lang=ja">診断する</a>
 </header>
 <main>
-  <section class="hero">
-    <div>
-      <div class="label">無料性格診断</div>
-      <h1>知らない自分に、<br><em>会いにいこう。</em></h1>
-      <p>友だちとの旅行、最初に決めるのは行き先？ それとも、誰を誘うか？ 40問に答えて、いつもの選択に隠れたあなたの強みを探そう。</p>
-      <a class="start" href="/test.html?lang=ja">無料で診断を始める <span>→</span></a>
-      <small>全40問　·　約5分　·　登録不要</small>
-    </div>
-    <div class="art">
-      <object data="/assets/img/friends.svg" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
-      <button class="cast"><span>↝ タイプをランダムに見る</span></button>
-    </div>
-  </section>
-  <section id="types">
-    <div class="heading">
-      <h2>16タイプ図鑑</h2>
-      <button id="prev" aria-label="前へ">←</button>
-      <button id="next" aria-label="次へ">→</button>
-    </div>
-    <p class="intro">友だちと旅に出たら、あなたが言いそうなひと言はどれ？ カードを開くと、旅の続きと日常で試せるヒントが読めます。</p>
-    <div class="deck">
-      <a href="/ja/mbti/enfp/">
-        <img src="/assets/img/characters/mbti-enfp.svg" alt="" width="130" height="130">
-        <strong>ENFP</strong><b>「この街で映画を撮るなら？」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/intj/">
-        <img src="/assets/img/characters/mbti-intj.svg" alt="" width="130" height="130">
-        <strong>INTJ</strong><b>「夕日から逆算しよう」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/isfp/">
-        <img src="/assets/img/characters/mbti-isfp.svg" alt="" width="130" height="130">
-        <strong>ISFP</strong><b>「この光、あと少し見てたい」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/estj/">
-        <img src="/assets/img/characters/mbti-estj.svg" alt="" width="130" height="130">
-        <strong>ESTJ</strong><b>「切符は私。席、お願い！」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/infp/">
-        <img src="/assets/img/characters/mbti-infp.svg" alt="" width="130" height="130">
-        <strong>INFP</strong><b>「未来の自分に手紙を書こう」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/entp/">
-        <img src="/assets/img/characters/mbti-entp.svg" alt="" width="130" height="130">
-        <strong>ENTP</strong><b>「地図を逆さにしてみない？」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/istj/">
-        <img src="/assets/img/characters/mbti-istj.svg" alt="" width="130" height="130">
-        <strong>ISTJ</strong><b>「帰りの最終、土曜は早いよ」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/esfp/">
-        <img src="/assets/img/characters/mbti-esfp.svg" alt="" width="130" height="130">
-        <strong>ESFP</strong><b>「今の曲、みんなで踊ろう！」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/enfj/">
-        <img src="/assets/img/characters/mbti-enfj.svg" alt="" width="130" height="130">
-        <strong>ENFJ</strong><b>「あの話、みんなにも聞かせて」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/intp/">
-        <img src="/assets/img/characters/mbti-intp.svg" alt="" width="130" height="130">
-        <strong>INTP</strong><b>「この路線、なぜここで曲がる？」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/isfj/">
-        <img src="/assets/img/characters/mbti-isfj.svg" alt="" width="130" height="130">
-        <strong>ISFJ</strong><b>「前に好きって言ってたお茶だよ」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/estp/">
-        <img src="/assets/img/characters/mbti-estp.svg" alt="" width="130" height="130">
-        <strong>ESTP</strong><b>「一本早い船、まだ乗れるかも」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/infj/">
-        <img src="/assets/img/characters/mbti-infj.svg" alt="" width="130" height="130">
-        <strong>INFJ</strong><b>「本当は、少し休みたい？」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/entj/">
-        <img src="/assets/img/characters/mbti-entj.svg" alt="" width="130" height="130">
-        <strong>ENTJ</strong><b>「島に行くなら、何を削ろう？」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/istp/">
-        <img src="/assets/img/characters/mbti-istp.svg" alt="" width="130" height="130">
-        <strong>ISTP</strong><b>「その車輪、ちょっと見せて」</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/ja/mbti/esfj/">
-        <img src="/assets/img/characters/mbti-esfj.svg" alt="" width="130" height="130">
-        <strong>ESFJ</strong><b>「全員で乾杯できる店にしよう」</b><span aria-hidden="true">↗</span>
-      </a>
-    </div>
-    <a href="/ja/16-personality-test/">診断の仕組みを見る ↗</a>
-  </section>
-  <section class="detour">
-    <div class="label">旅のミニゲーム・採点なし</div>
-    <h2>海に着いたら、土砂降り。</h2>
-    <p>こんなとき、まずどうする？ 選んだ答えを開いて、友だちの答えと比べてみよう。</p>
+<div id="trip">
+<section class="hero" data-pos="0">
+  <div>
+    <h1>知らない自分に、<br>会いにいこう。</h1>
+    <p>16の性格タイプが暮らす、小さな星へ。朝の駅から夜の星空まで旅して、あなたに似た誰かに出会う無料の性格診断です。</p>
+    <p class="go"><a class="btn" href="#stop1">旅に出る</a><a class="txt" href="/test.html?lang=ja">すぐ診断する(40問・約5分)</a></p>
+  </div>
+</section>
+
+<section class="stop" id="stop1" data-pos="1">
+  <div class="card">
+    <p class="time">7:52</p>
+    <h2>はじまり駅</h2>
+    <p>ホームに集合。発車まで、あと8分。</p>
+    <ul>
+      <li><a href="/ja/mbti/estj/"><img src="/assets/planet/img/estj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTJ<small>管理者</small></b>誰が何をすれば間に合うかが、すぐ見えてくる。</span></a></li>
+      <li><a href="/ja/mbti/istj/"><img src="/assets/planet/img/istj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTJ<small>管理者</small></b>時刻表の隅の小さな注記に、もう気づいている。</span></a></li>
+    </ul>
+    <fieldset data-axis="j"><legend>旅の朝。かばんに最初に入れたのは？</legend><label><input type="radio" name="j" value="J"><span>行きたい場所を書いたメモ</span></label><label><input type="radio" name="j" value="P"><span>なんでも入る、大きな空き袋</span></label></fieldset>
+  </div>
+  <a class="say" data-t="estj" href="/ja/mbti/estj/">切符は私。席、お願い！</a>
+  <a class="say" data-t="istj" href="/ja/mbti/istj/">帰りの最終、土曜は早いよ</a>
+</section>
+<section class="stop" id="stop2" data-pos="2">
+  <div class="card">
+    <p class="time">9:10</p>
+    <h2>路線図のまえ</h2>
+    <p>乗り換えのすきまにも、気になることは見つかる。</p>
+    <ul>
+      <li><a href="/ja/mbti/intp/"><img src="/assets/planet/img/intp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTP<small>論理学者</small></b>昔の川の跡？ 腑に落ちるまで仮説を組み立てる。</span></a></li>
+      <li><a href="/ja/mbti/istp/"><img src="/assets/planet/img/istp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTP<small>職人</small></b>手を動かし、違いを確かめながら原因を絞る。</span></a></li>
+    </ul>
+  </div>
+  <a class="say" data-t="intp" href="/ja/mbti/intp/">この路線、なぜここで曲がる？</a>
+  <a class="say" data-t="istp" href="/ja/mbti/istp/">その車輪、ちょっと見せて</a>
+</section>
+<section class="stop" id="stop3" data-pos="3">
+  <div class="card">
+    <p class="time">11:30</p>
+    <h2>名画座のある街</h2>
+    <p>定番はどこも混雑中。さて、どこへ行こう。</p>
+    <ul>
+      <li><a href="/ja/mbti/enfp/"><img src="/assets/planet/img/enfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFP<small>キャンペーナー</small></b>誰かの小さな「好き」を、みんなの遊びに変える。</span></a></li>
+      <li><a href="/ja/mbti/entp/"><img src="/assets/planet/img/entp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTP<small>討論者</small></b>行き詰まったら、問いそのものをひっくり返す。</span></a></li>
+    </ul>
+    <fieldset data-axis="n"><legend>知らない路地に入った。先に気づくのは？</legend><label><input type="radio" name="n" value="S"><span>どこかから届く、焼きたての匂い</span></label><label><input type="radio" name="n" value="N"><span>この先に何かありそう、という予感</span></label></fieldset>
+  </div>
+  <a class="say" data-t="enfp" href="/ja/mbti/enfp/">この街で映画を撮るなら？</a>
+  <a class="say" data-t="entp" href="/ja/mbti/entp/">地図を逆さにしてみない？</a>
+</section>
+<section class="stop" id="stop4" data-pos="4">
+  <div class="card">
+    <p class="time">13:40</p>
+    <h2>みなと</h2>
+    <p>島へ渡る船が、もうすぐ出る。</p>
+    <ul>
+      <li><a href="/ja/mbti/estp/"><img src="/assets/planet/img/estp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTP<small>起業家</small></b>動きながら確かめて、選択肢を増やしていく。</span></a></li>
+      <li><a href="/ja/mbti/entj/"><img src="/assets/planet/img/entj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTJ<small>指揮官</small></b>いちばん大事なものを軸に、時間を作り出す。</span></a></li>
+    </ul>
+  </div>
+  <a class="say" data-t="estp" href="/ja/mbti/estp/">一本早い船、まだ乗れるかも</a>
+  <a class="say" data-t="entj" href="/ja/mbti/entj/">島に行くなら、何を削ろう？</a>
+</section>
+<section class="stop" id="stop5" data-pos="5">
+  <div class="card">
+    <p class="time">17:05</p>
+    <h2>夕日の丘</h2>
+    <p>空の色が変わるまで、あと少し。</p>
+    <ul>
+      <li><a href="/ja/mbti/intj/"><img src="/assets/planet/img/intj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTJ<small>建築家</small></b>大切な一瞬のために、先回りして道筋を描く。</span></a></li>
+      <li><a href="/ja/mbti/infp/"><img src="/assets/planet/img/infp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFP<small>仲介者</small></b>何気ない出来事に、大切な意味を見つける。</span></a></li>
+    </ul>
+    <fieldset data-axis="t"><legend>友だちが道を間違えて、しょんぼり。最初のひと言は？</legend><label><input type="radio" name="t" value="T"><span>「この道なら、まだ間に合うよ」</span></label><label><input type="radio" name="t" value="F"><span>「大丈夫、寄り道も楽しいよ」</span></label></fieldset>
+  </div>
+  <a class="say" data-t="intj" href="/ja/mbti/intj/">夕日から逆算しよう</a>
+  <a class="say" data-t="infp" href="/ja/mbti/infp/">未来の自分に手紙を書こう</a>
+</section>
+<section class="stop" id="stop6" data-pos="6">
+  <div class="card">
+    <p class="time">18:40</p>
+    <h2>雨上がりの広場</h2>
+    <p>夕立のあと、水たまりにネオンが映る。</p>
+    <ul>
+      <li><a href="/ja/mbti/isfp/"><img src="/assets/planet/img/isfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFP<small>冒険家</small></b>言葉にしづらい気持ちを、色や音で伝える。</span></a></li>
+      <li><a href="/ja/mbti/esfp/"><img src="/assets/planet/img/esfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFP<small>エンターテイナー</small></b>言葉を交わす前に、一緒に楽しむきっかけを作る。</span></a></li>
+    </ul>
+  </div>
+  <a class="say" data-t="isfp" href="/ja/mbti/isfp/">この光、あと少し見てたい</a>
+  <a class="say" data-t="esfp" href="/ja/mbti/esfp/">今の曲、みんなで踊ろう！</a>
+</section>
+<section class="stop" id="stop7" data-pos="7">
+  <div class="card">
+    <p class="time">20:15</p>
+    <h2>宿の夕ごはん</h2>
+    <p>全員そろって、湯のみで乾杯。</p>
+    <ul>
+      <li><a href="/ja/mbti/esfj/"><img src="/assets/planet/img/esfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFJ<small>領事</small></b>一人ひとりの事情をつないで、輪を作る。</span></a></li>
+      <li><a href="/ja/mbti/isfj/"><img src="/assets/planet/img/isfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFJ<small>擁護者</small></b>何気ない会話を覚えていて、気遣いを形にする。</span></a></li>
+    </ul>
+    <fieldset data-axis="e"><legend>夕ごはんのあと、部屋に戻ったら？</legend><label><input type="radio" name="e" value="E"><span>「もうひと遊び、しない？」</span></label><label><input type="radio" name="e" value="I"><span>窓辺でひとり、今日を思い返す</span></label></fieldset>
+  </div>
+  <a class="say" data-t="esfj" href="/ja/mbti/esfj/">全員で乾杯できる店にしよう</a>
+  <a class="say" data-t="isfj" href="/ja/mbti/isfj/">前に好きって言ってたお茶だよ</a>
+</section>
+<section class="stop" id="stop8" data-pos="8">
+  <div class="card">
+    <p class="time">22:30</p>
+    <h2>星見の丘</h2>
+    <p>たき火のそばで、声が少し小さくなる。</p>
+    <ul>
+      <li><a href="/ja/mbti/infj/"><img src="/assets/planet/img/infj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFJ<small>提唱者</small></b>言葉の奥にある気持ちを想像して、そっと確かめる。</span></a></li>
+      <li><a href="/ja/mbti/enfj/"><img src="/assets/planet/img/enfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFJ<small>教師</small></b>誰のどんな一面が輝きそうか、よく見ている。</span></a></li>
+    </ul>
+  </div>
+  <a class="say" data-t="infj" href="/ja/mbti/infj/">本当は、少し休みたい？</a>
+  <a class="say" data-t="enfj" href="/ja/mbti/enfj/">あの話、みんなにも聞かせて</a>
+</section>
+<section class="finale" id="hoshizora" data-pos="9">
+  <div>
+    <h2>選んだ答えが、星座になる。</h2>
+    <svg id="sky" viewBox="0 0 640 190" role="img" aria-label="4つの答えでできた星座"></svg>
+    <div id="result" aria-live="polite"><p>旅の途中の4つの質問に答えると、ここに星がともります。</p></div>
+    <p class="go"><a class="btn" href="/test.html?lang=ja">40問の本診断で確かめる</a><button class="txt" id="again" type="button">旅をやり直す</button></p>
+  </div>
+</section>
+</div>
+<section id="types"><div class="wrap">
+  <h2>16タイプ図鑑</h2>
+  <p>友だちと旅に出たら、あなたが言いそうなひと言はどれ？ 気になる住人を訪ねると、旅の続きと、日常で試せるヒントが読めます。</p>
+  <div class="row"><h3>ひらめきで問いを解く</h3><ul>
+    <li><a href="/ja/mbti/intj/"><img src="/assets/planet/img/intj.webp" alt="INTJのキャラクター" width="220" height="220" loading="lazy"><b>INTJ</b><span>建築家</span><em>「夕日から逆算しよう」</em></a></li>
+    <li><a href="/ja/mbti/intp/"><img src="/assets/planet/img/intp.webp" alt="INTPのキャラクター" width="220" height="220" loading="lazy"><b>INTP</b><span>論理学者</span><em>「この路線、なぜここで曲がる？」</em></a></li>
+    <li><a href="/ja/mbti/entj/"><img src="/assets/planet/img/entj.webp" alt="ENTJのキャラクター" width="220" height="220" loading="lazy"><b>ENTJ</b><span>指揮官</span><em>「島に行くなら、何を削ろう？」</em></a></li>
+    <li><a href="/ja/mbti/entp/"><img src="/assets/planet/img/entp.webp" alt="ENTPのキャラクター" width="220" height="220" loading="lazy"><b>ENTP</b><span>討論者</span><em>「地図を逆さにしてみない？」</em></a></li>
+  </ul></div>
+  <div class="row"><h3>理想と気持ちを大切に</h3><ul>
+    <li><a href="/ja/mbti/infj/"><img src="/assets/planet/img/infj.webp" alt="INFJのキャラクター" width="220" height="220" loading="lazy"><b>INFJ</b><span>提唱者</span><em>「本当は、少し休みたい？」</em></a></li>
+    <li><a href="/ja/mbti/infp/"><img src="/assets/planet/img/infp.webp" alt="INFPのキャラクター" width="220" height="220" loading="lazy"><b>INFP</b><span>仲介者</span><em>「未来の自分に手紙を書こう」</em></a></li>
+    <li><a href="/ja/mbti/enfj/"><img src="/assets/planet/img/enfj.webp" alt="ENFJのキャラクター" width="220" height="220" loading="lazy"><b>ENFJ</b><span>教師</span><em>「あの話、みんなにも聞かせて」</em></a></li>
+    <li><a href="/ja/mbti/enfp/"><img src="/assets/planet/img/enfp.webp" alt="ENFPのキャラクター" width="220" height="220" loading="lazy"><b>ENFP</b><span>キャンペーナー</span><em>「この街で映画を撮るなら？」</em></a></li>
+  </ul></div>
+  <div class="row"><h3>みんなの足もとを支える</h3><ul>
+    <li><a href="/ja/mbti/istj/"><img src="/assets/planet/img/istj.webp" alt="ISTJのキャラクター" width="220" height="220" loading="lazy"><b>ISTJ</b><span>管理者</span><em>「帰りの最終、土曜は早いよ」</em></a></li>
+    <li><a href="/ja/mbti/isfj/"><img src="/assets/planet/img/isfj.webp" alt="ISFJのキャラクター" width="220" height="220" loading="lazy"><b>ISFJ</b><span>擁護者</span><em>「前に好きって言ってたお茶だよ」</em></a></li>
+    <li><a href="/ja/mbti/estj/"><img src="/assets/planet/img/estj.webp" alt="ESTJのキャラクター" width="220" height="220" loading="lazy"><b>ESTJ</b><span>管理者</span><em>「切符は私。席、お願い！」</em></a></li>
+    <li><a href="/ja/mbti/esfj/"><img src="/assets/planet/img/esfj.webp" alt="ESFJのキャラクター" width="220" height="220" loading="lazy"><b>ESFJ</b><span>領事</span><em>「全員で乾杯できる店にしよう」</em></a></li>
+  </ul></div>
+  <div class="row"><h3>いまこの瞬間を楽しむ</h3><ul>
+    <li><a href="/ja/mbti/istp/"><img src="/assets/planet/img/istp.webp" alt="ISTPのキャラクター" width="220" height="220" loading="lazy"><b>ISTP</b><span>職人</span><em>「その車輪、ちょっと見せて」</em></a></li>
+    <li><a href="/ja/mbti/isfp/"><img src="/assets/planet/img/isfp.webp" alt="ISFPのキャラクター" width="220" height="220" loading="lazy"><b>ISFP</b><span>冒険家</span><em>「この光、あと少し見てたい」</em></a></li>
+    <li><a href="/ja/mbti/estp/"><img src="/assets/planet/img/estp.webp" alt="ESTPのキャラクター" width="220" height="220" loading="lazy"><b>ESTP</b><span>起業家</span><em>「一本早い船、まだ乗れるかも」</em></a></li>
+    <li><a href="/ja/mbti/esfp/"><img src="/assets/planet/img/esfp.webp" alt="ESFPのキャラクター" width="220" height="220" loading="lazy"><b>ESFP</b><span>エンターテイナー</span><em>「今の曲、みんなで踊ろう！」</em></a></li>
+  </ul></div>
+</div></section>
+<section id="futari"><div class="wrap">
+  <div><h2>ふたりで旅に出たら</h2>
+  <p>タイプをふたつ選ぶと、似ているところと、違うから面白いところが見えてきます。</p>
+  <div class="pick"><label for="pa">わたし</label><select id="pa"><option value="intj">INTJ 建築家</option><option value="intp">INTP 論理学者</option><option value="entj">ENTJ 指揮官</option><option value="entp">ENTP 討論者</option><option value="infj">INFJ 提唱者</option><option value="infp" selected>INFP 仲介者</option><option value="enfj">ENFJ 教師</option><option value="enfp">ENFP キャンペーナー</option><option value="istj">ISTJ 管理者</option><option value="isfj">ISFJ 擁護者</option><option value="estj">ESTJ 管理者</option><option value="esfj">ESFJ 領事</option><option value="istp">ISTP 職人</option><option value="isfp">ISFP 冒険家</option><option value="estp">ESTP 起業家</option><option value="esfp">ESFP エンターテイナー</option></select><label for="pb">あの人</label><select id="pb"><option value="intj">INTJ 建築家</option><option value="intp">INTP 論理学者</option><option value="entj" selected>ENTJ 指揮官</option><option value="entp">ENTP 討論者</option><option value="infj">INFJ 提唱者</option><option value="infp">INFP 仲介者</option><option value="enfj">ENFJ 教師</option><option value="enfp">ENFP キャンペーナー</option><option value="istj">ISTJ 管理者</option><option value="isfj">ISFJ 擁護者</option><option value="estj">ESTJ 管理者</option><option value="esfj">ESFJ 領事</option><option value="istp">ISTP 職人</option><option value="isfp">ISFP 冒険家</option><option value="estp">ESTP 起業家</option><option value="esfp">ESFP エンターテイナー</option></select></div>
+  <p class="go"><a class="btn" href="/compatibility/?lang=ja">ふたりで相性診断を受ける</a></p></div>
+  <div class="pair"><div class="duo"><img id="ia" src="/assets/planet/img/infp.webp" alt="INFP" width="260" height="260" loading="lazy"><img id="ib" src="/assets/planet/img/entj.webp" alt="ENTJ" width="260" height="260" loading="lazy"></div><ul id="axes"></ul></div>
+</div></section>
+<section id="ame"><div class="wrap">
+  <h2>海に着いたら、土砂降り。</h2>
+  <p>こんなとき、まずどうする？ 選んだ答えを開いて、友だちの答えと比べてみよう。</p>
+  <div class="ans">
     <details><summary>先に屋根のある場所を探す</summary><p>天気が変わる前に、みんなが一息つける場所を確保する。そんな気配り、あなたが旅先でしてもらったらどう感じる？</p></details>
     <details><summary>雨の日にしか撮れない写真を探す</summary><p>傘の花、濡れた石畳、逆さまに映る街。予定が崩れたおかげで見つけたものに、写真のタイトルをつけるなら？</p></details>
     <details><summary>みんなに「どうしたい？」と聞く</summary><p>「宿で昼寝」と「雨の中を散歩」で真っ二つ。別行動もありだとしたら、あなた自身はどっちに行きたい？</p></details>
-    <p>同じ人でも、旅の仲間やその日の気分で答えは変わります。診断結果も、当てはまるところと違うところを探しながら読んでみてください。</p>
-    <a class="start" href="/test.html?lang=ja">40問で自分を知る <span>→</span></a>
-  </section>
+  </div>
+  <p>同じ人でも、旅の仲間やその日の気分で答えは変わります。診断結果も、当てはまるところと違うところを探しながら読んでみてください。</p>
+</div></section>
+<section id="shikumi"><div class="wrap">
+  <div><h2>40の質問で、4つの角度から</h2>
+  <p>ひとつの答えを、4つの理論で読み解きます。約5分、登録はいりません。</p>
+  <p class="go"><a class="btn" href="/test.html?lang=ja">無料で診断を始める</a><a class="txt" href="/ja/16-personality-test/">診断の仕組みを見る</a></p></div>
+  <dl><div><dt>Profilecode</dt><dd>独自の質問で見る、あなたの全体像</dd></div><div><dt>MBTI</dt><dd>16タイプのうち、どの住人に近いか</dd></div><div><dt>16PF</dt><dd>16の性格因子の強弱</dd></div><div><dt>DISC</dt><dd>人と動くときの行動のくせ</dd></div></dl>
+</div></section>
 </main>
 <footer>
-  <div><b>Profilecode</b>
+  <div><b>Profilecode</b><nav aria-label="フッター">
     <a href="/ja/mbti/">MBTI</a>
     <a href="/ja/enneagram/">エニアグラム</a>
+    <a href="/compatibility/?lang=ja">相性診断</a>
     <a href="/privacy-policy.html">プライバシー</a>
     <a href="/eula.html">利用規約</a>
     <a href="/contact.html">お問い合わせ</a>
     <a href="https://apps.apple.com/jp/app/profilecode-codes/id6747016000">App Store</a>
     <a href="https://play.google.com/store/apps/details?id=com.profilecode.profilecode">Google Play</a>
-  </div>
-  <div class="lang-switcher">
-            <a href="/en/">English</a>
-            <a href="/ja/">日本語</a>
-            <a href="/ko/">한국어</a>
-            <a href="/zh/">简体中文</a>
-            <a href="/zh_hant/">繁體中文</a>
-            <a href="/fr/">Français</a>
-            <a href="/es/">Español</a>
-            <a href="/de/">Deutsch</a>
-            <a href="/pt/">Português</a>
-            <a href="/it/">Italiano</a>
-            <a href="/id/">Bahasa Indonesia</a>
-            <a href="/hi/">हिन्दी</a>
-            <a href="/ar/">العربية</a>
-        </div>
+  </nav></div>
+  <nav class="langs" aria-label="言語"><a href="/en/">English</a><a href="/ja/">日本語</a><a href="/ko/">한국어</a><a href="/zh/">简体中文</a><a href="/zh_hant/">繁體中文</a><a href="/fr/">Français</a><a href="/es/">Español</a><a href="/de/">Deutsch</a><a href="/pt/">Português</a><a href="/it/">Italiano</a><a href="/id/">Bahasa Indonesia</a><a href="/hi/">हिन्दी</a><a href="/ar/">العربية</a></nav>
 </footer>
+<script type="application/json" id="strings">{"lang":"ja","names":{"estj":"管理者","istj":"管理者","intp":"論理学者","istp":"職人","enfp":"キャンペーナー","entp":"討論者","estp":"起業家","entj":"指揮官","intj":"建築家","infp":"仲介者","isfp":"冒険家","esfp":"エンターテイナー","esfj":"領事","isfj":"擁護者","infj":"提唱者","enfj":"教師"},"signs":{"station":"はじまり駅","cinema":"名画座","shop":"おみやげ","cafe":"喫茶","music":"音楽"},"letters":{"E":"広がる","I":"深まる","S":"確かめる","N":"ひらめく","T":"筋道","F":"気持ち","J":"計画","P":"即興"},"comma":"、","both":"どちらも{p}","and":"{p}と{q}","result":"\u003ch3>旅の相棒は、{type}({name})\u003c/h3>\u003cp>4問だけの、今日の気分の見立てです。\u003ca href=\"{url}\">{type}を訪ねる\u003c/a>\u003c/p>","left":"\u003cp>あと{n}問で星座が完成します。{places}で待っています。\u003c/p>","left1":"\u003cp>あと1問で星座が完成します。{places}で待っています。\u003c/p>","axes":[["エネルギーのたまり方が似ている","にぎやかさと静けさ、両方の楽しみ方を知れる"],["話の入り口が似ている","細部と全体を、ふたりで見渡せる"],["決め手になるものが似ている","正しさと優しさを、持ち寄れる"],["旅の進め方が似ている","安心と寄り道が、同じ旅に入る"]]}</script>
+<script type="module" src="/assets/planet/home.js"></script>
 </body>
 </html>
