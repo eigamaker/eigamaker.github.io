@@ -45,7 +45,10 @@
     COMPAT_PERMLINK_CREATED: 'compat_permlink_created',
     COMPAT_PERMLINK_OPENED: 'compat_permlink_opened',
     COMPAT_SIGNUP: 'compat_signup_from_compat',
-    COMPAT_GROUP_APP_CLICKED: 'compat_group_app_clicked'
+    COMPAT_GROUP_APP_CLICKED: 'compat_group_app_clicked',
+    TRIP_QUESTION_ANSWERED: 'trip_question_answered',
+    TRIP_COMPLETED: 'trip_completed',
+    TRIP_TYPE_CLICKED: 'trip_type_clicked'
   };
 
   window.pcTrack = function (eventName, params) {

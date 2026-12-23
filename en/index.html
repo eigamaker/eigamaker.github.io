@@ -21,6 +21,13 @@
     <meta property="twitter:url" content="https://profilecode.codes/en/">
     <meta property="twitter:title" content="Profilecode - Discover Your Personality Type">
     <meta property="twitter:description" content="Free MBTI, 16 Personality Test, and Enneagram tests.">
+  <!-- planet -->
+  <meta name="theme-color" content="#4db5f0">
+  <link rel="preload" as="image" href="/assets/planet/img/hero-en.webp" media="(min-aspect-ratio: 95/100)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/planet/img/hero-en-m.webp" media="not all and (min-aspect-ratio: 95/100)" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/planet/font/maru-900-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/planet/planet.css">
+  <!-- /planet -->
   <!-- pc:head v1 -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -33,145 +40,208 @@
   <meta name="twitter:image" content="https://profilecode.codes/assets/img/og/og-default.png">
   <script src="/assets/js/analytics.js"></script>
   <!-- /pc:head -->
-  <link rel="stylesheet" href="/assets/css/home.css">
-  <script defer src="/assets/js/home.js"></script>
 </head>
-<body>
+<body style="--hero:url(/assets/planet/img/hero-en.webp);--hero-m:url(/assets/planet/img/hero-en-m.webp)">
+<canvas id="world" aria-hidden="true"></canvas>
 <header>
-  <a class="brand" href="/en/"><i aria-hidden="true"></i>Profilecode</a>
-  <nav>
-    <a href="#types">Personality types</a>
-    <a href="/en/mbti/">MBTI</a>
-    <a href="/en/enneagram/">Enneagram</a>
-  </nav>
-  <a class="language" href="/ja/">日本語</a>
-  <a class="mini" href="/test.html?lang=en">Take the test ↗</a>
+  <a class="brand" href="/en/"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="#86cc6d"/><path d="M8 27a13 13 0 0 0 24 0c-6-5-18-5-24 0" fill="#3aa5ea"/><rect x="13" y="4" width="12" height="9" rx="3" fill="#e8432e"/><path d="M15 6.500h8v3h-8z" fill="#fff"/></svg>Profilecode</a>
+  <nav aria-label="Main"><a href="#types">The 16 types</a><a href="/en/mbti/">MBTI</a><a href="/en/enneagram/">Enneagram</a><a href="#futari">Compatibility</a></nav>
+  <a class="lang" href="/ja/" lang="ja">日本語</a>
+  <a class="btn small" href="/test.html?lang=en">Take the test</a>
 </header>
 <main>
-  <section class="hero">
-    <div>
-      <div class="label">Free personality test</div>
-      <h1>Meet your<br><em>inner self.</em></h1>
-      <p>When you plan a trip, what comes first — the place or the people? Explore the strengths behind your everyday choices in 40 questions.</p>
-      <a class="start" href="/test.html?lang=en">Find my type <span>→</span></a>
-      <small>40 questions　·　5 minutes　·　No sign-up</small>
-    </div>
-    <div class="art">
-      <object data="/assets/img/friends.svg" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
-      <button class="cast"><span>↝ Surprise me</span></button>
-    </div>
-  </section>
-  <section id="types">
-    <div class="heading">
-      <h2>Explore the 16 types</h2>
-      <button id="prev" aria-label="Previous types">←</button>
-      <button id="next" aria-label="Next types">→</button>
-    </div>
-    <p class="intro">Picture a trip with friends. Which line sounds like you? Open a card for the rest of the story and a small experiment to try at home.</p>
-    <div class="deck">
-      <a href="/en/mbti/enfp/">
-        <img src="/assets/img/characters/mbti-enfp.svg" alt="" width="130" height="130">
-        <strong>ENFP</strong><b>“What if we shot a movie here?”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/intj/">
-        <img src="/assets/img/characters/mbti-intj.svg" alt="" width="130" height="130">
-        <strong>INTJ</strong><b>“Let’s work back from sunset.”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/isfp/">
-        <img src="/assets/img/characters/mbti-isfp.svg" alt="" width="130" height="130">
-        <strong>ISFP</strong><b>“Can we stay for this light?”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/estj/">
-        <img src="/assets/img/characters/mbti-estj.svg" alt="" width="130" height="130">
-        <strong>ESTJ</strong><b>“I’ll get tickets. Seats?”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/infp/">
-        <img src="/assets/img/characters/mbti-infp.svg" alt="" width="130" height="130">
-        <strong>INFP</strong><b>“A postcard to my future self?”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/entp/">
-        <img src="/assets/img/characters/mbti-entp.svg" alt="" width="130" height="130">
-        <strong>ENTP</strong><b>“What if we flip the map?”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/istj/">
-        <img src="/assets/img/characters/mbti-istj.svg" alt="" width="130" height="130">
-        <strong>ISTJ</strong><b>“Last train’s earlier on Saturdays.”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/esfp/">
-        <img src="/assets/img/characters/mbti-esfp.svg" alt="" width="130" height="130">
-        <strong>ESFP</strong><b>“I know this song!”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/enfj/">
-        <img src="/assets/img/characters/mbti-enfj.svg" alt="" width="130" height="130">
-        <strong>ENFJ</strong><b>“Tell them about the stars!”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/intp/">
-        <img src="/assets/img/characters/mbti-intp.svg" alt="" width="130" height="130">
-        <strong>INTP</strong><b>“Why does the line bend here?”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/isfj/">
-        <img src="/assets/img/characters/mbti-isfj.svg" alt="" width="130" height="130">
-        <strong>ISFJ</strong><b>“I found that tea you liked.”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/estp/">
-        <img src="/assets/img/characters/mbti-estp.svg" alt="" width="130" height="130">
-        <strong>ESTP</strong><b>“Could we catch that ferry?”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/infj/">
-        <img src="/assets/img/characters/mbti-infj.svg" alt="" width="130" height="130">
-        <strong>INFJ</strong><b>“Would a break feel good?”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/entj/">
-        <img src="/assets/img/characters/mbti-entj.svg" alt="" width="130" height="130">
-        <strong>ENTJ</strong><b>“What can we skip for the island?”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/istp/">
-        <img src="/assets/img/characters/mbti-istp.svg" alt="" width="130" height="130">
-        <strong>ISTP</strong><b>“Can I see that wheel?”</b><span aria-hidden="true">↗</span>
-      </a>
-      <a href="/en/mbti/esfj/">
-        <img src="/assets/img/characters/mbti-esfj.svg" alt="" width="130" height="130">
-        <strong>ESFJ</strong><b>“Let’s find a table for everyone.”</b><span aria-hidden="true">↗</span>
-      </a>
-    </div>
-    <a href="/en/16-personality-test/">How the test works ↗</a>
-  </section>
-  <section class="detour">
-    <div class="label">A quick detour · Just for fun</div>
-    <h2>You reach the beach. It pours.</h2>
-    <p>What’s your first move? Pick a response, then compare notes with a friend.</p>
+<div id="trip">
+<section class="hero" data-pos="0">
+  <div>
+    <h1>Meet your<br>inner self.</h1>
+    <p>Sixteen personality types share one small planet. Travel from morning to starry night, meet someone a lot like you, then take the free personality test.</p>
+    <p class="go"><a class="btn" href="#stop1">Start the trip</a><a class="txt" href="/test.html?lang=en">Skip to the test (40 questions, 5 min)</a></p>
+  </div>
+</section>
+
+<section class="stop" id="stop1" data-pos="1">
+  <div class="card">
+    <p class="time">7:52</p>
+    <h2>First Stop station</h2>
+    <p>Everyone’s on the platform. Eight minutes to go.</p>
+    <ul>
+      <li><a href="/en/mbti/estj/"><img src="/assets/planet/img/estj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTJ<small>The Executive</small></b>Sees at once who should do what.</span></a></li>
+      <li><a href="/en/mbti/istj/"><img src="/assets/planet/img/istj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTJ<small>The Logistician</small></b>Has already read the timetable’s footnote.</span></a></li>
+    </ul>
+    <fieldset data-axis="j"><legend>What goes in your bag first?</legend><label><input type="radio" name="j" value="J"><span>A list of places I want to see</span></label><label><input type="radio" name="j" value="P"><span>A big empty tote, for whatever I find</span></label></fieldset>
+  </div>
+  <a class="say" data-t="estj" href="/en/mbti/estj/">I’ll get tickets. Seats?</a>
+  <a class="say" data-t="istj" href="/en/mbti/istj/">Last train’s earlier on Saturdays.</a>
+</section>
+<section class="stop" id="stop2" data-pos="2">
+  <div class="card">
+    <p class="time">9:10</p>
+    <h2>By the route map</h2>
+    <p>Even a change of trains has something to look into.</p>
+    <ul>
+      <li><a href="/en/mbti/intp/"><img src="/assets/planet/img/intp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTP<small>The Logician</small></b>Builds and tests explanations for fun.</span></a></li>
+      <li><a href="/en/mbti/istp/"><img src="/assets/planet/img/istp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTP<small>The Virtuoso</small></b>Tests one part at a time to find the fault.</span></a></li>
+    </ul>
+  </div>
+  <a class="say" data-t="intp" href="/en/mbti/intp/">Why does the line bend here?</a>
+  <a class="say" data-t="istp" href="/en/mbti/istp/">Can I see that wheel?</a>
+</section>
+<section class="stop" id="stop3" data-pos="3">
+  <div class="card">
+    <p class="time">11:30</p>
+    <h2>The old cinema</h2>
+    <p>Every landmark is packed. Where to instead?</p>
+    <ul>
+      <li><a href="/en/mbti/enfp/"><img src="/assets/planet/img/enfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFP<small>The Campaigner</small></b>Turns a flicker of interest into a game.</span></a></li>
+      <li><a href="/en/mbti/entp/"><img src="/assets/planet/img/entp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTP<small>The Debater</small></b>When a plan stalls, changes the question.</span></a></li>
+    </ul>
+    <fieldset data-axis="n"><legend>You turn down an unknown alley. What do you notice first?</legend><label><input type="radio" name="n" value="S"><span>The smell of fresh bread nearby</span></label><label><input type="radio" name="n" value="N"><span>A hunch there’s something further on</span></label></fieldset>
+  </div>
+  <a class="say" data-t="enfp" href="/en/mbti/enfp/">What if we shot a movie here?</a>
+  <a class="say" data-t="entp" href="/en/mbti/entp/">What if we flip the map?</a>
+</section>
+<section class="stop" id="stop4" data-pos="4">
+  <div class="card">
+    <p class="time">13:40</p>
+    <h2>The harbor</h2>
+    <p>The island ferry is about to leave.</p>
+    <ul>
+      <li><a href="/en/mbti/estp/"><img src="/assets/planet/img/estp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTP<small>The Entrepreneur</small></b>Learns fast by acting on what’s there.</span></a></li>
+      <li><a href="/en/mbti/entj/"><img src="/assets/planet/img/entj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTJ<small>The Commander</small></b>Trims the route to protect what matters.</span></a></li>
+    </ul>
+  </div>
+  <a class="say" data-t="estp" href="/en/mbti/estp/">Could we catch that ferry?</a>
+  <a class="say" data-t="entj" href="/en/mbti/entj/">What can we skip for the island?</a>
+</section>
+<section class="stop" id="stop5" data-pos="5">
+  <div class="card">
+    <p class="time">17:05</p>
+    <h2>Sunset hill</h2>
+    <p>The sky is about to change color.</p>
+    <ul>
+      <li><a href="/en/mbti/intj/"><img src="/assets/planet/img/intj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTJ<small>The Architect</small></b>Plans several moves ahead for one moment.</span></a></li>
+      <li><a href="/en/mbti/infp/"><img src="/assets/planet/img/infp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFP<small>The Mediator</small></b>Finds meaning in ordinary objects.</span></a></li>
+    </ul>
+    <fieldset data-axis="t"><legend>A friend got everyone lost and feels bad. What do you say first?</legend><label><input type="radio" name="t" value="T"><span>“This road still gets us there in time.”</span></label><label><input type="radio" name="t" value="F"><span>“It’s fine, I like a detour.”</span></label></fieldset>
+  </div>
+  <a class="say" data-t="intj" href="/en/mbti/intj/">Let’s work back from sunset.</a>
+  <a class="say" data-t="infp" href="/en/mbti/infp/">A postcard to my future self?</a>
+</section>
+<section class="stop" id="stop6" data-pos="6">
+  <div class="card">
+    <p class="time">18:40</p>
+    <h2>The square after rain</h2>
+    <p>Neon signs ripple in the puddles.</p>
+    <ul>
+      <li><a href="/en/mbti/isfp/"><img src="/assets/planet/img/isfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFP<small>The Adventurer</small></b>Shares feelings through color and sound.</span></a></li>
+      <li><a href="/en/mbti/esfp/"><img src="/assets/planet/img/esfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFP<small>The Entertainer</small></b>Shares the moment before a word is said.</span></a></li>
+    </ul>
+  </div>
+  <a class="say" data-t="isfp" href="/en/mbti/isfp/">Can we stay for this light?</a>
+  <a class="say" data-t="esfp" href="/en/mbti/esfp/">I know this song!</a>
+</section>
+<section class="stop" id="stop7" data-pos="7">
+  <div class="card">
+    <p class="time">20:15</p>
+    <h2>Dinner at the inn</h2>
+    <p>All here at last. Cheers, with teacups.</p>
+    <ul>
+      <li><a href="/en/mbti/esfj/"><img src="/assets/planet/img/esfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFJ<small>The Consul</small></b>Weaves individual needs into one plan.</span></a></li>
+      <li><a href="/en/mbti/isfj/"><img src="/assets/planet/img/isfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFJ<small>The Defender</small></b>Remembers small things and acts on them.</span></a></li>
+    </ul>
+    <fieldset data-axis="e"><legend>After dinner, back at the room?</legend><label><input type="radio" name="e" value="E"><span>“One more game, anyone?”</span></label><label><input type="radio" name="e" value="I"><span>A quiet seat by the window</span></label></fieldset>
+  </div>
+  <a class="say" data-t="esfj" href="/en/mbti/esfj/">Let’s find a table for everyone.</a>
+  <a class="say" data-t="isfj" href="/en/mbti/isfj/">I found that tea you liked.</a>
+</section>
+<section class="stop" id="stop8" data-pos="8">
+  <div class="card">
+    <p class="time">22:30</p>
+    <h2>Stargazing hill</h2>
+    <p>By the campfire, voices get a little softer.</p>
+    <ul>
+      <li><a href="/en/mbti/infj/"><img src="/assets/planet/img/infj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFJ<small>The Advocate</small></b>Notices the change, and asks quietly.</span></a></li>
+      <li><a href="/en/mbti/enfj/"><img src="/assets/planet/img/enfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFJ<small>The Protagonist</small></b>Knows who has something to share.</span></a></li>
+    </ul>
+  </div>
+  <a class="say" data-t="infj" href="/en/mbti/infj/">Would a break feel good?</a>
+  <a class="say" data-t="enfj" href="/en/mbti/enfj/">Tell them about the stars!</a>
+</section>
+<section class="finale" id="hoshizora" data-pos="9">
+  <div>
+    <h2>Your answers become a constellation.</h2>
+    <svg id="sky" viewBox="0 0 640 190" role="img" aria-label="A constellation made from four answers"></svg>
+    <div id="result" aria-live="polite"><p>Answer the four questions along the way and your stars light up here.</p></div>
+    <p class="go"><a class="btn" href="/test.html?lang=en">Check it with the full test</a><button class="txt" id="again" type="button">Start over</button></p>
+  </div>
+</section>
+</div>
+<section id="types"><div class="wrap">
+  <h2>Explore the 16 types</h2>
+  <p>Picture a trip with friends. Which line sounds like you? Visit a type for the rest of the story and a small experiment to try at home.</p>
+  <div class="row"><h3>Solve it with a new idea</h3><ul>
+    <li><a href="/en/mbti/intj/"><img src="/assets/planet/img/intj.webp" alt="INTJ character" width="220" height="220" loading="lazy"><b>INTJ</b><span>The Architect</span><em>“Let’s work back from sunset.”</em></a></li>
+    <li><a href="/en/mbti/intp/"><img src="/assets/planet/img/intp.webp" alt="INTP character" width="220" height="220" loading="lazy"><b>INTP</b><span>The Logician</span><em>“Why does the line bend here?”</em></a></li>
+    <li><a href="/en/mbti/entj/"><img src="/assets/planet/img/entj.webp" alt="ENTJ character" width="220" height="220" loading="lazy"><b>ENTJ</b><span>The Commander</span><em>“What can we skip for the island?”</em></a></li>
+    <li><a href="/en/mbti/entp/"><img src="/assets/planet/img/entp.webp" alt="ENTP character" width="220" height="220" loading="lazy"><b>ENTP</b><span>The Debater</span><em>“What if we flip the map?”</em></a></li>
+  </ul></div>
+  <div class="row"><h3>Follow ideals and feelings</h3><ul>
+    <li><a href="/en/mbti/infj/"><img src="/assets/planet/img/infj.webp" alt="INFJ character" width="220" height="220" loading="lazy"><b>INFJ</b><span>The Advocate</span><em>“Would a break feel good?”</em></a></li>
+    <li><a href="/en/mbti/infp/"><img src="/assets/planet/img/infp.webp" alt="INFP character" width="220" height="220" loading="lazy"><b>INFP</b><span>The Mediator</span><em>“A postcard to my future self?”</em></a></li>
+    <li><a href="/en/mbti/enfj/"><img src="/assets/planet/img/enfj.webp" alt="ENFJ character" width="220" height="220" loading="lazy"><b>ENFJ</b><span>The Protagonist</span><em>“Tell them about the stars!”</em></a></li>
+    <li><a href="/en/mbti/enfp/"><img src="/assets/planet/img/enfp.webp" alt="ENFP character" width="220" height="220" loading="lazy"><b>ENFP</b><span>The Campaigner</span><em>“What if we shot a movie here?”</em></a></li>
+  </ul></div>
+  <div class="row"><h3>Keep everyone on solid ground</h3><ul>
+    <li><a href="/en/mbti/istj/"><img src="/assets/planet/img/istj.webp" alt="ISTJ character" width="220" height="220" loading="lazy"><b>ISTJ</b><span>The Logistician</span><em>“Last train’s earlier on Saturdays.”</em></a></li>
+    <li><a href="/en/mbti/isfj/"><img src="/assets/planet/img/isfj.webp" alt="ISFJ character" width="220" height="220" loading="lazy"><b>ISFJ</b><span>The Defender</span><em>“I found that tea you liked.”</em></a></li>
+    <li><a href="/en/mbti/estj/"><img src="/assets/planet/img/estj.webp" alt="ESTJ character" width="220" height="220" loading="lazy"><b>ESTJ</b><span>The Executive</span><em>“I’ll get tickets. Seats?”</em></a></li>
+    <li><a href="/en/mbti/esfj/"><img src="/assets/planet/img/esfj.webp" alt="ESFJ character" width="220" height="220" loading="lazy"><b>ESFJ</b><span>The Consul</span><em>“Let’s find a table for everyone.”</em></a></li>
+  </ul></div>
+  <div class="row"><h3>Enjoy what’s here right now</h3><ul>
+    <li><a href="/en/mbti/istp/"><img src="/assets/planet/img/istp.webp" alt="ISTP character" width="220" height="220" loading="lazy"><b>ISTP</b><span>The Virtuoso</span><em>“Can I see that wheel?”</em></a></li>
+    <li><a href="/en/mbti/isfp/"><img src="/assets/planet/img/isfp.webp" alt="ISFP character" width="220" height="220" loading="lazy"><b>ISFP</b><span>The Adventurer</span><em>“Can we stay for this light?”</em></a></li>
+    <li><a href="/en/mbti/estp/"><img src="/assets/planet/img/estp.webp" alt="ESTP character" width="220" height="220" loading="lazy"><b>ESTP</b><span>The Entrepreneur</span><em>“Could we catch that ferry?”</em></a></li>
+    <li><a href="/en/mbti/esfp/"><img src="/assets/planet/img/esfp.webp" alt="ESFP character" width="220" height="220" loading="lazy"><b>ESFP</b><span>The Entertainer</span><em>“I know this song!”</em></a></li>
+  </ul></div>
+</div></section>
+<section id="futari"><div class="wrap">
+  <div><h2>If you two took a trip</h2>
+  <p>Pick two types to see where you’re alike, and where being different makes it fun.</p>
+  <div class="pick"><label for="pa">Me</label><select id="pa"><option value="intj">INTJ The Architect</option><option value="intp">INTP The Logician</option><option value="entj">ENTJ The Commander</option><option value="entp">ENTP The Debater</option><option value="infj">INFJ The Advocate</option><option value="infp" selected>INFP The Mediator</option><option value="enfj">ENFJ The Protagonist</option><option value="enfp">ENFP The Campaigner</option><option value="istj">ISTJ The Logistician</option><option value="isfj">ISFJ The Defender</option><option value="estj">ESTJ The Executive</option><option value="esfj">ESFJ The Consul</option><option value="istp">ISTP The Virtuoso</option><option value="isfp">ISFP The Adventurer</option><option value="estp">ESTP The Entrepreneur</option><option value="esfp">ESFP The Entertainer</option></select><label for="pb">Them</label><select id="pb"><option value="intj">INTJ The Architect</option><option value="intp">INTP The Logician</option><option value="entj" selected>ENTJ The Commander</option><option value="entp">ENTP The Debater</option><option value="infj">INFJ The Advocate</option><option value="infp">INFP The Mediator</option><option value="enfj">ENFJ The Protagonist</option><option value="enfp">ENFP The Campaigner</option><option value="istj">ISTJ The Logistician</option><option value="isfj">ISFJ The Defender</option><option value="estj">ESTJ The Executive</option><option value="esfj">ESFJ The Consul</option><option value="istp">ISTP The Virtuoso</option><option value="isfp">ISFP The Adventurer</option><option value="estp">ESTP The Entrepreneur</option><option value="esfp">ESFP The Entertainer</option></select></div>
+  <p class="go"><a class="btn" href="/compatibility/?lang=en">Take the compatibility test together</a></p></div>
+  <div class="pair"><div class="duo"><img id="ia" src="/assets/planet/img/infp.webp" alt="INFP" width="260" height="260" loading="lazy"><img id="ib" src="/assets/planet/img/entj.webp" alt="ENTJ" width="260" height="260" loading="lazy"></div><ul id="axes"></ul></div>
+</div></section>
+<section id="ame"><div class="wrap">
+  <h2>You reach the beach. It pours.</h2>
+  <p>What’s your first move? Pick a response, then compare notes with a friend.</p>
+  <div class="ans">
     <details><summary>Find shelter first</summary><p>You’ve given everyone a dry spot to regroup. How would it feel if someone did that for you?</p></details>
     <details><summary>Look for a rainy-day photo</summary><p>A sea of umbrellas, a city upside down in a puddle. What would you call the photo you never planned to take?</p></details>
     <details><summary>Ask what everyone wants</summary><p>Half the group wants a nap. The rest want a walk in the rain. If splitting up is an option, which would you choose?</p></details>
-    <p>Your answer might change with your mood or your travel companions. When you read your result, notice both what fits and what surprises you.</p>
-    <a class="start" href="/test.html?lang=en">Take the full test <span>→</span></a>
-  </section>
+  </div>
+  <p>Your answer might change with your mood or your travel companions. When you read your result, notice both what fits and what surprises you.</p>
+</div></section>
+<section id="shikumi"><div class="wrap">
+  <div><h2>40 questions, four points of view</h2>
+  <p>One set of answers, read through four theories. It takes about 5 minutes, with no sign-up.</p>
+  <p class="go"><a class="btn" href="/test.html?lang=en">Take the free test</a><a class="txt" href="/en/16-personality-test/">How the test works</a></p></div>
+  <dl><div><dt>Profilecode</dt><dd>Our own questions, for the whole picture</dd></div><div><dt>MBTI</dt><dd>Which of the 16 types you’re closest to</dd></div><div><dt>16PF</dt><dd>How strong each of 16 traits is</dd></div><div><dt>DISC</dt><dd>How you act when working with others</dd></div></dl>
+</div></section>
 </main>
 <footer>
-  <div><b>Profilecode</b>
+  <div><b>Profilecode</b><nav aria-label="Footer">
     <a href="/en/mbti/">MBTI</a>
     <a href="/en/enneagram/">Enneagram</a>
+    <a href="/compatibility/?lang=en">Compatibility</a>
     <a href="/privacy-policy.html">Privacy</a>
     <a href="/eula.html">Terms</a>
     <a href="/contact.html">Contact</a>
     <a href="https://apps.apple.com/jp/app/profilecode-codes/id6747016000">App Store</a>
     <a href="https://play.google.com/store/apps/details?id=com.profilecode.profilecode">Google Play</a>
-  </div>
-  <div class="lang-switcher">
-            <a href="/en/">English</a>
-            <a href="/ja/">日本語</a>
-            <a href="/ko/">한국어</a>
-            <a href="/zh/">简体中文</a>
-            <a href="/zh_hant/">繁體中文</a>
-            <a href="/fr/">Français</a>
-            <a href="/es/">Español</a>
-            <a href="/de/">Deutsch</a>
-            <a href="/pt/">Português</a>
-            <a href="/it/">Italiano</a>
-            <a href="/id/">Bahasa Indonesia</a>
-            <a href="/hi/">हिन्दी</a>
-            <a href="/ar/">العربية</a>
-        </div>
+  </nav></div>
+  <nav class="langs" aria-label="Languages"><a href="/en/">English</a><a href="/ja/">日本語</a><a href="/ko/">한국어</a><a href="/zh/">简体中文</a><a href="/zh_hant/">繁體中文</a><a href="/fr/">Français</a><a href="/es/">Español</a><a href="/de/">Deutsch</a><a href="/pt/">Português</a><a href="/it/">Italiano</a><a href="/id/">Bahasa Indonesia</a><a href="/hi/">हिन्दी</a><a href="/ar/">العربية</a></nav>
 </footer>
+<script type="application/json" id="strings">{"lang":"en","names":{"estj":"The Executive","istj":"The Logistician","intp":"The Logician","istp":"The Virtuoso","enfp":"The Campaigner","entp":"The Debater","estp":"The Entrepreneur","entj":"The Commander","intj":"The Architect","infp":"The Mediator","isfp":"The Adventurer","esfp":"The Entertainer","esfj":"The Consul","isfj":"The Defender","infj":"The Advocate","enfj":"The Protagonist"},"signs":{"station":"FIRST STOP","cinema":"CINEMA","shop":"GIFTS","cafe":"CAFE","music":"LIVE"},"letters":{"E":"outward","I":"inward","S":"details","N":"hunches","T":"reason","F":"feeling","J":"plan","P":"improvise"},"comma":", ","both":"Both {p}","and":"{p} and {q}","result":"\u003ch3>You’re traveling with {type}, {name}\u003c/h3>\u003cp>Just four questions, and just today’s mood. \u003ca href=\"{url}\">Visit {type}\u003c/a>\u003c/p>","left":"\u003cp>{n} more answers complete your constellation: {places}.\u003c/p>","left1":"\u003cp>One more answer completes your constellation: {places}.\u003c/p>","axes":[["You recharge in the same way","You can show each other the fun in noise and in quiet"],["You start conversations from the same place","Together you see the details and the big picture"],["The same things settle your decisions","One brings fairness, the other brings kindness"],["You like the same pace","One trip gets both a safe plan and a detour"]]}</script>
+<script type="module" src="/assets/planet/home.js"></script>
 </body>
 </html>
