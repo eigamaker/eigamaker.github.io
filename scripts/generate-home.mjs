@@ -1,14 +1,18 @@
-// /ja/ と /en/ のトップページを書き出す。文言は scripts/planet/home-content.mjs。
-// <head> の title・description・canonical・hreflang・pc:head はいまのファイルの内容をそのまま残し、
+// 13言語のトップページを書き出す。文言は日英が scripts/planet/home-content.mjs、ほかの11言語が home-i18n.mjs。
+// <head> の title・description・canonical・pc:head はいまのファイルの内容をそのまま残し、
 // <body> だけを作り直す。何度実行しても同じ結果になる。
 //   node scripts/generate-home.mjs && python3 scripts/planet/subset-fonts.py
 import { readFileSync, writeFileSync } from 'node:fs';
-import content from './planet/home-content.mjs';
+import main from './planet/home-content.mjs';
+import i18n from './planet/home-i18n.mjs';
+import { faces } from './planet/fonts.mjs';
 
+const content = { ...main, ...i18n };
 const ROOT = new URL('../', import.meta.url);
 const IMG = '/assets/planet/img/';
 const GROUPS = [['intj', 'intp', 'entj', 'entp'], ['infj', 'infp', 'enfj', 'enfp'], ['istj', 'isfj', 'estj', 'esfj'], ['istp', 'isfp', 'estp', 'esfp']];
 const LANGS = { en: 'English', ja: '日本語', ko: '한국어', zh: '简体中文', zh_hant: '繁體中文', fr: 'Français', es: 'Español', de: 'Deutsch', pt: 'Português', it: 'Italiano', id: 'Bahasa Indonesia', hi: 'हिन्दी', ar: 'العربية' };
+const tag = lang => lang === 'zh_hant' ? 'zh-Hant' : lang;
 const map = (a, f, s = '') => a.map(f).join(s);
 
 for (const [lang, c] of Object.entries(content)) {
@@ -35,7 +39,7 @@ for (const [lang, c] of Object.entries(content)) {
   <div class="row"><h3>${c.types.groups[i]}</h3><ul>${map(ids, id => `
     <li><a href="${url(id)}"><img src="${IMG}${id}.webp" alt="${c.types.alt.replace('{t}', id.toUpperCase())}" width="220" height="220" loading="lazy"><b>${id.toUpperCase()}</b><span>${who[id].name}</span><em>${ql}${who[id].line}${qr}</em></a></li>`)}
   </ul></div>`);
-  const strings = JSON.stringify({ lang, names, signs: c.signs, ...c.strings }).replace(/</g, '\\u003c');
+  const strings = JSON.stringify({ lang, rtl: c.rtl, names, signs: c.signs, ...c.strings }).replace(/</g, '\\u003c');
 
   const body = `<body style="--hero:url(${IMG}hero-${lang}.webp);--hero-m:url(${IMG}hero-${lang}-m.webp)">
 <canvas id="world" aria-hidden="true"></canvas>
@@ -86,7 +90,7 @@ ${stops}
 <section id="shikumi"><div class="wrap">
   <div><h2>${c.how.h2}</h2>
   <p>${c.how.p}</p>
-  <p class="go"><a class="btn" href="${TEST}">${c.how.cta}</a><a class="txt" href="/${lang}/16-personality-test/">${c.how.more}</a></p></div>
+  <p class="go"><a class="btn" href="${TEST}">${c.how.cta}</a>${c.how.more ? `<a class="txt" href="/${lang}/16-personality-test/">${c.how.more}</a>` : ''}</p></div>
   <dl>${map(c.how.dl, ([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`)}</dl>
 </div></section>
 </main>
@@ -98,10 +102,10 @@ ${stops}
     <a href="/privacy-policy.html">${c.foot[1]}</a>
     <a href="/eula.html">${c.foot[2]}</a>
     <a href="/contact.html">${c.foot[3]}</a>
-    <a href="https://apps.apple.com/jp/app/profilecode-codes/id6747016000">App Store</a>
+    <a href="${c.appStore || 'https://apps.apple.com/jp/app/profilecode-codes/id6747016000'}">App Store</a>
     <a href="https://play.google.com/store/apps/details?id=com.profilecode.profilecode">Google Play</a>
   </nav></div>
-  <nav class="langs" aria-label="${c.langLabel}">${map(Object.entries(LANGS), ([k, n]) => `<a href="/${k}/">${n}</a>`)}</nav>
+  <nav class="langs" aria-label="${c.langLabel}">${map(Object.entries(LANGS), ([k, n]) => `<a href="/${k}/" lang="${tag(k)}">${n}</a>`)}</nav>
 </footer>
 <script type="application/json" id="strings">${strings}</script>
 <script type="module" src="/assets/planet/home.js"></script>
@@ -112,14 +116,26 @@ ${stops}
   let head = old.slice(0, old.indexOf('</head>'))
     .replace(/[ \t]*<link rel="stylesheet" href="\/assets\/css\/home\.css">\n/, '')
     .replace(/[ \t]*<script defer src="\/assets\/js\/home\.js"><\/script>\n/, '')
+    .replace('generate-travel-pages.mjs', 'generate-home.mjs')
+    .replace(/[ \t]*<!-- hreflang -->\n/, '').replace(/[ \t]*<link rel="alternate" hreflang=.*\n/g, '')
     .replace(/[ \t]*<!-- planet -->[\s\S]*?<!-- \/planet -->\n/, '');
+  const og = !c.title ? '' : `
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://profilecode.codes/${lang}/">
+  <meta property="og:title" content="${c.title} | Profilecode">
+  <meta property="og:description" content="${c.description}">`;
+  const alternates = map([...Object.keys(LANGS), 'x-default'], k => `
+  <link rel="alternate" hreflang="${tag(k)}" href="https://profilecode.codes/${k === 'x-default' ? 'en' : k}/">`);
+  const own = faces[lang] ? `
+  <style>${map(faces[lang], f => `@font-face{font-family:Maru;src:url(${f.url}) format("woff2");font-weight:${f.weight};font-display:swap;unicode-range:${f.range}}`)}</style>` : '';
+  const first = faces[lang] ? faces[lang].at(-1).url : `/assets/planet/font/maru-900-${lang === 'ja' ? 'ja' : 'latin'}.woff2`;
   // theme-color は最初に書かれたものが使われるので、pc:head より前に置く
-  head = head.replace(/[ \t]*<!-- pc:head v1 -->/, m => `  <!-- planet -->
+  head = head.replace(/[ \t]*<!-- pc:head v1 -->/, m => `  <!-- planet -->${alternates}${og}
   <meta name="theme-color" content="#4db5f0">
   <link rel="preload" as="image" href="${IMG}hero-${lang}.webp" media="(min-aspect-ratio: 95/100)" fetchpriority="high">
   <link rel="preload" as="image" href="${IMG}hero-${lang}-m.webp" media="not all and (min-aspect-ratio: 95/100)" fetchpriority="high">
-  <link rel="preload" as="font" type="font/woff2" href="/assets/planet/font/maru-900-${lang === 'ja' ? 'ja' : 'latin'}.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/planet/planet.css">
+  <link rel="preload" as="font" type="font/woff2" href="${first}" crossorigin>
+  <link rel="stylesheet" href="/assets/planet/planet.css">${own}
   <!-- /planet -->
 ${m}`);
   writeFileSync(file, head + '</head>\n' + body);
