@@ -54,16 +54,21 @@ async function start() {
   const fonts = Promise.race([document.fonts.load('900 40px Maru', Object.values(S.signs).join('') + 'BARゆ〒'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
   const [{ createWorld }] = await Promise.all([import('./world.js'), fonts]);
   const small = innerWidth < 700;
-  try { world = createWorld(canvas, { signs: S.signs, shadow: small ? 1024 : 2048, ratio: Math.min(devicePixelRatio, small ? 1.6 : 1.75) }); } catch (e) { return; }
+  try { world = createWorld(canvas, { signs: S.signs, flip: S.rtl, shadow: small ? 1024 : 2048, ratio: Math.min(devicePixelRatio, small ? 1.6 : 1.75) }); } catch (e) { return; }
   let lost = false;
   canvas.addEventListener('webglcontextlost', () => { lost = true; document.documentElement.classList.remove('live'); $$('.say').forEach(a => a.style.transform = ''); });
   document.documentElement.classList.add('live');
   const secs = $$('[data-pos]'), says = $$('.say'), trip = $('#trip');
-  let marks = [], H = innerHeight, W = innerWidth, lastW = 0;
+  let marks = [], lifts = [], H = innerHeight, W = innerWidth, lastW = 0;
   function measure() {
     W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return;
     if (W !== lastW || Math.abs(world.st.h - H) > 1) { world.size(W, H); lastW = W; }
     const vh = innerHeight; const tall = W / H <= .95;
+    // 縦長の画面でカードが高いとき、足もとがカードに隠れないぶんだけ星を持ち上げる(吹き出しが上にはみ出さない範囲で)
+    const unit = H / 2 / (Math.tan(Math.PI / 12) * (21 + Math.max(0, .62 - W / H) * 26)), feet = H * .365;
+    lifts = secs.map(s => { const c = $('.card', s); if (!tall || !c) return 0;
+      const over = feet + 6 - (vh - 12 - c.offsetHeight), room = feet - 1.75 * unit - Math.max(...$$('.say', s).map(a => a.offsetHeight)) - 20;
+      return Math.max(0, Math.min(over, room)) * 2 / H; });
     // 停留所ごとに、カードが読める区間は星を止める
     marks = [[0, 0]];
     secs.slice(1).forEach(s => { const y = s.getBoundingClientRect().top + scrollY, h = s.offsetHeight, p = +s.dataset.pos;
@@ -83,6 +88,7 @@ async function start() {
     if (trip.getBoundingClientRect().bottom < 0 || document.hidden) { t0 = now; return; }
     const dt = Math.min(.05, (now - t0) / 1000); t0 = now; if (!calm.matches) T += dt;
     world.st.pos = posAt(scrollY);
+    const at = first || calm.matches ? world.st.pos : world.st.cur, n = Math.floor(at); world.st.lift = lifts[n] + ((lifts[n + 1] ?? 0) - lifts[n]) * (at - n);
     const s = world.frame(T, dt, first || calm.matches); first = false;
     const st = document.body.style; st.setProperty('--s1', s.top.getStyle()); st.setProperty('--s2', s.bottom.getStyle());
     const cur = world.st.cur, k = Math.round(cur), on = Math.abs(cur - k) < .16 && k > 0 && k < 9;
