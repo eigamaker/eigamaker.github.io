@@ -242,7 +242,7 @@ const SKY = [
 ].map(s => [new T.Color(s[0]), new T.Color(s[1]), new T.Color(s[2]), s[3], s[4]]);
 const lerp = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-export function createWorld(canvas, { still = false, ratio = Math.min(devicePixelRatio, 1.75), shadow = 2048, signs = SIGNS } = {}) {
+export function createWorld(canvas, { still = false, ratio = Math.min(devicePixelRatio, 1.75), shadow = 2048, signs = SIGNS, flip = false } = {}) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: still });
   renderer.setPixelRatio(ratio); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.toneMapping = T.NoToneMapping;
@@ -298,7 +298,7 @@ export function createWorld(canvas, { still = false, ratio = Math.min(devicePixe
   const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.Float32BufferAttribute(sp, 3));
   const stars = new T.Points(sg, new T.PointsMaterial({ color: '#fff8dc', size: 2.1 * ratio, sizeAttenuation: false, transparent: true, opacity: 0 })); scene.add(stars);
 
-  const st = { pos: 0, cur: 0, mx: 0, my: 0, dy: 0, w: 1, h: 1, guest: null };
+  const st = { pos: 0, cur: 0, mx: 0, my: 0, lift: 0, w: 1, h: 1, guest: null };
   const camY = [], v = new T.Vector3(), sky = [new T.Color(), new T.Color()];
   function size(w, h) { st.w = w; st.h = h; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   // pos: 0=表紙, 1..8=停留所, 9=星空のしめくくり
@@ -312,8 +312,8 @@ export function createWorld(canvas, { still = false, ratio = Math.min(devicePixe
     const wide = st.w / st.h > .95, far = p < 1 ? 1 - f : 0, end = p > 8 ? f : 0;
     let dist = (wide ? 19 : 21 + Math.max(0, .62 - st.w / st.h) * 26); dist = lerp(dist, wide ? 39 : 52, far); dist = lerp(dist, wide ? 21 : 27, end);
     const hh = Math.tan(15 * D) * dist, hw = hh * cam.aspect;
-    // 文字の置き場所を空けて星をずらす(広い画面は右、縦長は上)
-    const ox = wide ? lerp(lerp(-hw * .36, -hw * .46, far), 0, end) : 0, oy = wide ? lerp(lerp(R + 1.75, R - 1.2, far), R + 3.1, end) : lerp(lerp(R - hh * .27, R + 4.3, far), R + 4.6, end) + st.dy;
+    // 文字の置き場所を空けて星をずらす(広い画面は右(アラビア語は左)、縦長は上)
+    const ox = wide ? (flip ? -1 : 1) * lerp(lerp(-hw * .36, -hw * .46, far), 0, end) : 0, oy = wide ? lerp(lerp(R + 1.75, R - 1.2, far), R + 3.1, end) : lerp(lerp(R - hh * .27, R + 4.3, far), R + 4.6, end) - hh * st.lift;
     const mx = st.mx * .5, my = st.my * .25;
     cam.position.set(ox + mx, oy + lerp(1.9, 5, far) + my, dist); cam.lookAt(ox, oy, 0); cam.updateMatrixWorld();
     sun.position.set(-7 + (p > 4 ? 3 : 0), R + 11, 11); sun.target.position.set(0, R - 1, 0); const sc = lerp(6.5, 15, far); Object.assign(sun.shadow.camera, { left: -sc, right: sc, top: sc, bottom: -sc }); sun.shadow.camera.updateProjectionMatrix();
@@ -327,7 +327,7 @@ export function createWorld(canvas, { still = false, ratio = Math.min(devicePixe
       u.body.scale.set(1 - b * .022, 1 + b * .03, 1 - b * .022); u.body.rotation.z = still ? 0 : Math.sin(a * .5) * .045; u.body.position.y = jump; u.body.rotation.y = u.hop > 0 ? (1 - ease(1 - u.hop)) * -6.283 : 0;
       const bl = still ? 1 : (Math.sin(time * .9 + u.phase * 3) > .992 ? .1 : 1); for (const e of u.eyes) e.scale.y = bl; }
     if (!still) for (const b of mills) b.rotation.z = -time * .7;
-    balloon.visible = p < 5.5 && !st.plain; balloon.position.set((wide ? 4.9 : 3.4) + Math.sin(time * .2) * .4 + far * 2.4 - Math.max(0, p - 1) * .35, R + (wide ? 5.2 : 5.6) - far * .7 + Math.sin(time * .5) * .15, -3); balloon.scale.setScalar(.75 + far * .55);
+    balloon.visible = p < 5.5 && !st.plain; balloon.position.set((flip && !wide ? -1 : 1) * ((wide ? 4.9 : 3.4) + Math.sin(time * .2) * .4 + far * 2.4 - Math.max(0, p - 1) * .35), R + (wide ? 5.2 : 5.6) - far * .7 + Math.sin(time * .5) * .15, -3); balloon.scale.setScalar(.75 + far * .55);
     const sh = stops[3].userData.ship; if (sh && !still) { sh.position.y = .1 + Math.sin(time * 1.4) * .05; sh.rotation.z = Math.sin(time * 1.1) * .03; }
     const fr = stops[7].userData.fire; if (fr && !still) fr.scale.set(1, 1 + Math.sin(time * 11) * .1, 1);
     renderer.render(scene, cam);

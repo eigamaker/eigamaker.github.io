@@ -1,11 +1,27 @@
-// Run with node scripts/generate-travel-pages.mjs after editing travel-stories.js.
+// Run with node scripts/generate-travel-pages.mjs after editing travel-stories.js,
+// then node scripts/inject-type-relations.mjs to put the comparison sections back.
+// The top pages (/<lang>/) come from scripts/generate-home.mjs.
 import {readFileSync, writeFileSync} from 'node:fs';
 import stories from '../js/travel-stories.js';
 
 const root = new URL('../', import.meta.url);
 const enneagram = JSON.parse(readFileSync(new URL('scripts/content/enneagram-travel.json', root), 'utf8'));
 const english = readFileSync(new URL('en/index.html', root), 'utf8');
-const languages = english.match(/<div class="lang-switcher">[\s\S]*?<\/div>/)[0];
+const languages = `<div class="lang-switcher">
+            <a href="/en/">English</a>
+            <a href="/ja/">日本語</a>
+            <a href="/ko/">한국어</a>
+            <a href="/zh/">简体中文</a>
+            <a href="/zh_hant/">繁體中文</a>
+            <a href="/fr/">Français</a>
+            <a href="/es/">Español</a>
+            <a href="/de/">Deutsch</a>
+            <a href="/pt/">Português</a>
+            <a href="/it/">Italiano</a>
+            <a href="/id/">Bahasa Indonesia</a>
+            <a href="/hi/">हिन्दी</a>
+            <a href="/ar/">العربية</a>
+        </div>`;
 const icons = english.match(/<!-- pc:head v1 -->[\s\S]*?<!-- \/pc:head -->/)[0];
 const order = 'ENFP INTJ ISFP ESTJ INFP ENTP ISTJ ESFP ENFJ INTP ESTP ISFJ INFJ ENTJ ISTP ESFJ'.split(' ');
 
@@ -81,31 +97,6 @@ ${order.map(code => {
 `;
     writeFileSync(new URL(lang + '/' + path + 'index.html', root), page.replace(/ +$/gm, ''));
   }
-
-  write('', t.title, t.intro, `<section class="hero">
-    <div>
-      <div class="label">${t.title}</div>
-      <h1>${t.first}<br><em>${t.second}</em></h1>
-      <p>${t.intro}</p>
-      ${start}
-      <small>${t.duration}</small>
-    </div>
-    <div class="art">
-      <object data="/assets/img/friends.svg" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
-      <button class="cast"><span>↝ ${t.shuffle}</span></button>
-    </div>
-  </section>
-  ${gallery}
-  <section class="detour">
-    <div class="label">${t.game}</div>
-    <h2>${t.rain}</h2>
-    <p>${t.prompt}</p>
-    <details><summary>${t.cover}</summary><p>${t.coverText}</p></details>
-    <details><summary>${t.photo}</summary><p>${t.photoText}</p></details>
-    <details><summary>${t.ask}</summary><p>${t.askText}</p></details>
-    <p>${t.reflection}</p>
-    ${start}
-  </section>`);
 
   for (const path of ['mbti/', 'mbti/types/', '16-personality-test/']) {
     write(path, t.types, t.choose, `<section class="story">
