@@ -4,8 +4,6 @@ let currentAnswer = null;
 
 const t = (key, params = {}) => (typeof i18n !== 'undefined' ? i18n.t(key, params) : key);
 const getLang = () => (typeof i18n !== 'undefined' ? i18n.getCurrentLanguage() : 'ja');
-const getScoreLabel = (score) => `${score}${t('scoreUnit')}`;
-const joinList = (items) => items.join(getLang() === 'ja' ? '、' : ', ');
 
 // 言語切り替え関数
 async function refreshQuestionsForLanguage(lang = null) {
@@ -103,7 +101,6 @@ document.addEventListener('languageChanged', function() {
             displayQuestion();
         }
         if (document.getElementById('resultSection').classList.contains('active')) {
-            const activeTab = getActiveResultTabId();
             let results;
             try {
                 results = test.calculateResults();
@@ -111,7 +108,8 @@ document.addEventListener('languageChanged', function() {
                 console.error('Result recalculation error:', error);
                 return;
             }
-            renderResults(results, activeTab);
+            renderResults(results).then(() => renderShareCard(results));
+            showSaveOption(results);
         }
     });
 });
@@ -224,60 +222,19 @@ PersonalityTest.prototype.previousQuestion = function() {
     }
 };
 
-function getActiveResultTabId() {
-    const activeContent = document.querySelector('.result-tab-content.active');
-    if (!activeContent) {
-        return 'profilecode';
-    }
-    return activeContent.id.replace('tab-', '');
-}
-
-function renderResults(results, activeTabId = 'profilecode') {
-    const resultsDiv = document.getElementById('results');
-    const tabsDiv = document.getElementById('resultTabs');
-    resultsDiv.innerHTML = '';
-    tabsDiv.innerHTML = '';
-
-    const tabs = [
-        { id: 'profilecode', name: i18n.t('tabProfilecode') },
-        { id: 'mbti', name: i18n.t('tabMBTI') },
-        { id: 'sixteenFactor', name: i18n.t('tab16PF') },
-        { id: 'disc', name: i18n.t('tabDISC') }
-    ];
-
-    const normalizedActiveTab = tabs.some(tab => tab.id === activeTabId) ? activeTabId : 'profilecode';
-
-    tabs.forEach((tab) => {
-        const tabBtn = document.createElement('button');
-        tabBtn.className = `result-tab ${tab.id === normalizedActiveTab ? 'active' : ''}`;
-        tabBtn.textContent = tab.name;
-        tabBtn.onclick = () => switchTab(tab.id);
-        tabsDiv.appendChild(tabBtn);
+// 結果の読み解きを描く(assets/js/reading.js)
+async function renderResults(results) {
+    const lang = getLang();
+    await Reading.load(lang).catch(() => Reading.load('en'));
+    Reading.render(document.getElementById('results'), {
+        answers: test.answers,
+        questions: test.questions,
+        results,
+        lang,
+        links: { type: code => `/${lang}/mbti/${code.toLowerCase()}/` }
     });
-
-    const profilecodeContent = document.createElement('div');
-    profilecodeContent.className = `result-tab-content ${normalizedActiveTab === 'profilecode' ? 'active' : ''}`;
-    profilecodeContent.id = 'tab-profilecode';
-    profilecodeContent.innerHTML = generateProfilecodeResult(results.profilecode);
-    resultsDiv.appendChild(profilecodeContent);
-
-    const mbtiContent = document.createElement('div');
-    mbtiContent.className = `result-tab-content ${normalizedActiveTab === 'mbti' ? 'active' : ''}`;
-    mbtiContent.id = 'tab-mbti';
-    mbtiContent.innerHTML = generateMBTIResult(results.mbti);
-    resultsDiv.appendChild(mbtiContent);
-
-    const sixteenFactorContent = document.createElement('div');
-    sixteenFactorContent.className = `result-tab-content ${normalizedActiveTab === 'sixteenFactor' ? 'active' : ''}`;
-    sixteenFactorContent.id = 'tab-sixteenFactor';
-    sixteenFactorContent.innerHTML = generateSixteenFactorResult(results.sixteenFactor);
-    resultsDiv.appendChild(sixteenFactorContent);
-
-    const discContent = document.createElement('div');
-    discContent.className = `result-tab-content ${normalizedActiveTab === 'disc' ? 'active' : ''}`;
-    discContent.id = 'tab-disc';
-    discContent.innerHTML = generateDISCRresult(results.disc);
-    resultsDiv.appendChild(discContent);
+    document.getElementById('readingNote').textContent = window.READING.ui.note;
+    document.getElementById('trademarkNote').textContent = [results.mbti, results.sixteenFactor, results.disc].map(r => r.trademark).join(' ');
 }
 
 // 結果を表示
@@ -314,10 +271,6 @@ async function showResults() {
     let results;
     try {
         results = test.calculateResults();
-        // デバッグ: 結果が正しく計算されているか確認
-        console.log('診断結果:', results);
-        console.log('16PF結果:', results.sixteenFactor);
-        console.log('DISC結果:', results.disc);
     } catch (error) {
         console.error('診断結果の計算エラー:', error);
         alert(t('resultsError'));
@@ -362,8 +315,8 @@ async function showResults() {
         'disc_style': results.disc.primaryStyle
     });
     
-    // トップページの旅から来た人には、旅の終わりに紹介したタイプの説明を最初に開く
-    renderResults(results, new URLSearchParams(location.search).get('tab') || undefined);
+    await renderResults(results);
+    window.scrollTo(0, 0);
     renderShareCard(results);
 
     // ログイン状態をチェックして保存提案UIを表示
@@ -431,11 +384,9 @@ async function showSaveOption(results) {
             <div class="save-option-card">
                 <h3>${i18n.t('saveOptionTitle')}</h3>
                 <p>${i18n.t('saveOptionMessage')}</p>
-                <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
-                    ${i18n.t('saveOptionDescription')}
-                </p>
+                <p>${i18n.t('saveOptionDescription')}</p>
                 <button class="save-btn" onclick="showRegisterModal()">${i18n.t('createAccount')}</button>
-                <button class="save-btn" onclick="showLoginModal()" style="background: #f0f0f0; color: #333; margin-left: 10px;">${i18n.t('login')}</button>
+                <button class="save-btn" onclick="showLoginModal()">${i18n.t('login')}</button>
                 <button class="skip-btn" onclick="hideSaveOption()">${i18n.t('skipForNow')}</button>
             </div>
         `;
@@ -749,349 +700,6 @@ async function handleRegister() {
     }
 }
 
-// タブ切り替え
-function switchTab(tabId) {
-    if (typeof pcTrack === 'function') {
-        pcTrack('result_tab_viewed', { tab: tabId });
-    }
-    // タブボタンの状態を更新
-    const tabIndexMap = {
-        'profilecode': 0,
-        'mbti': 1,
-        'sixteenFactor': 2,
-        'disc': 3
-    };
-    
-    document.querySelectorAll('.result-tab').forEach((tab, index) => {
-        if (index === tabIndexMap[tabId]) {
-            tab.classList.add('active');
-        } else {
-            tab.classList.remove('active');
-        }
-    });
-
-    // コンテンツの表示を切り替え
-    document.querySelectorAll('.result-tab-content').forEach(content => {
-        if (content.id === `tab-${tabId}`) {
-            content.classList.add('active');
-        } else {
-            content.classList.remove('active');
-        }
-    });
-}
-
-// Profilecode診断結果を生成
-function generateProfilecodeResult(profilecodeResults) {
-    const career = profilecodeResults.career;
-    const learning = profilecodeResults.learning;
-    const careerAdvice = career.typeInfo.advice || t('careerAdviceFallback');
-    const learningAdvice = learning.typeInfo.advice || t('learningAdviceFallback');
-
-    return `
-        <div class="result-hero t-career-${career.type}">
-            <img class="result-hero-avatar" src="/assets/img/characters/career-${career.type}.svg" alt="" width="150" height="150">
-            <div class="result-hero-text">
-                <div class="result-hero-label">${t('careerAptitude')}</div>
-                <h2 class="result-hero-name">${career.typeInfo.name}</h2>
-                <span class="result-hero-sub">${t('learningStyle')}: ${learning.typeInfo.name}</span>
-            </div>
-        </div>
-        <div class="result-card">
-            <h3>${t('careerAptitude')}: ${career.typeInfo.name}</h3>
-            <p class="rr-lead">${career.typeInfo.description}</p>
-            
-            <h4>${t('suitableJobs')}</h4>
-            <ul>
-                ${career.typeInfo.jobTypes.map(job => `<li>${job}</li>`).join('')}
-            </ul>
-            
-            <h4>${t('workStyle')}</h4>
-            <p>${career.typeInfo.workStyle}</p>
-            
-            <h4>${t('values')}</h4>
-            <p>${career.typeInfo.values}</p>
-            
-            <h4>${t('careerAdvice')}</h4>
-            <p>${careerAdvice}</p>
-        </div>
-        
-        <div class="result-card">
-            <h3>${t('learningStyle')}: ${learning.typeInfo.name}</h3>
-            <p class="rr-lead">${learning.typeInfo.description}</p>
-            
-            <h4>${t('optimalLearning')}</h4>
-            <ul>
-                ${learning.typeInfo.methods.map(method => `<li>${method}</li>`).join('')}
-            </ul>
-            
-            <h4>${t('learningEnvironment')}</h4>
-            <p>${learning.typeInfo.environment}</p>
-            
-            <h4>${t('learningTips')}</h4>
-            <p>${learning.typeInfo.tips}</p>
-            
-            <h4>${t('learningAdvice')}</h4>
-            <p>${learningAdvice}</p>
-        </div>
-    `;
-}
-
-// MBTI診断結果を生成
-function generateMBTIResult(mbtiResults) {
-    const typeDescription = mbtiResults.typeDescription || t('mbtiDetailFallback');
-    const strengths = mbtiResults.strengths || t('mbtiStrengthsFallback');
-    const growthTips = mbtiResults.growthTips || t('mbtiGrowthFallback');
-    const careerAdvice = mbtiResults.careerAdvice || t('mbtiCareerFallback');
-    const relationships = mbtiResults.relationships || t('mbtiRelationshipsFallback');
-    const extroIntroLabel = `${t('extroversion')} / ${t('introversion')}`;
-    const sensingIntuitionLabel = `${t('sensing')} / ${t('intuition')}`;
-    const thinkingFeelingLabel = `${t('thinking')} / ${t('feeling')}`;
-    const judgingPerceivingLabel = `${t('judging')} / ${t('perceiving')}`;
-
-    const mbtiKey = mbtiResults.type.toLowerCase();
-    return `
-        <div class="reference-result">
-            <div class="result-hero result-hero--compact t-mbti-${mbtiKey}">
-                <img class="result-hero-avatar" src="/assets/img/characters/mbti-${mbtiKey}.svg" alt="" width="110" height="110">
-                <div class="result-hero-text">
-                    <div class="result-hero-label">${t('mbtiResult')}</div>
-                    <h2 class="result-hero-name">${mbtiResults.type} (${mbtiResults.typeName})</h2>
-                </div>
-            </div>
-            
-            <h4>${t('fourIndicators')}</h4>
-            <div class="bar-chart">
-                <div class="bar-item">
-                    <div class="bar-label">
-                        <span class="bar-label-name">${extroIntroLabel}</span>
-                        <span class="bar-label-value">E: ${Math.round(mbtiResults.scores.E)} | I: ${Math.round(mbtiResults.scores.I)}</span>
-                    </div>
-                    <div class="bar-container">
-                        <div class="bar-fill" style="width: ${(mbtiResults.scores.E / (mbtiResults.scores.E + mbtiResults.scores.I)) * 100}%;">E</div>
-                    </div>
-                    <div class="bar-container">
-                        <div class="bar-fill" style="width: ${(mbtiResults.scores.I / (mbtiResults.scores.E + mbtiResults.scores.I)) * 100}%;">I</div>
-                    </div>
-                </div>
-                <div class="bar-item">
-                    <div class="bar-label">
-                        <span class="bar-label-name">${sensingIntuitionLabel}</span>
-                        <span class="bar-label-value">S: ${Math.round(mbtiResults.scores.S)} | N: ${Math.round(mbtiResults.scores.N)}</span>
-                    </div>
-                    <div class="bar-container">
-                        <div class="bar-fill" style="width: ${(mbtiResults.scores.S / (mbtiResults.scores.S + mbtiResults.scores.N)) * 100}%;">S</div>
-                    </div>
-                    <div class="bar-container">
-                        <div class="bar-fill" style="width: ${(mbtiResults.scores.N / (mbtiResults.scores.S + mbtiResults.scores.N)) * 100}%;">N</div>
-                    </div>
-                </div>
-                <div class="bar-item">
-                    <div class="bar-label">
-                        <span class="bar-label-name">${thinkingFeelingLabel}</span>
-                        <span class="bar-label-value">T: ${Math.round(mbtiResults.scores.T)} | F: ${Math.round(mbtiResults.scores.F)}</span>
-                    </div>
-                    <div class="bar-container">
-                        <div class="bar-fill" style="width: ${(mbtiResults.scores.T / (mbtiResults.scores.T + mbtiResults.scores.F)) * 100}%;">T</div>
-                    </div>
-                    <div class="bar-container">
-                        <div class="bar-fill" style="width: ${(mbtiResults.scores.F / (mbtiResults.scores.T + mbtiResults.scores.F)) * 100}%;">F</div>
-                    </div>
-                </div>
-                <div class="bar-item">
-                    <div class="bar-label">
-                        <span class="bar-label-name">${judgingPerceivingLabel}</span>
-                        <span class="bar-label-value">J: ${Math.round(mbtiResults.scores.J)} | P: ${Math.round(mbtiResults.scores.P)}</span>
-                    </div>
-                    <div class="bar-container">
-                        <div class="bar-fill" style="width: ${(mbtiResults.scores.J / (mbtiResults.scores.J + mbtiResults.scores.P)) * 100}%;">J</div>
-                    </div>
-                    <div class="bar-container">
-                        <div class="bar-fill" style="width: ${(mbtiResults.scores.P / (mbtiResults.scores.J + mbtiResults.scores.P)) * 100}%;">P</div>
-                    </div>
-                </div>
-            </div>
-            
-            <h4>${t('typeCharacteristics')}</h4>
-            <p>${typeDescription}</p>
-            
-            <h4>${t('strengths')}</h4>
-            <p>${strengths}</p>
-            
-            <h4>${t('growthTips')}</h4>
-            <p>${growthTips}</p>
-            
-            <h4>${t('careerAdvice')}</h4>
-            <p>${careerAdvice}</p>
-            
-            <h4>${t('relationships')}</h4>
-            <p>${relationships}</p>
-            
-            <p class="trademark-notice">⚠️ ${mbtiResults.trademark}</p>
-        </div>
-    `;
-}
-
-// 16PF診断結果を生成
-function generateSixteenFactorResult(sixteenFactorResults) {
-    if (!sixteenFactorResults || !sixteenFactorResults.topFactors || !sixteenFactorResults.allFactors) {
-        console.error('16PF結果が不正です:', sixteenFactorResults);
-        return `<div class="reference-result"><p>${t('sixteenFactorError')}</p></div>`;
-    }
-    
-    const topFactorsList = sixteenFactorResults.topFactors.map(factor => {
-        const isHigh = factor.score >= 60;
-        const barClass = factor.score >= 60 ? 'high' : factor.score >= 40 ? 'medium' : 'low';
-        return `
-            <div class="factor-card">
-                <div class="bar-label">
-                    <span class="bar-label-name">${factor.name}</span>
-                    <span class="bar-label-value">${getScoreLabel(factor.score)}</span>
-                </div>
-                <div class="bar-container">
-                    <div class="bar-fill ${barClass}" style="width: ${factor.score}%;">${factor.score}</div>
-                </div>
-                <p class="factor-desc">${factor.description}</p>
-                <p class="factor-interp ${isHigh ? 'is-high' : 'is-low'}">
-                    ${isHigh ? factor.high : factor.low}
-                </p>
-                <p class="factor-advice">
-                    <strong>${t('adviceLabel')}:</strong> ${factor.advice}
-                </p>
-            </div>
-        `;
-    }).join('');
-
-    return `
-        <div class="reference-result">
-            <h4>${t('sixteenFactorResult')}</h4>
-            <p>${t('sixteenFactorOverview')}</p>
-            
-            <h4>${t('topFactors')}</h4>
-            <div class="factor-list">
-                ${topFactorsList}
-            </div>
-            
-            <h4>${t('allFactorsChart')}</h4>
-            <div class="radar-container">
-                ${sixteenFactorResults.allFactors.map(factor => {
-                    const radarClass = factor.score >= 60 ? 'high' : factor.score >= 40 ? 'medium' : 'low';
-                    return `
-                        <div class="radar-item ${radarClass}">
-                            <div class="radar-name">${factor.name}</div>
-                            <div class="radar-score">${factor.score}</div>
-                            <div class="radar-description">${factor.description}</div>
-                            <div class="bar-container">
-                                <div class="bar-fill ${radarClass}" style="width: ${factor.score}%;">${getScoreLabel(factor.score)}</div>
-                            </div>
-                        </div>
-                    `;
-                }).join('')}
-            </div>
-            
-            <h4>${t('allFactorsBar')}</h4>
-            <div class="bar-chart">
-                ${sixteenFactorResults.allFactors.map(factor => {
-                    const barClass = factor.score >= 60 ? 'high' : factor.score >= 40 ? 'medium' : 'low';
-                    return `
-                        <div class="bar-item">
-                            <div class="bar-label">
-                                <span class="bar-label-name">${factor.name}</span>
-                                <span class="bar-label-value">${getScoreLabel(factor.score)}</span>
-                            </div>
-                            <div class="bar-container">
-                                <div class="bar-fill ${barClass}" style="width: ${factor.score}%;">${factor.score}</div>
-                            </div>
-                        </div>
-                    `;
-                }).join('')}
-            </div>
-            
-            <h4>${t('howToUse')}</h4>
-            <p>${t('sixteenFactorHowToUseDetail')}</p>
-            
-            <p class="trademark-notice">⚠️ ${sixteenFactorResults.trademark}</p>
-        </div>
-    `;
-}
-
-// DISC診断結果を生成
-function generateDISCRresult(discResults) {
-    if (!discResults || !discResults.allStyles || !discResults.styleInfo) {
-        return `<div class="reference-result"><p>${t('discError')}</p></div>`;
-    }
-
-    return `
-        <div class="reference-result">
-            <h4>${t('discResult')}</h4>
-            <p class="rr-lead">${t('primaryStyle')}: ${discResults.styleInfo.name}</p>
-            <p>${discResults.styleInfo.description}</p>
-            
-            <h4>${t('fourStyles')}</h4>
-            <div class="disc-chart">
-                ${discResults.allStyles.map(style => `
-                    <div class="disc-item">
-                        <div class="disc-circle ${style.style}">${style.style}</div>
-                        <div class="disc-label">${style.name}</div>
-                        <div class="disc-score">${getScoreLabel(style.score)}</div>
-                    </div>
-                `).join('')}
-            </div>
-            <div class="bar-chart">
-                ${discResults.allStyles.map(style => {
-                    const barClass = style.score >= 70 ? 'high' : style.score >= 50 ? 'medium' : 'low';
-                    return `
-                        <div class="bar-item">
-                            <div class="bar-label">
-                                <span class="bar-label-name">${style.name}</span>
-                                <span class="bar-label-value">${getScoreLabel(style.score)}</span>
-                            </div>
-                            <div class="bar-container">
-                                <div class="bar-fill ${barClass}" style="width: ${style.score}%;">${style.score}</div>
-                            </div>
-                        </div>
-                    `;
-                }).join('')}
-            </div>
-            
-            <h4>${t('styleCharacteristics')}</h4>
-            <p><strong>${t('traits')}:</strong> ${joinList(discResults.styleInfo.traits)}</p>
-            
-            <h4>${t('strengths')}</h4>
-            <ul>
-                ${discResults.styleInfo.strengths.map(s => `<li>${s}</li>`).join('')}
-            </ul>
-            
-            <h4>${t('weaknesses')}</h4>
-            <ul>
-                ${discResults.styleInfo.weaknesses.map(w => `<li>${w}</li>`).join('')}
-            </ul>
-            
-            <h4>${t('workStyle')}</h4>
-            <p>${discResults.styleInfo.workStyle}</p>
-            
-            <h4>${t('communicationStyle')}</h4>
-            <p>${discResults.styleInfo.communication}</p>
-            
-            <h4>${t('careerAdvice')}</h4>
-            <p>${discResults.styleInfo.careerAdvice}</p>
-            
-            <h4>${t('relationships')}</h4>
-            <p>${discResults.styleInfo.relationships}</p>
-            
-            <h4>${t('growthTips')}</h4>
-            <p>${discResults.styleInfo.growthTips}</p>
-            
-            ${discResults.secondaryStyleInfo ? `
-            <h4>${t('secondaryStyle')}</h4>
-            <p><strong>${discResults.secondaryStyleInfo.name}:</strong> ${discResults.secondaryStyleInfo.description}</p>
-            <p>${t('discSecondaryStyleNote')}</p>
-            ` : ''}
-            
-            <p class="trademark-notice">⚠️ ${discResults.trademark}</p>
-        </div>
-    `;
-}
-
 // リセットして再開
 PersonalityTest.prototype.resetAndRestart = function() {
     this.reset();
@@ -1160,8 +768,8 @@ document.addEventListener('keydown', (e) => {
 function buildResultSummary(results) {
     const lines = [
         `Profilecode ${t('results')}`,
-        `${t('careerAptitude')}: ${results.profilecode.career.typeInfo.name}`,
-        `${t('learningStyle')}: ${results.profilecode.learning.typeInfo.name}`,
+        `${t('careerAptitude')}: ${window.READING.career[results.profilecode.career.type][0]}`,
+        `${t('learningStyle')}: ${window.READING.learning[results.profilecode.learning.type][0]}`,
         `MBTI: ${results.mbti.type} (${results.mbti.typeName})`,
         'https://profilecode.codes/'
     ];

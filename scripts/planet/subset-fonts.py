@@ -1,11 +1,11 @@
 """トップページで使う文字だけを抜き出したフォント(すべて OFL)を assets/planet/font/ に書き出す。
-文言を変えて generate-home.mjs を実行したあとに走らせる。
+文言を変えて generate-home.mjs を実行したあとに走らせる。結果ページ(js/reading/)の文字は read-*.woff2 に分けて書き出す。
   pip install fonttools brotli
   python3 scripts/planet/subset-fonts.py <ttf があるフォルダ>
 フォルダに置くもの(Google Fonts の配布元): ZenMaruGothic-Bold / ZenMaruGothic-Black / Jua-Regular /
 Baloo2 / BalooBhaijaan2 / NotoSansSC / NotoSansTC(後ろの4つは可変フォント)
 """
-import re, sys, tempfile
+import json, re, subprocess, sys, tempfile
 from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -29,10 +29,15 @@ def page(*langs):
     return set(re.sub(r'<nav class="langs".*?</nav>', '', text, flags=re.S))
 
 
-def write(name, fonts, chars, features):
+def reading(*langs):
+    # 結果ページ: 読み解き・質問文・タイプの紹介に出る文字
+    return set(''.join(json.loads(subprocess.run(['node', str(ROOT / 'scripts/planet/reading-chars.cjs')], capture_output=True, text=True, check=True).stdout)[lang] for lang in langs))
+
+
+def write(name, fonts, chars, features, head='maru'):
     for weight, (font, wght) in fonts.items():
         src = SRC / f'{font}.ttf'
-        out = ROOT / f'assets/planet/font/maru-{weight}-{name}.woff2'
+        out = ROOT / f'assets/planet/font/{head}-{weight}-{name}.woff2'
         with tempfile.TemporaryDirectory() as tmp:
             have = set(TTFont(src).getBestCmap())
             missing = [c for c in chars if ord(c) not in have]
@@ -58,3 +63,12 @@ for lang, fonts in OTHER.items():
     if lang == 'hi':
         extra |= {'\u200c', '\u200d'}
     write(lang, fonts, extra, '*')
+
+# 結果ページ(assets/css/reading.css)
+write('ext', MARU, {c for c in reading('fr', 'es', 'pt', 'de', 'it', 'id') if 0xA0 <= ord(c) <= 0x24F}, 'kern,liga', 'read')
+write('ja', MARU, {c for c in reading('ja') if ord(c) > 0x24F} - latin, 'kern,liga', 'read')
+for lang, fonts in OTHER.items():
+    extra = {c for c in reading(lang) if ord(c) > 0x24F or c in '«»'} - latin
+    if lang == 'hi':
+        extra |= {'\u200c', '\u200d'}
+    write(lang, fonts, extra, '*', 'read')
