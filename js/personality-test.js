@@ -20,11 +20,9 @@ class PersonalityTest {
   // 重複が溜まり、スコア計算で二重カウントされるバグがあった)
   saveAnswer(value) {
     const question = this.getCurrentQuestion();
-    this.answers = this.answers.filter(a => a.questionId !== question.id);
-    this.answers.push({
-      questionId: question.id,
-      value: value
-    });
+    const existing = this.answers.find(a => a.questionId === question.id);
+    if (existing) existing.value = value;
+    else this.answers.push({ questionId: question.id, value: value });
 
     // LocalStorageに保存
     localStorage.setItem('personalityTestAnswers', JSON.stringify(this.answers));
@@ -96,6 +94,14 @@ class PersonalityTest {
     this.currentQuestionIndex = 0;
     this.answers = [];
     localStorage.removeItem('personalityTestAnswers');
+    this.sortQuestions();
+  }
+
+  // 答えた質問を先に(答えた順)、残りを番号順に並べる。トップページの旅は聞く順番がちがうので、
+  // こうしておくと「n番目の質問 = n問目」のまま続きから再開できる
+  sortQuestions() {
+    const rank = new Map(this.answers.map((a, i) => [a.questionId, i]));
+    this.questions = [...this.questions].sort((a, b) => (rank.get(a.id) ?? 100 + a.id) - (rank.get(b.id) ?? 100 + b.id));
   }
 
   // 保存された回答を読み込み(旧バージョンが残した重複は最後の回答を有効として除去)
@@ -107,6 +113,7 @@ class PersonalityTest {
       raw.forEach(a => { byId[a.questionId] = a; });
       this.answers = Object.values(byId);
       this.currentQuestionIndex = this.answers.length;
+      this.sortQuestions();
     }
   }
 }

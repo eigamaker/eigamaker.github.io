@@ -12,6 +12,10 @@
  * @returns {Promise<{success: boolean, answers?: Array, error?: string}>}
  */
 async function syncAnswersFromSupabase() {
+  // トップページの旅で答えた新しい回答があるときは、保存済みの古い回答で上書きしない
+  if (localStorage.getItem('pcAnswersLocal') && localStorage.getItem('personalityTestAnswers')) {
+    return { success: true, answers: [] };
+  }
   try {
     const supabase = getSupabaseClient();
     

@@ -339,7 +339,8 @@ export function createWorld(canvas, { still = false, ratio = Math.min(devicePixe
   const ray = new T.Raycaster();
   function pick(x, y) { ray.setFromCamera(new T.Vector2(x / st.w * 2 - 1, 1 - y / st.h * 2), cam); const cs = Object.values(chars).concat(st.guest || []); const hit = ray.intersectObjects(cs, true)[0]; if (!hit) return null; let o = hit.object; while (o && !o.userData.id) o = o.parent; return o; }
   function hop(id) { const c = chars[id]; if (c) c.userData.hop = 1; }
-  function guest(id) { if (st.guest) st.guest.removeFromParent(); const c = st.guest = character(id); c.position.set(0, -.1, 1.7); c.scale.setScalar(1.35); c.userData.hop = 1; stops[7].add(c); for (const k of ['infj', 'enfj']) { chars[k].visible = k !== id; chars[k].position.x = k === 'infj' ? -1.75 : 1.75; } }
+  const guestHome = { infj: chars.infj.position.x, enfj: chars.enfj.position.x };
+  function guest(id) { if (st.guest) st.guest.removeFromParent(); if (!id) { st.guest = null; for (const k of ['infj', 'enfj']) { chars[k].visible = true; chars[k].position.x = guestHome[k]; } return; } const c = st.guest = character(id); c.position.set(0, -.1, 1.7); c.scale.setScalar(1.35); c.userData.hop = 1; stops[7].add(c); for (const k of ['infj', 'enfj']) { chars[k].visible = k !== id; chars[k].position.x = k === 'infj' ? -1.75 : 1.75; } }
   return { st, size, frame, headOf, pick, hop, guest, renderer, scene, cam, chars, dispose: () => renderer.dispose() };
 }
 

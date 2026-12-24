@@ -33,19 +33,24 @@ html:not(.live) #world{background:var(--hero) center/cover}html:not(.live) .fina
 .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:90px max(20px,(100% - 1200px)/2)}
 .hero>div{width:min(440px,100%)}.hero p{margin-top:22px;font-weight:700;max-width:25em}.hero>div>p:first-of-type{max-width:22em}
 .stop{min-height:165vh;padding:0 max(20px,(100% - 1200px)/2)}
-.card{position:sticky;top:max(16px,50vh - 300px);width:min(410px,100%);background:#fff;border-radius:28px;padding:26px 28px 28px;box-shadow:0 18px 50px #1f235030}
+.card{position:sticky;top:max(16px,50vh - 250px);width:min(430px,100%);background:#fff;border-radius:28px;padding:26px 28px 14px;box-shadow:0 18px 50px #1f235030}
 .time{font-weight:900;font-size:30px;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
 .card h2{font-size:32px;margin:8px 0 6px}
-.card li{margin-top:10px}.card li a{display:flex;gap:12px;align-items:center;text-decoration:none;font-size:15px;line-height:1.55;border-radius:16px}
-.card li img{width:64px;height:64px;flex:none;transition:transform .2s}.card li a:hover img{transform:translateY(-5px) rotate(-6deg)}
-.card li b{display:block;font-size:18px;font-weight:900}.card li a:hover b{text-decoration:underline}small{font-size:14px;margin-inline-start:8px;font-weight:700}
-fieldset{margin-top:18px;background:#fff3c2;margin-inline:-28px;margin-bottom:-28px;padding:18px 28px 24px;border-radius:0 0 28px 28px}
-legend{float:inline-start;width:100%;font-weight:900;margin-bottom:8px;padding:0;line-height:1.5}
-fieldset label{display:block;clear:both;margin-top:8px;cursor:pointer}
-input[type=radio]{position:absolute;opacity:0}
-fieldset span{display:block;padding:9px 18px;min-height:44px;border-radius:22px;background:#fff;font-weight:700;font-size:16px;line-height:1.6;transition:background .2s}
-fieldset label:hover span{background:var(--sky)}fieldset input:checked+span{background:var(--ink);color:#fff}
-fieldset input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+small{font-size:14px;margin-inline-start:8px;font-weight:700}
+.cast{margin-top:10px;font-weight:700}
+.ask{margin-top:18px;background:#fff3c2;margin-inline:-28px;padding:20px 28px 14px}
+fieldset{display:none}fieldset.cur{display:block}
+legend{padding:0;width:100%;min-height:4.5em;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:19px;line-height:1.5;text-wrap:balance}
+.scale{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.scale button{--c:#2467c9;width:52px;height:52px;padding:0;border:4px solid var(--c);border-radius:50%;background:#fff;cursor:pointer;transition:background .15s,transform .15s}
+.scale button:nth-child(2),.scale button:nth-child(4){width:46px;height:46px}.scale button:nth-child(3){--c:#6d7196;width:44px;height:44px}
+.scale button:nth-child(n+4){--c:var(--red)}
+.scale button:hover{transform:scale(1.1)}.scale button[aria-pressed=true]{background:var(--c)}
+.ends{display:flex;justify-content:space-between;gap:20px;font-size:14px;font-weight:700;margin-top:6px;max-width:none}.ends span:last-child{text-align:end}
+.step{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;max-width:none;font-weight:700;font-size:15px}
+.step .prev:disabled{visibility:hidden}
+.dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border-radius:50%;background:#1f235033}.dots .on{background:#e8a800}.dots .now{outline:2px solid var(--ink);outline-offset:1px}
+.count{font-weight:900;font-variant-numeric:tabular-nums}
 .say{display:inline-block;margin:8px;background:#fff;border-radius:20px;padding:9px 16px;font-weight:900;font-size:16px;line-height:1.45;text-decoration:none}
 .live .say{position:fixed;left:0;top:0;margin:0;max-width:min(210px,43vw);width:max-content;text-align:center;z-index:2;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;box-shadow:0 6px 20px #1f235026;will-change:transform}
 .live .say.on{opacity:1;visibility:visible}
@@ -54,11 +59,11 @@ fieldset input:focus-visible+span{outline:3px solid var(--red);outline-offset:2p
 .finale{min-height:150vh;color:#fff;text-align:center;padding:9vh 20px 0;--ink:#fff}
 .finale>div{width:min(860px,100%);margin:auto;position:sticky;top:7vh}.finale p{margin-inline:auto}.finale .go{justify-content:center;margin-top:14px}.finale .btn:focus-visible{outline-color:#fff}
 #sky{width:min(640px,100%);display:block;margin:0 auto;overflow:visible}
-#sky text{fill:#fff;font:900 20px Maru,sans-serif;text-anchor:middle}
 #sky path{fill:none;stroke:#fff8c8;stroke-width:2;stroke-dasharray:1200;animation:draw 2.4s ease-out}
 @keyframes draw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
 #result h3{font-size:30px;margin-bottom:4px}
 #result a{color:var(--sun)}
+.letters{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;font-weight:700;max-width:none}.letters b{color:var(--sun)}
 
 #types,#futari,#ame,#shikumi,footer{position:relative;z-index:3}
 #types{background:var(--sun);padding:clamp(56px,8vw,110px) 0}
@@ -91,27 +96,27 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}footer nav a{
 @media(max-aspect-ratio:95/100){
  .hero{align-items:flex-start;padding-top:96px}.hero>div{width:100%}.hero p{margin-top:12px}.hero .go{margin-top:16px}
  .stop{display:flex;flex-direction:column;justify-content:flex-end;min-height:190vh;padding:100vh 0 0}
- .card{position:static;width:min(560px,100% - 24px);margin:0 auto 16vh;padding:18px 20px 20px}
+ .card{position:static;width:min(560px,100% - 24px);margin:0 auto 16vh;padding:18px 20px 8px}
  .card{position:sticky;top:auto;bottom:12px;margin-bottom:12px}
  .time{display:inline;font-size:22px;margin-inline-end:10px}.card h2{display:inline;font-size:24px}.card h2+p{font-size:15px;line-height:1.6;margin-top:4px}
- .card li{margin-top:6px}.card li img{width:52px;height:52px}.card li a{font-size:14px}
- fieldset{margin:12px -20px -20px;padding:12px 20px 18px}fieldset span{font-size:15px}
+ .cast{font-size:15px;line-height:1.5;margin-top:4px}.ask{margin:12px -20px 0;padding:12px 20px 10px}legend{font-size:17px}.step{margin-top:4px}
  .live .say{font-size:14px;padding:7px 12px}
  .finale{padding-top:6vh}
 }
 @media(max-width:600px){body{font-size:16px}.row a{padding:8px 8px 18px}dl div{grid-template-columns:1fr;gap:4px}.btn{padding-inline:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:after{animation:none!important;transition:none!important}}
 
-:lang(en) body,:lang(en) .hero p{line-height:1.6}:lang(en) h1{font-size:clamp(44px,5.8vw,80px);line-height:1.05}:lang(en) fieldset span{line-height:1.5}
+:lang(en) body,:lang(en) .hero p{line-height:1.6}:lang(en) h1{font-size:clamp(44px,5.8vw,80px);line-height:1.05}:lang(en) legend{line-height:1.4}
 header a{white-space:nowrap}.brand svg{flex:none}
 @media(max-width:600px){header{gap:12px;padding-inline:16px}.brand{font-size:18px;gap:6px}.brand svg{width:28px}.lang{font-size:14px}header .btn.small{padding-inline:14px;font-size:14px}#result h3{font-size:25px}.finale h2{font-size:26px}}
 @media(max-width:600px) and (max-height:780px){.finale{padding-top:3vh}.finale>div{top:3vh}.hero{padding-top:80px}.hero h1{font-size:38px}.hero p,.hero .go{margin-top:8px}.finale .go{gap:4px 24px;margin-top:8px}}
 
 /* 日英以外の言語 */
 html:not(:lang(ja)) .langs{font-family:system-ui,sans-serif}
-:is(:lang(fr),:lang(es),:lang(pt),:lang(de),:lang(it),:lang(id)) :is(body,.hero p,fieldset span){line-height:1.6}
+:is(:lang(fr),:lang(es),:lang(pt),:lang(de),:lang(it),:lang(id)) :is(body,.hero p){line-height:1.6}
 :is(:lang(fr),:lang(es),:lang(pt),:lang(de),:lang(it),:lang(id)) h1{font-size:clamp(42px,5.2vw,72px);line-height:1.08}
 :lang(de) body{hyphens:auto}:lang(ko) body{word-break:keep-all}
 :lang(hi) :is(h1,h2,h3,.time,.btn,.row b){line-height:1.4}:lang(ar) :is(h1,h2,h3,.btn){line-height:1.45}
 [dir=rtl] .hero .go{flex-direction:column;align-items:flex-start}[dir=rtl] select{background-position:left 20px center}[dir=rtl] .brand{direction:ltr;margin:0 0 0 auto}
 @media(max-width:1100px){header{gap:20px}header nav{gap:18px;font-size:15px}}
+@media(min-width:1000px) and (min-aspect-ratio:95/100){:lang(ja) h1{white-space:nowrap}}

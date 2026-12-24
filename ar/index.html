@@ -60,8 +60,8 @@
 <section class="hero" data-pos="0">
   <div>
     <h1>اكتشف<br>شخصيتك</h1>
-    <p>ستة عشر نمطًا من الشخصيات يعيشون على كوكب صغير. سافر من الصباح حتى ليلة النجوم، والتقِ بمن يشبهك، ثم ابدأ اختبار الشخصية المجاني.</p>
-    <p class="go"><a class="btn" href="#stop1">ابدأ الرحلة</a><a class="txt" href="/test.html?lang=ar">ابدأ الاختبار (٤٠ سؤالًا · ٥ دقائق)</a></p>
+    <p>اختبار شخصية مجاني تجيب عنه وأنت تسافر على كوكب صغير. ثمانية أماكن، في كل منها خمسة أسئلة، أي ٤٠ سؤالًا. في النهاية تعرف من يشبهك أكثر بين سكانه الستة عشر.</p>
+    <p class="go"><a class="btn next" href="#stop1">ابدأ الاختبار كرحلة</a><a class="txt" href="/test.html?lang=ar">الأسئلة فقط (٥ دقائق)</a></p>
   </div>
 </section>
 
@@ -70,115 +70,152 @@
     <p class="time">7:52</p>
     <h2>المحطة الأولى</h2>
     <p>الجميع على الرصيف. بقيت ثماني دقائق.</p>
-    <ul>
-      <li><a href="/ar/mbti/estj/"><img src="/assets/planet/img/estj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTJ<small>التنظيم</small></b>بقيت ثماني دقائق وتعرف فورًا أي المهام يمكن إنجازها معًا.</span></a></li>
-      <li><a href="/ar/mbti/istj/"><img src="/assets/planet/img/istj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTJ<small>الدقة</small></b>تذكّرك ملاحظة صغيرة في الجدول برحلة سابقة فتدركون القطار في الوقت المناسب.</span></a></li>
-    </ul>
-    <fieldset data-axis="j"><legend>ما أول شيء تضعه في حقيبتك؟</legend><label><input type="radio" name="j" value="J"><span>قائمة بالأماكن التي أريد رؤيتها</span></label><label><input type="radio" name="j" value="P"><span>حقيبة فارغة لما سأجده في الطريق</span></label></fieldset>
+    <p class="cast">يعيش هنا ستة عشر ساكنًا، لكل منهم نمط شخصية مختلف.</p>
+    <div class="ask">
+      <fieldset class="cur" data-q="20"><legend>أنا دقيق ومراعي للتفاصيل</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="2"><legend>أفضل اتباع القواعد المعمول بها</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="19"><legend>أعمل لتحقيق معايير عالية في كل ما أقوم به</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="11"><legend>أشعر بعدم الارتياح عندما أكسر القواعد المعمول بها</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="6"><legend>أشعر بالحماس عند حدوث تغييرات في روتيني</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>أوافق بشدة</span><span>لا أوافق بشدة</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">السابق</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estj" href="/ar/mbti/estj/">سأشتري التذاكر، من يحجز المقاعد؟</a>
-  <a class="say" data-t="istj" href="/ar/mbti/istj/">آخر قطار يغادر أبكر يوم السبت.</a>
+  <p class="say" data-t="estj">سأشتري التذاكر، من يحجز المقاعد؟</p>
+  <p class="say" data-t="istj">آخر قطار يغادر أبكر يوم السبت.</p>
 </section>
 <section class="stop" id="stop2" data-pos="2">
   <div class="card">
     <p class="time">9:10</p>
     <h2>أمام خريطة الخطوط</h2>
     <p>حتى تبديل القطار فيه ما يثير الفضول.</p>
-    <ul>
-      <li><a href="/ar/mbti/intp/"><img src="/assets/planet/img/intp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTP<small>الفضول</small></b>منحنى على الخريطة يجعلك تتساءل إن كان نهر يمر هنا قديمًا.</span></a></li>
-      <li><a href="/ar/mbti/istp/"><img src="/assets/planet/img/istp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTP<small>المهارة العملية</small></b>تميل الحقيبة إلى اليسار فتدير كل عجلة وتجد خيطًا حول المحور.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="16"><legend>أتعامل مع المشاكل بتحليل منطقي</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="15"><legend>أستمتع بالتفكير في الأفكار المجردة</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="32"><legend>أنا مستقل في قراراتي</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="10"><legend>غالبًا ما أكون ناقدًا لعملي الخاص</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="24"><legend>غالبًا ما أختار التعامل مع التحديات بمفردي</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>أوافق بشدة</span><span>لا أوافق بشدة</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">السابق</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intp" href="/ar/mbti/intp/">لماذا ينحني خط المترو هنا؟</a>
-  <a class="say" data-t="istp" href="/ar/mbti/istp/">دعني أفحص العجلة.</a>
+  <p class="say" data-t="intp">لماذا ينحني خط المترو هنا؟</p>
+  <p class="say" data-t="istp">دعني أفحص العجلة.</p>
 </section>
 <section class="stop" id="stop3" data-pos="3">
   <div class="card">
     <p class="time">11:30</p>
     <h2>السينما القديمة</h2>
     <p>الزحام في كل مكان. إلى أين نذهب؟</p>
-    <ul>
-      <li><a href="/ar/mbti/enfp/"><img src="/assets/planet/img/enfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFP<small>الخيال</small></b>يتوقف صديق أمام دار سينما قديمة فتتخيل دورًا لكل واحد منكم.</span></a></li>
-      <li><a href="/ar/mbti/entp/"><img src="/assets/planet/img/entp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTP<small>الابتكار</small></b>الطوابير في كل مكان فتقترح مسابقة للعثور على أهدأ شارع.</span></a></li>
-    </ul>
-    <fieldset data-axis="n"><legend>دخلت زقاقًا لا تعرفه. ما أول ما تلاحظه؟</legend><label><input type="radio" name="n" value="S"><span>رائحة خبز طازج</span></label><label><input type="radio" name="n" value="N"><span>إحساس بأن هناك شيئًا في آخره</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="39"><legend>أستمتع بتخيل سيناريوهات افتراضية</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="30"><legend>غالبًا ما أتأثر بالفن أو الموسيقى أو الأدب</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="21"><legend>أستمتع بجلب الطاقة إلى التجمعات الاجتماعية</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="28"><legend>أشعر بالثقة عند التعبير عن أفكاري</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="26"><legend>لا أمانع في خرق القواعد إذا لزم الأمر</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>أوافق بشدة</span><span>لا أوافق بشدة</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">السابق</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="enfp" href="/ar/mbti/enfp/">ما رأيكم أن نصوّر فيلمًا هنا؟</a>
-  <a class="say" data-t="entp" href="/ar/mbti/entp/">ماذا لو قلبنا الخريطة؟</a>
+  <p class="say" data-t="enfp">ما رأيكم أن نصوّر فيلمًا هنا؟</p>
+  <p class="say" data-t="entp">ماذا لو قلبنا الخريطة؟</p>
 </section>
 <section class="stop" id="stop4" data-pos="4">
   <div class="card">
     <p class="time">13:40</p>
     <h2>الميناء</h2>
     <p>عبّارة الجزيرة على وشك المغادرة.</p>
-    <ul>
-      <li><a href="/ar/mbti/estp/"><img src="/assets/planet/img/estp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTP<small>المبادرة</small></b>تلاحظ مقاعد شاغرة وتسأل الموظف فتكسبون ساعة إضافية في الجزيرة.</span></a></li>
-      <li><a href="/ar/mbti/entj/"><img src="/assets/planet/img/entj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTJ<small>الحسم</small></b>ست محطات في فترة قصيرة. تختصر الطريق لتمنحوا المكان المفضل وقتًا أطول.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="4"><legend>أجد أنه من السهل الاقتراب من أشخاص جدد</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="23"><legend>غالبًا ما أكون أول من يقدم نفسه في المجموعة</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="3"><legend>أميل إلى التعبير عن آرائي بوضوح</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="37"><legend>أنا واثق من قدراتي</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="29"><legend>أستمتع بخوض التحديات الاجتماعية</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>أوافق بشدة</span><span>لا أوافق بشدة</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">السابق</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estp" href="/ar/mbti/estp/">هل نلحق بالعبّارة الأولى؟</a>
-  <a class="say" data-t="entj" href="/ar/mbti/entj/">أي محطة نترك لنزور الجزيرة؟</a>
+  <p class="say" data-t="estp">هل نلحق بالعبّارة الأولى؟</p>
+  <p class="say" data-t="entj">أي محطة نترك لنزور الجزيرة؟</p>
 </section>
 <section class="stop" id="stop5" data-pos="5">
   <div class="card">
     <p class="time">17:05</p>
     <h2>تلة الغروب</h2>
     <p>ستتغير ألوان السماء بعد قليل.</p>
-    <ul>
-      <li><a href="/ar/mbti/intj/"><img src="/assets/planet/img/intj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTJ<small>التخطيط</small></b>انطلاقًا من موعد الغروب تحسب وقت الخروج وتختار طريقًا بديلًا.</span></a></li>
-      <li><a href="/ar/mbti/infp/"><img src="/assets/planet/img/infp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFP<small>التأمل</small></b>صورة محطة خالية على بطاقة بريدية تعيد إليك حلمًا قديمًا.</span></a></li>
-    </ul>
-    <fieldset data-axis="t"><legend>أخطأ صديقك الطريق وشعر بالضيق. ماذا تقول له؟</legend><label><input type="radio" name="t" value="T"><span>«من هنا نصل في الوقت المناسب»</span></label><label><input type="radio" name="t" value="F"><span>«لا بأس، أحب الطرق الجانبية»</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="34"><legend>غالبًا ما أشعر بالقلق بشأن المستقبل</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="14"><legend>أجد أنه من السهل البقاء إيجابيًا أثناء الصعوبات</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="40"><legend>غالبًا ما أشعر بالقلق عندما تسوء الأمور</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="27"><legend>يمكنني إدارة مستويات التوتر لدي بشكل فعال</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="36"><legend>أشعر بعدم الارتياح عند إخفاء الأمور عن الآخرين</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>أوافق بشدة</span><span>لا أوافق بشدة</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">السابق</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intj" href="/ar/mbti/intj/">متى تغرب الشمس؟</a>
-  <a class="say" data-t="infp" href="/ar/mbti/infp/">بطاقة بريدية لنفسي في المستقبل!</a>
+  <p class="say" data-t="intj">متى تغرب الشمس؟</p>
+  <p class="say" data-t="infp">بطاقة بريدية لنفسي في المستقبل!</p>
 </section>
 <section class="stop" id="stop6" data-pos="6">
   <div class="card">
     <p class="time">18:40</p>
     <h2>الساحة بعد المطر</h2>
     <p>تنعكس أضواء النيون في برك الماء.</p>
-    <ul>
-      <li><a href="/ar/mbti/isfp/"><img src="/assets/planet/img/isfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFP<small>الحس الفني</small></b>بعد المطر تلاحظ انعكاس ضوء وردي على الرصيف.</span></a></li>
-      <li><a href="/ar/mbti/esfp/"><img src="/assets/planet/img/esfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFP<small>العفوية</small></b>تلاحظ صديقًا يحرك قدمه مع الإيقاع فتحوّل الحركة إلى خطوة رقص.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="8"><legend>أجد أنه من السهل التعاطف مع مشاعر الآخرين</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="33"><legend>أنا معروف بشخصيتي النشيطة</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="17"><legend>غالبًا ما ألاحظ تغييرات طفيفة في مشاعر الآخرين</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="5"><legend>أشعر بالثقة عند التحدث أمام مجموعة</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="13"><legend>أجد أنه من السهل التعبير عن التعاطف</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>أوافق بشدة</span><span>لا أوافق بشدة</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">السابق</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="isfp" href="/ar/mbti/isfp/">لنبق قليلًا في هذا الضوء.</a>
-  <a class="say" data-t="esfp" href="/ar/mbti/esfp/">أعرف هذه الأغنية، هل نرقص؟</a>
+  <p class="say" data-t="isfp">لنبق قليلًا في هذا الضوء.</p>
+  <p class="say" data-t="esfp">أعرف هذه الأغنية، هل نرقص؟</p>
 </section>
 <section class="stop" id="stop7" data-pos="7">
   <div class="card">
     <p class="time">20:15</p>
     <h2>العشاء في النزل</h2>
     <p>اكتمل الجميع. نرفع أكواب الشاي.</p>
-    <ul>
-      <li><a href="/ar/mbti/esfj/"><img src="/assets/planet/img/esfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFJ<small>حسن الضيافة</small></b>عند حجز المطعم تفكر بمن يصل متأخرًا وتراجع خيارات المشروبات.</span></a></li>
-      <li><a href="/ar/mbti/isfj/"><img src="/assets/planet/img/isfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFJ<small>الاهتمام</small></b>بعد مشي طويل تقدم لصديقك شايًا ذكره قبل أشهر.</span></a></li>
-    </ul>
-    <fieldset data-axis="e"><legend>بعد العشاء، ماذا تفعل في الغرفة؟</legend><label><input type="radio" name="e" value="E"><span>«هل نلعب جولة أخرى؟»</span></label><label><input type="radio" name="e" value="I"><span>أجلس بهدوء قرب النافذة</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="9"><legend>أنا حساس لاحتياجات الآخرين</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="35"><legend>أميل إلى ترك الآخرين يتولون القيادة</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="1"><legend>أشعر بعدم الارتياح عند التواجد مع الآخرين</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="25"><legend>أميل إلى أن أكون هادئًا ومتحفظًا في المواقف الاجتماعية</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="38"><legend>أنا حريص على احترام السلطة</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>أوافق بشدة</span><span>لا أوافق بشدة</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">السابق</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="esfj" href="/ar/mbti/esfj/">ما رأيكم بطاولة تتسع للجميع؟</a>
-  <a class="say" data-t="isfj" href="/ar/mbti/isfj/">وجدت الشاي الذي تحبه!</a>
+  <p class="say" data-t="esfj">ما رأيكم بطاولة تتسع للجميع؟</p>
+  <p class="say" data-t="isfj">وجدت الشاي الذي تحبه!</p>
 </section>
 <section class="stop" id="stop8" data-pos="8">
   <div class="card">
     <p class="time">22:30</p>
     <h2>تلة النجوم</h2>
     <p>قرب النار تهدأ الأصوات قليلًا.</p>
-    <ul>
-      <li><a href="/ar/mbti/infj/"><img src="/assets/planet/img/infj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFJ<small>التعاطف</small></b>كان صديقك يقترح أنشطة كثيرة بالأمس واليوم يترك لكم كل القرارات. تسأله على انفراد.</span></a></li>
-      <li><a href="/ar/mbti/enfj/"><img src="/assets/planet/img/enfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFJ<small>التشجيع</small></b>تنقشع الغيوم فتدعو صديقك ليعرّفكم بمجموعته النجمية المفضلة.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="12"><legend>أحتفظ بأموري الشخصية بشكل خاص</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="18"><legend>أجد أنه من السهل الاحتفاظ بالأشياء لنفسي</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="31"><legend>أنا أُقدّر خصوصيتي في المناسبات الاجتماعية</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="22"><legend>أنا حذر في تقييم الناس قبل أن أثق بهم</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="7"><legend>أنا حذر بشأن نوايا الآخرين</legend><div class="scale"><button type="button" value="2" aria-label="أوافق بشدة" title="أوافق بشدة" aria-pressed="false"></button><button type="button" value="1" aria-label="أوافق" title="أوافق" aria-pressed="false"></button><button type="button" value="0" aria-label="محايد" title="محايد" aria-pressed="false"></button><button type="button" value="-1" aria-label="لا أوافق" title="لا أوافق" aria-pressed="false"></button><button type="button" value="-2" aria-label="لا أوافق بشدة" title="لا أوافق بشدة" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>أوافق بشدة</span><span>لا أوافق بشدة</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">السابق</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="infj" href="/ar/mbti/infj/">هل تحتاج إلى استراحة؟</a>
-  <a class="say" data-t="enfj" href="/ar/mbti/enfj/">احك لهم قصة النجوم!</a>
+  <p class="say" data-t="infj">هل تحتاج إلى استراحة؟</p>
+  <p class="say" data-t="enfj">احك لهم قصة النجوم!</p>
 </section>
 <section class="finale" id="hoshizora" data-pos="9">
   <div>
     <h2>إجاباتك ترسم كوكبة من النجوم.</h2>
-    <svg id="sky" viewBox="0 0 640 190" role="img" aria-label="كوكبة مرسومة من أربع إجابات"></svg>
-    <div id="result" aria-live="polite"><p>أجب عن الأسئلة الأربعة في الرحلة لتضيء نجومك هنا.</p></div>
-    <p class="go"><a class="btn" href="/test.html?lang=ar">تأكد بالاختبار الكامل</a><button class="txt" id="again" type="button">أعد الرحلة</button></p>
+    <svg id="sky" viewBox="0 0 640 140" aria-hidden="true"></svg>
+    <div id="result" aria-live="polite"><p>الأسئلة المتبقية لتعرف من يشبهك: 40.</p></div>
+    <p class="go"><a class="btn next" href="#stop1">ابدأ الاختبار كرحلة</a><button class="txt" id="again" type="button">أعد الرحلة</button></p>
   </div>
 </section>
 </div>
@@ -247,7 +284,7 @@
   </nav></div>
   <nav class="langs" aria-label="Languages"><a href="/en/" lang="en">English</a><a href="/ja/" lang="ja">日本語</a><a href="/ko/" lang="ko">한국어</a><a href="/zh/" lang="zh">简体中文</a><a href="/zh_hant/" lang="zh-Hant">繁體中文</a><a href="/fr/" lang="fr">Français</a><a href="/es/" lang="es">Español</a><a href="/de/" lang="de">Deutsch</a><a href="/pt/" lang="pt">Português</a><a href="/it/" lang="it">Italiano</a><a href="/id/" lang="id">Bahasa Indonesia</a><a href="/hi/" lang="hi">हिन्दी</a><a href="/ar/" lang="ar">العربية</a></nav>
 </footer>
-<script type="application/json" id="strings">{"lang":"ar","rtl":true,"names":{"estj":"التنظيم","istj":"الدقة","intp":"الفضول","istp":"المهارة العملية","enfp":"الخيال","entp":"الابتكار","estp":"المبادرة","entj":"الحسم","intj":"التخطيط","infp":"التأمل","isfp":"الحس الفني","esfp":"العفوية","esfj":"حسن الضيافة","isfj":"الاهتمام","infj":"التعاطف","enfj":"التشجيع"},"signs":{"station":"المحطة الأولى","cinema":"سينما","shop":"هدايا","cafe":"CAFE","music":"LIVE"},"letters":{"E":"نحو الخارج","I":"نحو الداخل","S":"التفاصيل","N":"الحدس","T":"المنطق","F":"المشاعر","J":"التخطيط","P":"العفوية"},"comma":"، ","both":"كلاكما {p}","and":"{p} و{q}","result":"\u003ch3>رفيق رحلتك: {type}\u003c/h3>\u003cp>هي أربعة أسئلة فقط، ومزاج اليوم. \u003ca href=\"{url}\">زر {type}\u003c/a>\u003c/p>","left":"\u003cp>الإجابات المتبقية لاكتمال كوكبتك: {n}. تنتظرك هنا: {places}.\u003c/p>","left1":"\u003cp>بقيت إجابة واحدة لتكتمل كوكبتك: {places}.\u003c/p>","axes":[["تستعيدان طاقتكما بالطريقة نفسها","يعرّف كل منكما الآخر على متعة الصخب ومتعة الهدوء"],["تبدآن الحديث من النقطة نفسها","معًا تريان التفاصيل والصورة الكاملة"],["تقنعكما الأسباب نفسها","أحدكما يأتي بالإنصاف والآخر باللطف"],["تحبان الإيقاع نفسه","خطة مطمئنة وطرق جانبية في رحلة واحدة"]]}</script>
+<script type="application/json" id="strings">{"lang":"ar","rtl":true,"names":{"estj":"التنظيم","istj":"الدقة","intp":"الفضول","istp":"المهارة العملية","enfp":"الخيال","entp":"الابتكار","estp":"المبادرة","entj":"الحسم","intj":"التخطيط","infp":"التأمل","isfp":"الحس الفني","esfp":"العفوية","esfj":"حسن الضيافة","isfj":"الاهتمام","infj":"التعاطف","enfj":"التشجيع"},"signs":{"station":"المحطة الأولى","cinema":"سينما","shop":"هدايا","cafe":"CAFE","music":"LIVE"},"letters":{"E":"نحو الخارج","I":"نحو الداخل","S":"التفاصيل","N":"الحدس","T":"المنطق","F":"المشاعر","J":"التخطيط","P":"العفوية"},"both":"كلاكما {p}","and":"{p} و{q}","result":"رفيق رحلتك: {type}","visit":"زر {type}","axes":[["تستعيدان طاقتكما بالطريقة نفسها","يعرّف كل منكما الآخر على متعة الصخب ومتعة الهدوء"],["تبدآن الحديث من النقطة نفسها","معًا تريان التفاصيل والصورة الكاملة"],["تقنعكما الأسباب نفسها","أحدكما يأتي بالإنصاف والآخر باللطف"],["تحبان الإيقاع نفسه","خطة مطمئنة وطرق جانبية في رحلة واحدة"]],"go":"ابدأ الاختبار كرحلة","cont":"تابع الرحلة","left":"الأسئلة المتبقية لتعرف من يشبهك: {n}.","note":"اخترناه من إجاباتك الأربعين. وتجد في صفحة النتائج أيضًا أسلوبك في العمل والتعلم.","detail":"اعرض النتائج الكاملة","reset":"هل تريد البدء من جديد؟"}</script>
 <script type="module" src="/assets/planet/home.js"></script>
 </body>
 </html>

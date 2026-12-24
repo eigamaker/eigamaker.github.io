@@ -59,8 +59,8 @@
 <section class="hero" data-pos="0">
   <div>
     <h1>Descubra<br>seu jeito</h1>
-    <p>Dezesseis tipos de personalidade vivem em um pequeno planeta. Viaje da manhã até as estrelas, conheça alguém parecido com você e faça o teste grátis.</p>
-    <p class="go"><a class="btn" href="#stop1">Começar a viagem</a><a class="txt" href="/test.html?lang=pt">Fazer o teste (40 perguntas · 5 min)</a></p>
+    <p>Um teste de personalidade grátis para responder enquanto você viaja por um pequeno planeta. Oito lugares, cinco perguntas em cada um, 40 no total. No fim, você descobre qual dos 16 moradores mais se parece com você.</p>
+    <p class="go"><a class="btn next" href="#stop1">Fazer o teste viajando</a><a class="txt" href="/test.html?lang=pt">Só as perguntas (5 min)</a></p>
   </div>
 </section>
 
@@ -69,115 +69,152 @@
     <p class="time">7:52</p>
     <h2>A estação de partida</h2>
     <p>Todo mundo na plataforma. Faltam oito minutos.</p>
-    <ul>
-      <li><a href="/pt/mbti/estj/"><img src="/assets/planet/img/estj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTJ<small>Organização</small></b>Faltam oito minutos e você identifica o que dá para fazer em paralelo.</span></a></li>
-      <li><a href="/pt/mbti/istj/"><img src="/assets/planet/img/istj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTJ<small>Atenção aos detalhes</small></b>Uma nota no rodapé dos horários lembra um imprevisto antigo e salva a volta para casa.</span></a></li>
-    </ul>
-    <fieldset data-axis="j"><legend>O que entra primeiro na sua mochila?</legend><label><input type="radio" name="j" value="J"><span>Uma lista de lugares para ver</span></label><label><input type="radio" name="j" value="P"><span>Uma sacola vazia para o que eu achar</span></label></fieldset>
+    <p class="cast">Dezesseis moradores vivem aqui, cada um com um tipo de personalidade.</p>
+    <div class="ask">
+      <fieldset class="cur" data-q="20"><legend>Sou atento aos detalhes e minucioso</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="2"><legend>Prefiro seguir as regras estabelecidas</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="19"><legend>Trabalho para atender altos padrões em tudo o que faço</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="11"><legend>Sinto-me desconfortável quando quebro regras estabelecidas</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="6"><legend>Eu fico animado com mudanças na minha rotina</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Concordo totalmente</span><span>Discordo totalmente</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Voltar</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estj" href="/pt/mbti/estj/">Eu compro as passagens. Você vê os lugares?</a>
-  <a class="say" data-t="istj" href="/pt/mbti/istj/">No sábado o último trem sai mais cedo.</a>
+  <p class="say" data-t="estj">Eu compro as passagens. Você vê os lugares?</p>
+  <p class="say" data-t="istj">No sábado o último trem sai mais cedo.</p>
 </section>
 <section class="stop" id="stop2" data-pos="2">
   <div class="card">
     <p class="time">9:10</p>
     <h2>Diante do mapa das linhas</h2>
     <p>Até uma baldeação tem algo curioso.</p>
-    <ul>
-      <li><a href="/pt/mbti/intp/"><img src="/assets/planet/img/intp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTP<small>Curiosidade</small></b>Uma curva na linha do metrô faz você imaginar o caminho de um antigo rio.</span></a></li>
-      <li><a href="/pt/mbti/istp/"><img src="/assets/planet/img/istp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTP<small>Praticidade</small></b>A mala puxa para o lado. Você gira cada roda e acha um fio preso no eixo.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="16"><legend>Abordo os problemas com análise lógica</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="15"><legend>Gosto de pensar em ideias abstratas</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="32"><legend>Sou independente em minhas decisões</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="10"><legend>Frequentemente sou crítico do meu próprio trabalho</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="24"><legend>Frequentemente escolho lidar com desafios sozinho</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Concordo totalmente</span><span>Discordo totalmente</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Voltar</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intp" href="/pt/mbti/intp/">Por que o metrô faz essa curva?</a>
-  <a class="say" data-t="istp" href="/pt/mbti/istp/">Posso olhar essa rodinha?</a>
+  <p class="say" data-t="intp">Por que o metrô faz essa curva?</p>
+  <p class="say" data-t="istp">Posso olhar essa rodinha?</p>
 </section>
 <section class="stop" id="stop3" data-pos="3">
   <div class="card">
     <p class="time">11:30</p>
     <h2>O velho cinema</h2>
     <p>Tudo lotado. Para onde vamos?</p>
-    <ul>
-      <li><a href="/pt/mbti/enfp/"><img src="/assets/planet/img/enfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFP<small>Criatividade</small></b>Um amigo para diante de um cinema antigo. Você já imagina um papel para cada pessoa.</span></a></li>
-      <li><a href="/pt/mbti/entp/"><img src="/assets/planet/img/entp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTP<small>Invenção</small></b>Com filas por toda parte, você inventa uma disputa para achar a rua mais quieta.</span></a></li>
-    </ul>
-    <fieldset data-axis="n"><legend>Você entra numa rua desconhecida. O que nota primeiro?</legend><label><input type="radio" name="n" value="S"><span>O cheiro de pão quentinho</span></label><label><input type="radio" name="n" value="N"><span>A sensação de que há algo mais à frente</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="39"><legend>Gosto de imaginar cenários hipotéticos</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="30"><legend>Frequentemente sou tocado por arte, música ou literatura</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="21"><legend>Gosto de trazer energia para encontros sociais</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="28"><legend>Sinto-me confiante ao expressar minhas ideias</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="26"><legend>Estou confortável em flexibilizar regras quando necessário</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Concordo totalmente</span><span>Discordo totalmente</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Voltar</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="enfp" href="/pt/mbti/enfp/">E se a gente gravasse um filme aqui?</a>
-  <a class="say" data-t="entp" href="/pt/mbti/entp/">Vamos virar o mapa de ponta-cabeça?</a>
+  <p class="say" data-t="enfp">E se a gente gravasse um filme aqui?</p>
+  <p class="say" data-t="entp">Vamos virar o mapa de ponta-cabeça?</p>
 </section>
 <section class="stop" id="stop4" data-pos="4">
   <div class="card">
     <p class="time">13:40</p>
     <h2>O porto</h2>
     <p>A balsa para a ilha já vai sair.</p>
-    <ul>
-      <li><a href="/pt/mbti/estp/"><img src="/assets/planet/img/estp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTP<small>Iniciativa</small></b>Você vê vagas, conversa com a equipe e ganha uma hora na ilha.</span></a></li>
-      <li><a href="/pt/mbti/entj/"><img src="/assets/planet/img/entj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTJ<small>Decisão</small></b>Seis passeios numa tarde. Você encurta a rota para aproveitar melhor o favorito.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="4"><legend>Acho fácil me aproximar de novas pessoas</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="23"><legend>Frequentemente sou o primeiro a me apresentar em um grupo</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="3"><legend>Costumo expressar minhas opiniões com clareza</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="37"><legend>Tenho confiança nas minhas habilidades</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="29"><legend>Gosto de enfrentar desafios sociais</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Concordo totalmente</span><span>Discordo totalmente</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Voltar</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estp" href="/pt/mbti/estp/">Será que dá para pegar a balsa agora?</a>
-  <a class="say" data-t="entj" href="/pt/mbti/entj/">Para ir à ilha, o que dá para cortar?</a>
+  <p class="say" data-t="estp">Será que dá para pegar a balsa agora?</p>
+  <p class="say" data-t="entj">Para ir à ilha, o que dá para cortar?</p>
 </section>
 <section class="stop" id="stop5" data-pos="5">
   <div class="card">
     <p class="time">17:05</p>
     <h2>A colina do pôr do sol</h2>
     <p>O céu está quase mudando de cor.</p>
-    <ul>
-      <li><a href="/pt/mbti/intj/"><img src="/assets/planet/img/intj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTJ<small>Planejamento</small></b>A partir do pôr do sol, você calcula a saída e traça outra rota se o ônibus atrasar.</span></a></li>
-      <li><a href="/pt/mbti/infp/"><img src="/assets/planet/img/infp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFP<small>Reflexão</small></b>Uma estação vazia num cartão-postal traz de volta um sonho antigo.</span></a></li>
-    </ul>
-    <fieldset data-axis="t"><legend>Um amigo errou o caminho e ficou chateado. O que você diz?</legend><label><input type="radio" name="t" value="T"><span>“Por aqui ainda dá tempo.”</span></label><label><input type="radio" name="t" value="F"><span>“Tudo bem, eu gosto de desvios.”</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="34"><legend>Frequentemente me sinto ansioso com o futuro</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="14"><legend>Acho fácil permanecer positivo durante as dificuldades</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="40"><legend>Frequentemente me sinto ansioso quando as coisas dão errado</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="27"><legend>Posso gerenciar meu estresse de forma eficaz</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="36"><legend>Sinto-me desconfortável em esconder coisas dos outros</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Concordo totalmente</span><span>Discordo totalmente</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Voltar</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intj" href="/pt/mbti/intj/">Que horas o sol se põe?</a>
-  <a class="say" data-t="infp" href="/pt/mbti/infp/">Um cartão para meu eu do futuro.</a>
+  <p class="say" data-t="intj">Que horas o sol se põe?</p>
+  <p class="say" data-t="infp">Um cartão para meu eu do futuro.</p>
 </section>
 <section class="stop" id="stop6" data-pos="6">
   <div class="card">
     <p class="time">18:40</p>
     <h2>A praça depois da chuva</h2>
     <p>Os neons brilham nas poças.</p>
-    <ul>
-      <li><a href="/pt/mbti/isfp/"><img src="/assets/planet/img/isfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFP<small>Sensibilidade</small></b>Depois da chuva, você repara no reflexo rosa do letreiro na calçada.</span></a></li>
-      <li><a href="/pt/mbti/esfp/"><img src="/assets/planet/img/esfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFP<small>Espontaneidade</small></b>Uma amiga bate o pé no ritmo da banda e você transforma o gesto em um passo.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="8"><legend>Eu acho fácil empatizar com as emoções dos outros</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="33"><legend>Sou conhecido por minha personalidade animada</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="17"><legend>Frequentemente noto pequenas mudanças nas emoções dos outros</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="5"><legend>Sinto-me confiante ao falar em público</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="13"><legend>Eu acho fácil expressar empatia</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Concordo totalmente</span><span>Discordo totalmente</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Voltar</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="isfp" href="/pt/mbti/isfp/">Só mais um minuto com essa luz.</a>
-  <a class="say" data-t="esfp" href="/pt/mbti/esfp/">Conheço essa música! Vamos dançar?</a>
+  <p class="say" data-t="isfp">Só mais um minuto com essa luz.</p>
+  <p class="say" data-t="esfp">Conheço essa música! Vamos dançar?</p>
 </section>
 <section class="stop" id="stop7" data-pos="7">
   <div class="card">
     <p class="time">20:15</p>
     <h2>Jantar na pousada</h2>
     <p>Todo mundo chegou. Um brinde com chá.</p>
-    <ul>
-      <li><a href="/pt/mbti/esfj/"><img src="/assets/planet/img/esfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFJ<small>Acolhimento</small></b>Ao reservar, você considera quem chega tarde e quem prefere bebidas sem álcool.</span></a></li>
-      <li><a href="/pt/mbti/isfj/"><img src="/assets/planet/img/isfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFJ<small>Cuidado</small></b>Depois da caminhada, você oferece o chá que uma amiga comentou meses atrás.</span></a></li>
-    </ul>
-    <fieldset data-axis="e"><legend>Depois do jantar, de volta ao quarto?</legend><label><input type="radio" name="e" value="E"><span>“Mais uma partida?”</span></label><label><input type="radio" name="e" value="I"><span>Um momento quieto na janela</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="9"><legend>Eu sou sensível às necessidades dos outros</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="35"><legend>Tendo a deixar os outros liderarem</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="1"><legend>Sinto-me desconfortável ao estar perto de outras pessoas</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="25"><legend>Tendo a ser quieto e reservado em situações sociais</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="38"><legend>Tenho o cuidado de respeitar a autoridade</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Concordo totalmente</span><span>Discordo totalmente</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Voltar</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="esfj" href="/pt/mbti/esfj/">Uma mesa para todo mundo?</a>
-  <a class="say" data-t="isfj" href="/pt/mbti/isfj/">Achei aquele chá de que você gosta.</a>
+  <p class="say" data-t="esfj">Uma mesa para todo mundo?</p>
+  <p class="say" data-t="isfj">Achei aquele chá de que você gosta.</p>
 </section>
 <section class="stop" id="stop8" data-pos="8">
   <div class="card">
     <p class="time">22:30</p>
     <h2>A colina das estrelas</h2>
     <p>Perto da fogueira, as vozes ficam mais baixas.</p>
-    <ul>
-      <li><a href="/pt/mbti/infj/"><img src="/assets/planet/img/infj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFJ<small>Empatia</small></b>Quem sugeriu mil passeios ontem hoje só diz tanto faz. Você procura um momento a sós para conversar.</span></a></li>
-      <li><a href="/pt/mbti/enfj/"><img src="/assets/planet/img/enfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFJ<small>Incentivo</small></b>O céu abre e você convida um amigo a mostrar a constelação favorita dele.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="12"><legend>Mantenho meus assuntos pessoais em privado</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="18"><legend>Acho fácil guardar as coisas para mim mesmo</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="31"><legend>Valorizo minha privacidade em ambientes sociais</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="22"><legend>Eu sou cuidadoso ao avaliar as pessoas antes de confiar nelas</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="7"><legend>Eu sou cauteloso quanto às intenções dos outros</legend><div class="scale"><button type="button" value="2" aria-label="Concordo totalmente" title="Concordo totalmente" aria-pressed="false"></button><button type="button" value="1" aria-label="Concordo" title="Concordo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutro" title="Neutro" aria-pressed="false"></button><button type="button" value="-1" aria-label="Discordo" title="Discordo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Discordo totalmente" title="Discordo totalmente" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Concordo totalmente</span><span>Discordo totalmente</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Voltar</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="infj" href="/pt/mbti/infj/">Quer fazer uma pausa?</a>
-  <a class="say" data-t="enfj" href="/pt/mbti/enfj/">Conta aquela história das estrelas!</a>
+  <p class="say" data-t="infj">Quer fazer uma pausa?</p>
+  <p class="say" data-t="enfj">Conta aquela história das estrelas!</p>
 </section>
 <section class="finale" id="hoshizora" data-pos="9">
   <div>
     <h2>Suas respostas viram uma constelação.</h2>
-    <svg id="sky" viewBox="0 0 640 190" role="img" aria-label="Constelação formada por quatro respostas"></svg>
-    <div id="result" aria-live="polite"><p>Responda às quatro perguntas da viagem e suas estrelas vão acender aqui.</p></div>
-    <p class="go"><a class="btn" href="/test.html?lang=pt">Confirmar com o teste completo</a><button class="txt" id="again" type="button">Refazer a viagem</button></p>
+    <svg id="sky" viewBox="0 0 640 140" aria-hidden="true"></svg>
+    <div id="result" aria-live="polite"><p>Perguntas que faltam para descobrir quem se parece com você: 40.</p></div>
+    <p class="go"><a class="btn next" href="#stop1">Fazer o teste viajando</a><button class="txt" id="again" type="button">Refazer a viagem</button></p>
   </div>
 </section>
 </div>
@@ -246,7 +283,7 @@
   </nav></div>
   <nav class="langs" aria-label="Languages"><a href="/en/" lang="en">English</a><a href="/ja/" lang="ja">日本語</a><a href="/ko/" lang="ko">한국어</a><a href="/zh/" lang="zh">简体中文</a><a href="/zh_hant/" lang="zh-Hant">繁體中文</a><a href="/fr/" lang="fr">Français</a><a href="/es/" lang="es">Español</a><a href="/de/" lang="de">Deutsch</a><a href="/pt/" lang="pt">Português</a><a href="/it/" lang="it">Italiano</a><a href="/id/" lang="id">Bahasa Indonesia</a><a href="/hi/" lang="hi">हिन्दी</a><a href="/ar/" lang="ar">العربية</a></nav>
 </footer>
-<script type="application/json" id="strings">{"lang":"pt","rtl":false,"names":{"estj":"Organização","istj":"Atenção aos detalhes","intp":"Curiosidade","istp":"Praticidade","enfp":"Criatividade","entp":"Invenção","estp":"Iniciativa","entj":"Decisão","intj":"Planejamento","infp":"Reflexão","isfp":"Sensibilidade","esfp":"Espontaneidade","esfj":"Acolhimento","isfj":"Cuidado","infj":"Empatia","enfj":"Incentivo"},"signs":{"station":"PRIMEIRA PARADA","cinema":"CINEMA","shop":"LEMBRANÇAS","cafe":"CAFE","music":"LIVE"},"letters":{"E":"para fora","I":"para dentro","S":"detalhes","N":"intuição","T":"lógica","F":"coração","J":"plano","P":"improviso"},"comma":", ","both":"{p} em comum","and":"{p} e {q}","result":"\u003ch3>Sua companhia de viagem: {type}\u003c/h3>\u003cp>São só quatro perguntas e o humor de hoje. \u003ca href=\"{url}\">Visitar {type}\u003c/a>\u003c/p>","left":"\u003cp>Faltam {n} respostas para completar sua constelação: {places}.\u003c/p>","left1":"\u003cp>Falta uma resposta para completar sua constelação: {places}.\u003c/p>","axes":[["Vocês recarregam as energias do mesmo jeito","Um mostra a graça da agitação, o outro a do silêncio"],["Vocês começam a conversa do mesmo ponto","Juntos, vocês veem os detalhes e o todo"],["As mesmas razões convencem vocês","Um traz justiça, o outro traz carinho"],["Vocês gostam do mesmo ritmo","Um plano seguro e alguns desvios na mesma viagem"]]}</script>
+<script type="application/json" id="strings">{"lang":"pt","rtl":false,"names":{"estj":"Organização","istj":"Atenção aos detalhes","intp":"Curiosidade","istp":"Praticidade","enfp":"Criatividade","entp":"Invenção","estp":"Iniciativa","entj":"Decisão","intj":"Planejamento","infp":"Reflexão","isfp":"Sensibilidade","esfp":"Espontaneidade","esfj":"Acolhimento","isfj":"Cuidado","infj":"Empatia","enfj":"Incentivo"},"signs":{"station":"PRIMEIRA PARADA","cinema":"CINEMA","shop":"LEMBRANÇAS","cafe":"CAFE","music":"LIVE"},"letters":{"E":"para fora","I":"para dentro","S":"detalhes","N":"intuição","T":"lógica","F":"coração","J":"plano","P":"improviso"},"both":"{p} em comum","and":"{p} e {q}","result":"Sua companhia de viagem: {type}","visit":"Visitar {type}","axes":[["Vocês recarregam as energias do mesmo jeito","Um mostra a graça da agitação, o outro a do silêncio"],["Vocês começam a conversa do mesmo ponto","Juntos, vocês veem os detalhes e o todo"],["As mesmas razões convencem vocês","Um traz justiça, o outro traz carinho"],["Vocês gostam do mesmo ritmo","Um plano seguro e alguns desvios na mesma viagem"]],"go":"Fazer o teste viajando","cont":"Continuar a viagem","left":"Perguntas que faltam para descobrir quem se parece com você: {n}.","note":"Escolhido a partir das suas 40 respostas. Os resultados também mostram como você trabalha e aprende.","detail":"Ver meus resultados completos","reset":"Recomeçar do zero?"}</script>
 <script type="module" src="/assets/planet/home.js"></script>
 </body>
 </html>

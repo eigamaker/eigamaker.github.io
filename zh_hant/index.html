@@ -60,8 +60,8 @@
 <section class="hero" data-pos="0">
   <div>
     <h1>遇見另一個<br>自己</h1>
-    <p>16 種性格類型住在一顆小小的星球上。從清晨的車站一路走到滿天星空，遇見和你相似的人，再來做免費的性格測驗。</p>
-    <p class="go"><a class="btn" href="#stop1">出發旅行</a><a class="txt" href="/test.html?lang=zh_hant">開始測驗 (40 題 · 約 5 分鐘)</a></p>
+    <p>一邊在小小的星球上旅行，一邊完成的免費性格測驗。八個地方，每處五題，共 40 題。旅程結束時，你會知道 16 位居民中誰和你最像。</p>
+    <p class="go"><a class="btn next" href="#stop1">邊旅行邊測驗</a><a class="txt" href="/test.html?lang=zh_hant">只答題（約 5 分鐘）</a></p>
   </div>
 </section>
 
@@ -70,115 +70,152 @@
     <p class="time">7:52</p>
     <h2>起點站</h2>
     <p>大家在月台集合，還有八分鐘發車。</p>
-    <ul>
-      <li><a href="/zh_hant/mbti/estj/"><img src="/assets/planet/img/estj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTJ<small>協調能力</small></b>離發車還有八分鐘，你一眼就看出哪些事可以同時做。</span></a></li>
-      <li><a href="/zh_hant/mbti/istj/"><img src="/assets/planet/img/istj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTJ<small>細心</small></b>時刻表下的一行小字讓你想起上次的教訓，大家順利趕上了車。</span></a></li>
-    </ul>
-    <fieldset data-axis="j"><legend>旅行的早晨，你先往包包裡放什麼？</legend><label><input type="radio" name="j" value="J"><span>寫著想去的地方的便條</span></label><label><input type="radio" name="j" value="P"><span>一個什麼都能裝的大空袋</span></label></fieldset>
+    <p class="cast">這裡住著 16 位居民，每位都是不同的性格類型。</p>
+    <div class="ask">
+      <fieldset class="cur" data-q="20"><legend>我注重細節並做事認真</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="2"><legend>我更喜歡遵循既定的規則</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="19"><legend>我努力在所有事情中達到高標準</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="11"><legend>當我違反既定規則時會感到不安</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="6"><legend>我對日常生活的變化感到興奮</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>非常同意</span><span>非常不同意</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">上一個</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estj" href="/zh_hant/mbti/estj/">我買票，你找座位好嗎？</a>
-  <a class="say" data-t="istj" href="/zh_hant/mbti/istj/">週六末班車更早。</a>
+  <p class="say" data-t="estj">我買票，你找座位好嗎？</p>
+  <p class="say" data-t="istj">週六末班車更早。</p>
 </section>
 <section class="stop" id="stop2" data-pos="2">
   <div class="card">
     <p class="time">9:10</p>
     <h2>路線圖前</h2>
     <p>轉車的空檔，也有讓人在意的事。</p>
-    <ul>
-      <li><a href="/zh_hant/mbti/intp/"><img src="/assets/planet/img/intp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTP<small>好奇心</small></b>線路圖上的弧線讓你猜想這裡以前是不是有條河。</span></a></li>
-      <li><a href="/zh_hant/mbti/istp/"><img src="/assets/planet/img/istp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTP<small>動手能力</small></b>行李箱總往左偏，你逐個轉動輪子，找到了纏在軸上的線。</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="16"><legend>我傾向於用邏輯分析問題</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="15"><legend>我喜歡思考抽象的概念</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="32"><legend>我在做決定時很獨立</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="10"><legend>我經常對自己的工作持批評態度</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="24"><legend>我經常選擇獨自應對挑戰</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>非常同意</span><span>非常不同意</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">上一個</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intp" href="/zh_hant/mbti/intp/">地鐵為什麼在這裡拐彎？</a>
-  <a class="say" data-t="istp" href="/zh_hant/mbti/istp/">讓我看看輪子。</a>
+  <p class="say" data-t="intp">地鐵為什麼在這裡拐彎？</p>
+  <p class="say" data-t="istp">讓我看看輪子。</p>
 </section>
 <section class="stop" id="stop3" data-pos="3">
   <div class="card">
     <p class="time">11:30</p>
     <h2>老電影院的街角</h2>
     <p>熱門景點都擠滿了人，去哪裡好呢？</p>
-    <ul>
-      <li><a href="/zh_hant/mbti/enfp/"><img src="/assets/planet/img/enfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFP<small>想象力</small></b>朋友在老電影院前停下腳步，你已經想好了每個人的角色。</span></a></li>
-      <li><a href="/zh_hant/mbti/entp/"><img src="/assets/planet/img/entp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTP<small>創意</small></b>到處都在排隊，你提議比賽尋找最安靜的小巷。</span></a></li>
-    </ul>
-    <fieldset data-axis="n"><legend>走進一條陌生的小巷，你先注意到什麼？</legend><label><input type="radio" name="n" value="S"><span>不知哪裡飄來的麵包香</span></label><label><input type="radio" name="n" value="N"><span>前面好像會有什麼的預感</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="39"><legend>我喜歡想像假設情境</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="30"><legend>我經常被藝術、音樂或文學感動</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="21"><legend>我喜歡為社交聚會帶來活力</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="28"><legend>表達想法時我很有自信</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="26"><legend>如果有必要，我願意打破常規</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>非常同意</span><span>非常不同意</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">上一個</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="enfp" href="/zh_hant/mbti/enfp/">在這裡拍部電影怎麼樣？</a>
-  <a class="say" data-t="entp" href="/zh_hant/mbti/entp/">把地圖倒過來看看？</a>
+  <p class="say" data-t="enfp">在這裡拍部電影怎麼樣？</p>
+  <p class="say" data-t="entp">把地圖倒過來看看？</p>
 </section>
 <section class="stop" id="stop4" data-pos="4">
   <div class="card">
     <p class="time">13:40</p>
     <h2>港口</h2>
     <p>開往小島的船就要出發了。</p>
-    <ul>
-      <li><a href="/zh_hant/mbti/estp/"><img src="/assets/planet/img/estp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTP<small>行動力</small></b>你發現還有空位，立刻去問，讓大家在島上多玩了一小時。</span></a></li>
-      <li><a href="/zh_hant/mbti/entj/"><img src="/assets/planet/img/entj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTJ<small>決斷力</small></b>一個下午六個景點，你縮短路線，把時間留給最期待的地方。</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="4"><legend>我覺得接近新的人很容易</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="23"><legend>我常常是小組中第一個自我介紹的人</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="3"><legend>我傾向於清晰地表達自己的觀點</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="37"><legend>我對自己的能力很有信心</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="29"><legend>我喜歡接受社交挑戰</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>非常同意</span><span>非常不同意</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">上一個</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estp" href="/zh_hant/mbti/estp/">能趕上前一班船嗎？</a>
-  <a class="say" data-t="entj" href="/zh_hant/mbti/entj/">要去島上，哪站可以跳過？</a>
+  <p class="say" data-t="estp">能趕上前一班船嗎？</p>
+  <p class="say" data-t="entj">要去島上，哪站可以跳過？</p>
 </section>
 <section class="stop" id="stop5" data-pos="5">
   <div class="card">
     <p class="time">17:05</p>
     <h2>夕陽山丘</h2>
     <p>天空馬上就要變色了。</p>
-    <ul>
-      <li><a href="/zh_hant/mbti/intj/"><img src="/assets/planet/img/intj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTJ<small>規劃能力</small></b>從日落時間往前推，你算出出發時間，還準備了備用路線。</span></a></li>
-      <li><a href="/zh_hant/mbti/infp/"><img src="/assets/planet/img/infp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFP<small>自省</small></b>明信片上空蕩蕩的車站，讓你想起了擱置已久的夢想。</span></a></li>
-    </ul>
-    <fieldset data-axis="t"><legend>朋友帶錯了路，很沮喪。你先說什麼？</legend><label><input type="radio" name="t" value="T"><span>「走這條路還來得及。」</span></label><label><input type="radio" name="t" value="F"><span>「沒關係，繞路也很有意思。」</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="34"><legend>我經常對未來感到焦慮</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="14"><legend>在困難時保持積極態度對我來說很容易</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="40"><legend>事情出錯時我常常感到焦慮</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="27"><legend>我能夠有效管理壓力</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="36"><legend>我不喜歡對他人隱瞞事情</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>非常同意</span><span>非常不同意</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">上一個</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intj" href="/zh_hant/mbti/intj/">幾點日落？</a>
-  <a class="say" data-t="infp" href="/zh_hant/mbti/infp/">給未來的自己寄張明信片吧。</a>
+  <p class="say" data-t="intj">幾點日落？</p>
+  <p class="say" data-t="infp">給未來的自己寄張明信片吧。</p>
 </section>
 <section class="stop" id="stop6" data-pos="6">
   <div class="card">
     <p class="time">18:40</p>
     <h2>雨後的廣場</h2>
     <p>霓虹燈映在水窪裡。</p>
-    <ul>
-      <li><a href="/zh_hant/mbti/isfp/"><img src="/assets/planet/img/isfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFP<small>感受力</small></b>雨停了，你注意到路面上映著粉色的霓虹燈。</span></a></li>
-      <li><a href="/zh_hant/mbti/esfp/"><img src="/assets/planet/img/esfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFP<small>感染力</small></b>朋友跟著街頭樂隊打拍子，你把這個小動作變成了舞步。</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="8"><legend>我很容易對他人的情緒產生共鳴</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="33"><legend>我以活潑的個性而聞名</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="17"><legend>我經常注意到他人情緒的細微變化</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="5"><legend>我在眾人面前講話時感到自信</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="13"><legend>我很容易表達同情之情</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>非常同意</span><span>非常不同意</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">上一個</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="isfp" href="/zh_hant/mbti/isfp/">好美的光，再看一會兒吧。</a>
-  <a class="say" data-t="esfp" href="/zh_hant/mbti/esfp/">這首我會！一起跳嗎？</a>
+  <p class="say" data-t="isfp">好美的光，再看一會兒吧。</p>
+  <p class="say" data-t="esfp">這首我會！一起跳嗎？</p>
 </section>
 <section class="stop" id="stop7" data-pos="7">
   <div class="card">
     <p class="time">20:15</p>
     <h2>旅館的晚餐</h2>
     <p>人都到齊了，用茶杯乾杯。</p>
-    <ul>
-      <li><a href="/zh_hant/mbti/esfj/"><img src="/assets/planet/img/esfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFJ<small>周到</small></b>訂餐廳時，你想到晚到的朋友，也看了看無酒精飲料的選擇。</span></a></li>
-      <li><a href="/zh_hant/mbti/isfj/"><img src="/assets/planet/img/isfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFJ<small>體貼</small></b>走了半天，你遞給朋友幾個月前隨口誇過的茶。</span></a></li>
-    </ul>
-    <fieldset data-axis="e"><legend>吃完晚餐回到房間，你會？</legend><label><input type="radio" name="e" value="E"><span>「再玩一局吧？」</span></label><label><input type="radio" name="e" value="I"><span>一個人在窗邊回想今天</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="9"><legend>我對他人的需求很敏感</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="35"><legend>我傾向於讓別人帶頭</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="1"><legend>我覺得和別人待在一起不舒服</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="25"><legend>在社交場合我傾向於安靜和內斂</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="38"><legend>我很注意尊重權威</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>非常同意</span><span>非常不同意</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">上一個</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="esfj" href="/zh_hant/mbti/esfj/">找個大家都能坐下的地方吧？</a>
-  <a class="say" data-t="isfj" href="/zh_hant/mbti/isfj/">找到你喜歡的茶了！</a>
+  <p class="say" data-t="esfj">找個大家都能坐下的地方吧？</p>
+  <p class="say" data-t="isfj">找到你喜歡的茶了！</p>
 </section>
 <section class="stop" id="stop8" data-pos="8">
   <div class="card">
     <p class="time">22:30</p>
     <h2>看星星的山丘</h2>
     <p>營火旁，說話聲漸漸輕了下來。</p>
-    <ul>
-      <li><a href="/zh_hant/mbti/infj/"><img src="/assets/planet/img/infj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFJ<small>同理心</small></b>昨天還興致勃勃的朋友今天只說隨便，你找機會私下問候。</span></a></li>
-      <li><a href="/zh_hant/mbti/enfj/"><img src="/assets/planet/img/enfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFJ<small>鼓勵他人</small></b>雲散了，你給朋友創造機會，介紹最喜歡的星座。</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="12"><legend>我將個人事務保密</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="18"><legend>我覺得對自己保密很容易</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="31"><legend>我重視在社交場合中的隱私</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="22"><legend>在信任別人之前我會謹慎評估</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="7"><legend>我對別人的意圖很謹慎</legend><div class="scale"><button type="button" value="2" aria-label="非常同意" title="非常同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="中立" title="中立" aria-pressed="false"></button><button type="button" value="-1" aria-label="不同意" title="不同意" aria-pressed="false"></button><button type="button" value="-2" aria-label="非常不同意" title="非常不同意" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>非常同意</span><span>非常不同意</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">上一個</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="infj" href="/zh_hant/mbti/infj/">想休息一會兒嗎？</a>
-  <a class="say" data-t="enfj" href="/zh_hant/mbti/enfj/">快講講你說的那顆星！</a>
+  <p class="say" data-t="infj">想休息一會兒嗎？</p>
+  <p class="say" data-t="enfj">快講講你說的那顆星！</p>
 </section>
 <section class="finale" id="hoshizora" data-pos="9">
   <div>
     <h2>你的選擇，連成一個星座。</h2>
-    <svg id="sky" viewBox="0 0 640 190" role="img" aria-label="由四個答案連成的星座"></svg>
-    <div id="result" aria-live="polite"><p>回答旅途中的四個問題，星星就會在這裡亮起來。</p></div>
-    <p class="go"><a class="btn" href="/test.html?lang=zh_hant">用 40 題完整測驗確認</a><button class="txt" id="again" type="button">重新旅行</button></p>
+    <svg id="sky" viewBox="0 0 640 140" aria-hidden="true"></svg>
+    <div id="result" aria-live="polite"><p>再答 40 題，就知道誰和你最像。</p></div>
+    <p class="go"><a class="btn next" href="#stop1">邊旅行邊測驗</a><button class="txt" id="again" type="button">重新旅行</button></p>
   </div>
 </section>
 </div>
@@ -247,7 +284,7 @@
   </nav></div>
   <nav class="langs" aria-label="Languages"><a href="/en/" lang="en">English</a><a href="/ja/" lang="ja">日本語</a><a href="/ko/" lang="ko">한국어</a><a href="/zh/" lang="zh">简体中文</a><a href="/zh_hant/" lang="zh-Hant">繁體中文</a><a href="/fr/" lang="fr">Français</a><a href="/es/" lang="es">Español</a><a href="/de/" lang="de">Deutsch</a><a href="/pt/" lang="pt">Português</a><a href="/it/" lang="it">Italiano</a><a href="/id/" lang="id">Bahasa Indonesia</a><a href="/hi/" lang="hi">हिन्दी</a><a href="/ar/" lang="ar">العربية</a></nav>
 </footer>
-<script type="application/json" id="strings">{"lang":"zh_hant","rtl":false,"names":{"estj":"協調能力","istj":"細心","intp":"好奇心","istp":"動手能力","enfp":"想象力","entp":"創意","estp":"行動力","entj":"決斷力","intj":"規劃能力","infp":"自省","isfp":"感受力","esfp":"感染力","esfj":"周到","isfj":"體貼","infj":"同理心","enfj":"鼓勵他人"},"signs":{"station":"起點站","cinema":"老電影院","shop":"紀念品","cafe":"咖啡","music":"音樂"},"letters":{"E":"向外","I":"向內","S":"細節","N":"靈感","T":"道理","F":"感受","J":"計畫","P":"隨性"},"comma":"、","both":"都是 {p}","and":"{p} 和 {q}","result":"\u003ch3>你的旅伴是 {type}\u003c/h3>\u003cp>只有四道題，說的是今天的心情。 \u003ca href=\"{url}\">去見 {type}\u003c/a>\u003c/p>","left":"\u003cp>再答 {n} 題，星座就完成了：{places}。\u003c/p>","left1":"\u003cp>再答 1 題，星座就完成了：{places}。\u003c/p>","axes":[["你們恢復精力的方式很像","可以互相分享熱鬧和安靜的樂趣"],["你們聊天的切入點很像","兩個人一起，細節和全局都看得到"],["打動你們的理由很像","一個帶來公正，一個帶來溫柔"],["你們旅行的節奏很像","安心的計畫和意外的小路，一趟都有"]]}</script>
+<script type="application/json" id="strings">{"lang":"zh_hant","rtl":false,"names":{"estj":"協調能力","istj":"細心","intp":"好奇心","istp":"動手能力","enfp":"想象力","entp":"創意","estp":"行動力","entj":"決斷力","intj":"規劃能力","infp":"自省","isfp":"感受力","esfp":"感染力","esfj":"周到","isfj":"體貼","infj":"同理心","enfj":"鼓勵他人"},"signs":{"station":"起點站","cinema":"老電影院","shop":"紀念品","cafe":"咖啡","music":"音樂"},"letters":{"E":"向外","I":"向內","S":"細節","N":"靈感","T":"道理","F":"感受","J":"計畫","P":"隨性"},"both":"都是 {p}","and":"{p} 和 {q}","result":"你的旅伴是 {type}","visit":"去見 {type}","axes":[["你們恢復精力的方式很像","可以互相分享熱鬧和安靜的樂趣"],["你們聊天的切入點很像","兩個人一起，細節和全局都看得到"],["打動你們的理由很像","一個帶來公正，一個帶來溫柔"],["你們旅行的節奏很像","安心的計畫和意外的小路，一趟都有"]],"go":"邊旅行邊測驗","cont":"繼續旅行","left":"再答 {n} 題，就知道誰和你最像。","note":"根據你的 40 個答案選出。結果頁還會介紹你工作和學習的方式。","detail":"查看完整結果","reset":"要從頭開始嗎？"}</script>
 <script type="module" src="/assets/planet/home.js"></script>
 </body>
 </html>
