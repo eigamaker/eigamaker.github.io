@@ -1,0 +1,12 @@
+/* タイプの解説ページから、トップページの旅へ案内するカード。scripts/inject-trip-cta.mjs が入れる */
+.trip-cta{position:relative;overflow:hidden;display:flex;align-items:flex-end;gap:28px;margin:28px 0 36px;padding:28px 32px 0;border-radius:28px;color:#fff;background:radial-gradient(circle at 12% 22%,#ffd23f 0 2.5px,transparent 3.5px),radial-gradient(circle at 24% 12%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 5% 52%,#7fc4ff 0 2px,transparent 3px),radial-gradient(circle at 93% 16%,#ffd23f 0 2px,transparent 3px),linear-gradient(#0f1540,#28327a)}
+.trip-cta:after{content:"";position:absolute;left:-5%;width:110%;height:90px;bottom:-56px;border-radius:50%;background:#ffd23f}
+.trip-cta>img,.story .trip-cta>img{position:relative;z-index:1;flex:none;display:block;width:150px;height:150px;margin:0 0 12px}
+.trip-cta>div{flex:1;min-width:0;padding-bottom:58px}
+.trip-cta p,.tp-content .trip-cta p,.story .trip-cta p{margin:8px 0 0;max-width:none;color:#fff;font-size:16px;line-height:1.7}
+.trip-cta p.trip-cta-title,.tp-content .trip-cta p.trip-cta-title,.story .trip-cta p.trip-cta-title{margin:0;font-size:clamp(23px,3vw,30px);font-weight:900;line-height:1.3;color:#ffd23f}
+.trip-cta a,.story .trip-cta a,.content .trip-cta a{display:inline-flex;align-items:center;min-height:52px;margin-top:18px;padding:8px 28px;border-radius:99px;background:#d8331f;color:#fff;font-size:17px;font-weight:900;line-height:1.3;text-decoration:none;box-shadow:0 5px 0 #9c1f10;transition:transform .15s,box-shadow .15s}
+.trip-cta a:hover{transform:translateY(2px);box-shadow:0 3px 0 #9c1f10}
+.trip-cta a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:600px){.trip-cta{background:radial-gradient(circle at 14% 78%,#ffd23f 0 2.5px,transparent 3.5px),radial-gradient(circle at 84% 72%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 24% 88%,#7fc4ff 0 2px,transparent 3px),linear-gradient(#0f1540,#28327a)}.trip-cta{flex-direction:column;align-items:stretch;gap:0;padding:24px 22px 0}.trip-cta>div{padding:0}.trip-cta>img,.story .trip-cta>img{order:2;width:120px;height:120px;margin:16px auto 14px}}
+@media(prefers-reduced-motion:reduce){.trip-cta a{transition:none}}

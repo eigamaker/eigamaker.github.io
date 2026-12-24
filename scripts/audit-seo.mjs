@@ -67,7 +67,8 @@ for (const lang of MINOR) {
     const cta = (src.match(/class="cta" href="([^"]+)"/) || [])[1];
     if (cta && cta.includes(`/${lang}/`)) errors.push(`self-loop CTA: ${rel}`);
     if (!/name="robots" content="noindex/.test(src)) errors.push(`stub not noindex: ${rel}`);
-    if (!src.includes(`/test.html?lang=${lang}`)) errors.push(`stub missing test link: ${rel}`);
+    // 診断への入口。タイプのページはトップページの旅へ送る(scripts/inject-trip-cta.mjs)
+    if (!src.includes(`/test.html?lang=${lang}`) && !src.includes('<!-- pc:trip-cta -->')) errors.push(`stub missing test link: ${rel}`);
   }
 }
 

@@ -97,7 +97,7 @@
 
   function footerLinks() {
     var lang = (typeof i18n !== 'undefined' && i18n.getCurrentLanguage()) || 'en';
-    var home = lang === 'ja' ? '/ja/' : '/en/';
+    var home = '/' + lang + '/';
     return '<div class="cp-footer-links"><a href="' + home + '">Home</a>' +
       '<a href="/test.html?lang=' + lang + '">' + ct('retake') + '</a></div>' +
       '<p class="cp-disclaimer">' + ct('disclaimer') + '</p>';
@@ -225,6 +225,12 @@
       container.innerHTML = '<div class="cp-card"><p>' + ct('invalidLink') + '</p></div>' + footerLinks();
       return;
     }
+    // 呼び名を結果ページ(js/reading/)とそろえる
+    if (window.READING) ['career', 'learning', 'disc'].forEach(function (k) {
+      var names = window.READING[k], t = result.theories[k];
+      t.nameA = names[t.typeA][0];
+      t.nameB = names[t.typeB][0];
+    });
     track('compat_compared', { overall: result.overall, band: result.band });
 
     // 友達リンク(トークン)の状態表示
@@ -334,6 +340,8 @@
     if (token && user) connected = await consumeToken(token);
 
     if (incoming) {
+      var lang = (typeof i18n !== 'undefined' && i18n.getCurrentLanguage()) || 'en';
+      if (mine) await Reading.load(lang).catch(function () {});
       if (mine) renderReport(container, mine, incoming, { connected: connected, token: token, user: user });
       else renderGate(container, incoming.name);
     } else if (token) {

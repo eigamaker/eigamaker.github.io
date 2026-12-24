@@ -9,7 +9,9 @@ for (const [lang, copy] of Object.entries(stories)) {
   function check(path, ...expected) {
     const file = new URL(lang + '/' + path + 'index.html', root);
     const html = readFileSync(file, 'utf8');
-    for (const text of [...expected, '/test.html?lang=' + lang]) {
+    // 診断への入口。タイプのページはトップページの旅へ送る(scripts/inject-trip-cta.mjs)
+    const entrance = /^mbti\/\w{4}\/$/.test(path) ? '<!-- pc:trip-cta -->' : '/test.html?lang=' + lang;
+    for (const text of [...expected, entrance]) {
       assert(html.includes(text), 'Missing content in ' + file + ': ' + text);
     }
     for (const [, link] of html.matchAll(/(?:href|src|data)="(\/[^"#?]*)/g)) {
