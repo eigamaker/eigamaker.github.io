@@ -63,6 +63,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://profilecode.codes/assets/img/og/og-default.png">
+  <link rel="stylesheet" href="/assets/css/reading.css">
   <script src="/assets/js/analytics.js"></script>
   <!-- /pc:head -->
 </head>
@@ -116,15 +117,17 @@
 
         <!-- 結果セクション -->
         <div class="result-section" id="resultSection">
-            <h1 class="result-title" data-i18n="results">診断結果</h1>
-            <div class="result-tabs" id="resultTabs"></div>
             <div id="results"></div>
+            <div class="rd-after">
             <div id="shareCard"></div>
             <div id="saveOption"></div>
             <div class="action-buttons">
                 <a href="/" class="action-btn btn-retry" onclick="gtag('event', 'back_to_top', {'event_category': 'ナビゲーション', 'event_label': 'トップに戻る'});" data-i18n="backToTopButton">トップに戻る</a>
                 <a href="https://apps.apple.com/jp/app/profilecode-codes/id6747016000" class="action-btn btn-app" target="_blank" onclick="gtag('event', 'app_link_clicked', {'event_category': 'コンバージョン', 'event_label': 'App Store', 'value': 1});" data-i18n="viewInApp">アプリで詳しく見る</a>
                 <button class="action-btn btn-retry" onclick="gtag('event', 'test_restarted', {'event_category': '診断', 'event_label': '再診断'}); test.resetAndRestart();" data-i18n="retakeTest">もう一度診断する</button>
+            </div>
+            <p class="rd-note" id="readingNote"></p>
+            <p class="rd-note" id="trademarkNote"></p>
             </div>
         </div>
         
@@ -133,7 +136,7 @@
             <div class="modal-content">
                 <span class="modal-close" onclick="hideRegisterModal()">&times;</span>
                 <h2 data-i18n="registerTitle">診断結果を保存する</h2>
-                <p data-i18n="registerDescription">メールアドレスとパスワードを登録すると、診断結果をSupabaseに保存し、複数のデバイスでアクセスできるようになります。</p>
+                <p data-i18n="registerDescription">メールアドレスとパスワードを登録すると、診断結果を保存し、複数のデバイスでアクセスできるようになります。</p>
                 <div class="form-group">
                     <label for="registerEmail" data-i18n="emailLabel">メールアドレス</label>
                     <input type="email" id="registerEmail" placeholder="example@example.com" required>
@@ -158,7 +161,7 @@
             <div class="modal-content">
                 <span class="modal-close" onclick="hideLoginModal()">&times;</span>
                 <h2 data-i18n="login">ログイン</h2>
-                <p data-i18n="loginDescription">メールアドレスとパスワードでログインすると、診断結果をSupabaseに保存し、複数のデバイスでアクセスできるようになります。</p>
+                <p data-i18n="loginDescription">メールアドレスとパスワードでログインすると、診断結果を保存し、複数のデバイスでアクセスできるようになります。</p>
                 <div class="form-group">
                     <label for="loginEmail" data-i18n="emailLabel">メールアドレス</label>
                     <input type="email" id="loginEmail" placeholder="example@example.com" required onkeypress="if(event.key === 'Enter') document.getElementById('loginPassword').focus();">
@@ -194,6 +197,7 @@
     <script src="js/calculators/disc-calculator.js"></script>
     <script src="js/personality-test.js"></script>
     <script src="/assets/js/compat-codec.js"></script>
+    <script src="/assets/js/reading.js"></script>
     <script src="/assets/js/test-app.js"></script>
 </body>
 </html>

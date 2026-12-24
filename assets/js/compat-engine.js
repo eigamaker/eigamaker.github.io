@@ -100,6 +100,7 @@
       },
       learning: {
         score: learningKeys.length ? shapeSimilarity(A.profilecode.learning.scores, B.profilecode.learning.scores, learningKeys) : 50,
+        typeA: A.profilecode.learning.type, typeB: B.profilecode.learning.type,
         nameA: A.profilecode.learning.typeInfo.name, nameB: B.profilecode.learning.typeInfo.name,
       },
       mbti: {
@@ -113,6 +114,7 @@
       },
       disc: {
         score: scoreSimilarity(A.disc.scores, B.disc.scores, ['D', 'I', 'S', 'C']),
+        typeA: A.disc.primaryStyle, typeB: B.disc.primaryStyle,
         nameA: A.disc.styleInfo.name, nameB: B.disc.styleInfo.name,
       },
     };

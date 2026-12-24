@@ -48,6 +48,7 @@
     COMPAT_GROUP_APP_CLICKED: 'compat_group_app_clicked',
     TRIP_QUESTION_ANSWERED: 'trip_question_answered',
     TRIP_COMPLETED: 'trip_completed',
+    TYPE_PAGE_CTA_CLICKED: 'type_page_cta_clicked',
     TRIP_TYPE_CLICKED: 'trip_type_clicked'
   };
 
