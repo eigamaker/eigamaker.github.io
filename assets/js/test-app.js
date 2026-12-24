@@ -15,6 +15,7 @@ async function refreshQuestionsForLanguage(lang = null) {
             if (csvQuestions && csvQuestions.length > 0) {
                 sharedQuestions = csvQuestions;
                 test.questions = csvQuestions;
+                test.sortQuestions();
                 return csvQuestions;
             }
         } catch (error) {
@@ -27,6 +28,7 @@ async function refreshQuestionsForLanguage(lang = null) {
         sharedQuestions = sharedQuestions.filter(q => q.id >= 1 && q.id <= 40);
     }
     test.questions = sharedQuestions;
+    test.sortQuestions();
     return sharedQuestions;
 }
 
@@ -360,7 +362,8 @@ async function showResults() {
         'disc_style': results.disc.primaryStyle
     });
     
-    renderResults(results);
+    // トップページの旅から来た人には、旅の終わりに紹介したタイプの説明を最初に開く
+    renderResults(results, new URLSearchParams(location.search).get('tab') || undefined);
     renderShareCard(results);
 
     // ログイン状態をチェックして保存提案UIを表示

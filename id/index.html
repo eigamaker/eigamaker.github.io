@@ -59,8 +59,8 @@
 <section class="hero" data-pos="0">
   <div>
     <h1>Kenali<br>dirimu</h1>
-    <p>Enam belas tipe kepribadian tinggal di satu planet kecil. Berkelanalah dari pagi sampai malam berbintang, temui seseorang yang mirip kamu, lalu ikuti tes gratisnya.</p>
-    <p class="go"><a class="btn" href="#stop1">Mulai perjalanan</a><a class="txt" href="/test.html?lang=id">Mulai tes (40 pertanyaan · 5 menit)</a></p>
+    <p>Tes kepribadian gratis yang kamu jawab sambil berkeliling planet kecil. Delapan tempat, masing-masing lima pertanyaan, total 40. Di akhir, kamu akan tahu siapa dari 16 penghuninya yang paling mirip denganmu.</p>
+    <p class="go"><a class="btn next" href="#stop1">Ikuti tes sambil berkelana</a><a class="txt" href="/test.html?lang=id">Pertanyaannya saja (5 menit)</a></p>
   </div>
 </section>
 
@@ -69,115 +69,152 @@
     <p class="time">7:52</p>
     <h2>Stasiun Awal</h2>
     <p>Semua sudah di peron. Delapan menit lagi berangkat.</p>
-    <ul>
-      <li><a href="/id/mbti/estj/"><img src="/assets/planet/img/estj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTJ<small>Koordinasi</small></b>Waktu tinggal delapan menit. Kamu langsung tahu tugas mana yang bisa dilakukan bersamaan.</span></a></li>
-      <li><a href="/id/mbti/istj/"><img src="/assets/planet/img/istj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTJ<small>Ketelitian</small></b>Catatan kecil di jadwal mengingatkanmu pada pengalaman lalu dan menyelamatkan perjalanan pulang.</span></a></li>
-    </ul>
-    <fieldset data-axis="j"><legend>Apa yang pertama masuk ke tasmu?</legend><label><input type="radio" name="j" value="J"><span>Daftar tempat yang mau dilihat</span></label><label><input type="radio" name="j" value="P"><span>Tas kosong untuk apa pun yang kutemukan</span></label></fieldset>
+    <p class="cast">Enam belas penghuni tinggal di sini, masing-masing dengan tipe kepribadian berbeda.</p>
+    <div class="ask">
+      <fieldset class="cur" data-q="20"><legend>Saya memperhatikan detail dan teliti</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="2"><legend>Saya lebih suka mengikuti aturan yang telah ditetapkan</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="19"><legend>Saya bekerja untuk mencapai standar tinggi dalam segala hal yang saya lakukan</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="11"><legend>Saya merasa tidak tenang ketika melanggar aturan yang ada</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="6"><legend>Saya merasa bersemangat dengan perubahan dalam rutinitas saya</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Sangat Setuju</span><span>Sangat Tidak Setuju</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Kembali</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estj" href="/id/mbti/estj/">Aku beli tiket, kamu cari kursi ya?</a>
-  <a class="say" data-t="istj" href="/id/mbti/istj/">Sabtu kereta terakhir lebih awal.</a>
+  <p class="say" data-t="estj">Aku beli tiket, kamu cari kursi ya?</p>
+  <p class="say" data-t="istj">Sabtu kereta terakhir lebih awal.</p>
 </section>
 <section class="stop" id="stop2" data-pos="2">
   <div class="card">
     <p class="time">9:10</p>
     <h2>Di depan peta jalur</h2>
     <p>Saat pindah kereta pun ada yang menarik.</p>
-    <ul>
-      <li><a href="/id/mbti/intp/"><img src="/assets/planet/img/intp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTP<small>Rasa ingin tahu</small></b>Lengkungan rel di peta membuatmu membayangkan bekas aliran sungai.</span></a></li>
-      <li><a href="/id/mbti/istp/"><img src="/assets/planet/img/istp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTP<small>Keterampilan praktis</small></b>Koper miring ke kiri. Kamu memutar setiap roda dan menemukan benang terlilit di poros.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="16"><legend>Saya mendekati masalah dengan analisis logis</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="15"><legend>Saya senang memikirkan ide-ide abstrak</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="32"><legend>Saya mandiri dalam pengambilan keputusan</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="10"><legend>Saya sering mengkritik pekerjaan saya sendiri</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="24"><legend>Saya sering memilih untuk menghadapi tantangan sendirian</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Sangat Setuju</span><span>Sangat Tidak Setuju</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Kembali</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intp" href="/id/mbti/intp/">Kenapa relnya belok di sini?</a>
-  <a class="say" data-t="istp" href="/id/mbti/istp/">Coba kulihat rodanya.</a>
+  <p class="say" data-t="intp">Kenapa relnya belok di sini?</p>
+  <p class="say" data-t="istp">Coba kulihat rodanya.</p>
 </section>
 <section class="stop" id="stop3" data-pos="3">
   <div class="card">
     <p class="time">11:30</p>
     <h2>Bioskop tua</h2>
     <p>Semua tempat penuh. Kita ke mana?</p>
-    <ul>
-      <li><a href="/id/mbti/enfp/"><img src="/assets/planet/img/enfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFP<small>Imajinasi</small></b>Temanmu berhenti di depan bioskop tua. Kamu langsung membayangkan peran untuk setiap orang.</span></a></li>
-      <li><a href="/id/mbti/entp/"><img src="/assets/planet/img/entp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTP<small>Kreativitas</small></b>Antrean di mana-mana. Kamu mengusulkan lomba mencari jalan paling sepi.</span></a></li>
-    </ul>
-    <fieldset data-axis="n"><legend>Kamu masuk gang yang asing. Apa yang pertama kamu sadari?</legend><label><input type="radio" name="n" value="S"><span>Wangi roti yang baru matang</span></label><label><input type="radio" name="n" value="N"><span>Firasat ada sesuatu di ujung sana</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="39"><legend>Saya senang membayangkan skenario hipotetis</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="30"><legend>Saya sering tersentuh oleh seni musik atau sastra</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="21"><legend>Saya senang membawa energi ke acara sosial</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="28"><legend>Saya percaya diri saat mengungkapkan ide saya</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="26"><legend>Saya nyaman melanggar aturan jika perlu</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Sangat Setuju</span><span>Sangat Tidak Setuju</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Kembali</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="enfp" href="/id/mbti/enfp/">Gimana kalau kita bikin film di sini?</a>
-  <a class="say" data-t="entp" href="/id/mbti/entp/">Coba balik petanya!</a>
+  <p class="say" data-t="enfp">Gimana kalau kita bikin film di sini?</p>
+  <p class="say" data-t="entp">Coba balik petanya!</p>
 </section>
 <section class="stop" id="stop4" data-pos="4">
   <div class="card">
     <p class="time">13:40</p>
     <h2>Pelabuhan</h2>
     <p>Feri ke pulau sebentar lagi berangkat.</p>
-    <ul>
-      <li><a href="/id/mbti/estp/"><img src="/assets/planet/img/estp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTP<small>Inisiatif</small></b>Kamu melihat kursi kosong, bertanya ke petugas dan mendapat satu jam tambahan di pulau.</span></a></li>
-      <li><a href="/id/mbti/entj/"><img src="/assets/planet/img/entj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTJ<small>Ketegasan</small></b>Enam tujuan dalam satu sore. Kamu memangkas rute agar tempat favorit mendapat cukup waktu.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="4"><legend>Saya merasa mudah mendekati orang baru</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="23"><legend>Saya sering menjadi orang pertama yang memperkenalkan diri dalam kelompok</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="3"><legend>Saya cepat menyuarakan pendapat saya</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="37"><legend>Saya percaya diri dengan kemampuan saya</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="29"><legend>Saya senang menghadapi tantangan sosial</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Sangat Setuju</span><span>Sangat Tidak Setuju</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Kembali</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estp" href="/id/mbti/estp/">Masih bisa naik feri yang ini?</a>
-  <a class="say" data-t="entj" href="/id/mbti/entj/">Demi ke pulau, kita lewati apa?</a>
+  <p class="say" data-t="estp">Masih bisa naik feri yang ini?</p>
+  <p class="say" data-t="entj">Demi ke pulau, kita lewati apa?</p>
 </section>
 <section class="stop" id="stop5" data-pos="5">
   <div class="card">
     <p class="time">17:05</p>
     <h2>Bukit matahari terbenam</h2>
     <p>Sebentar lagi langit berganti warna.</p>
-    <ul>
-      <li><a href="/id/mbti/intj/"><img src="/assets/planet/img/intj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTJ<small>Perencanaan</small></b>Dari waktu senja, kamu menghitung jam berangkat dan menyiapkan rute cadangan.</span></a></li>
-      <li><a href="/id/mbti/infp/"><img src="/assets/planet/img/infp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFP<small>Refleksi</small></b>Gambar stasiun sepi mengingatkanmu pada impian lama.</span></a></li>
-    </ul>
-    <fieldset data-axis="t"><legend>Temanmu salah jalan dan merasa bersalah. Apa katamu?</legend><label><input type="radio" name="t" value="T"><span>“Lewat sini masih sempat, kok.”</span></label><label><input type="radio" name="t" value="F"><span>“Santai, aku suka jalan memutar.”</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="34"><legend>Saya sering merasa cemas tentang masa depan</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="14"><legend>Saya merasa mudah tetap positif dalam kesulitan</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="40"><legend>Saya sering merasa cemas saat sesuatu berjalan salah</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="27"><legend>Saya dapat mengelola tingkat stres saya secara efektif</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="36"><legend>Saya merasa tidak nyaman menyembunyikan sesuatu dari orang lain</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Sangat Setuju</span><span>Sangat Tidak Setuju</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Kembali</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intj" href="/id/mbti/intj/">Matahari terbenam jam berapa?</a>
-  <a class="say" data-t="infp" href="/id/mbti/infp/">Kartu pos untuk diriku di masa depan.</a>
+  <p class="say" data-t="intj">Matahari terbenam jam berapa?</p>
+  <p class="say" data-t="infp">Kartu pos untuk diriku di masa depan.</p>
 </section>
 <section class="stop" id="stop6" data-pos="6">
   <div class="card">
     <p class="time">18:40</p>
     <h2>Alun-alun sehabis hujan</h2>
     <p>Lampu neon terpantul di genangan air.</p>
-    <ul>
-      <li><a href="/id/mbti/isfp/"><img src="/assets/planet/img/isfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFP<small>Kepekaan</small></b>Sehabis hujan kamu melihat pantulan neon merah muda di trotoar.</span></a></li>
-      <li><a href="/id/mbti/esfp/"><img src="/assets/planet/img/esfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFP<small>Spontanitas</small></b>Kaki temanmu mengikuti irama musik jalanan. Kamu mengubahnya jadi gerakan tari.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="8"><legend>Saya merasa mudah berempati dengan emosi orang lain</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="33"><legend>Saya dikenal karena kepribadian saya yang ceria</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="17"><legend>Saya sering memperhatikan perubahan kecil dalam emosi orang lain</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="5"><legend>Saya merasa percaya diri berbicara di depan kelompok</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="13"><legend>Saya merasa mudah menunjukkan empati</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Sangat Setuju</span><span>Sangat Tidak Setuju</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Kembali</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="isfp" href="/id/mbti/isfp/">Sebentar, cahayanya bagus banget.</a>
-  <a class="say" data-t="esfp" href="/id/mbti/esfp/">Aku tahu lagunya! Ayo joget!</a>
+  <p class="say" data-t="isfp">Sebentar, cahayanya bagus banget.</p>
+  <p class="say" data-t="esfp">Aku tahu lagunya! Ayo joget!</p>
 </section>
 <section class="stop" id="stop7" data-pos="7">
   <div class="card">
     <p class="time">20:15</p>
     <h2>Makan malam di penginapan</h2>
     <p>Semua sudah berkumpul. Bersulang dengan teh.</p>
-    <ul>
-      <li><a href="/id/mbti/esfj/"><img src="/assets/planet/img/esfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFJ<small>Keramahan</small></b>Saat memesan meja kamu memikirkan teman yang datang terlambat dan pilihan minuman tanpa alkohol.</span></a></li>
-      <li><a href="/id/mbti/isfj/"><img src="/assets/planet/img/isfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFJ<small>Perhatian</small></b>Setelah berjalan jauh, kamu menyuguhkan teh yang disebut temanmu beberapa bulan lalu.</span></a></li>
-    </ul>
-    <fieldset data-axis="e"><legend>Setelah makan malam, di kamar?</legend><label><input type="radio" name="e" value="E"><span>“Main satu ronde lagi?”</span></label><label><input type="radio" name="e" value="I"><span>Duduk tenang di dekat jendela</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="9"><legend>Saya peka terhadap kebutuhan orang lain</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="35"><legend>Saya cenderung membiarkan orang lain memimpin</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="1"><legend>Saya merasa tidak nyaman berada di sekitar orang lain</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="25"><legend>Saya cenderung pendiam dan tertutup dalam lingkungan sosial</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="38"><legend>Saya berhati-hati dalam menghormati otoritas</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Sangat Setuju</span><span>Sangat Tidak Setuju</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Kembali</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="esfj" href="/id/mbti/esfj/">Cari meja buat kita semua, yuk.</a>
-  <a class="say" data-t="isfj" href="/id/mbti/isfj/">Ketemu teh favoritmu!</a>
+  <p class="say" data-t="esfj">Cari meja buat kita semua, yuk.</p>
+  <p class="say" data-t="isfj">Ketemu teh favoritmu!</p>
 </section>
 <section class="stop" id="stop8" data-pos="8">
   <div class="card">
     <p class="time">22:30</p>
     <h2>Bukit bintang</h2>
     <p>Di dekat api unggun, suara jadi lebih pelan.</p>
-    <ul>
-      <li><a href="/id/mbti/infj/"><img src="/assets/planet/img/infj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFJ<small>Empati</small></b>Teman yang kemarin penuh ide sekarang hanya bilang terserah. Kamu mengajaknya bicara berdua.</span></a></li>
-      <li><a href="/id/mbti/enfj/"><img src="/assets/planet/img/enfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFJ<small>Dukungan</small></b>Langit cerah. Kamu mengajak teman menunjukkan rasi bintang kesukaannya.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="12"><legend>Saya menjaga urusan pribadi saya tetap pribadi</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="18"><legend>Saya merasa mudah menyimpan sesuatu untuk diri sendiri</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="31"><legend>Saya menghargai privasi saya dalam lingkungan sosial</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="22"><legend>Saya berhati-hati dalam menilai orang sebelum mempercayai mereka</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="7"><legend>Saya berhati-hati terhadap niat orang lain</legend><div class="scale"><button type="button" value="2" aria-label="Sangat Setuju" title="Sangat Setuju" aria-pressed="false"></button><button type="button" value="1" aria-label="Setuju" title="Setuju" aria-pressed="false"></button><button type="button" value="0" aria-label="Netral" title="Netral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Tidak Setuju" title="Tidak Setuju" aria-pressed="false"></button><button type="button" value="-2" aria-label="Sangat Tidak Setuju" title="Sangat Tidak Setuju" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Sangat Setuju</span><span>Sangat Tidak Setuju</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Kembali</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="infj" href="/id/mbti/infj/">Mau istirahat sebentar?</a>
-  <a class="say" data-t="enfj" href="/id/mbti/enfj/">Ceritakan soal bintang itu, dong!</a>
+  <p class="say" data-t="infj">Mau istirahat sebentar?</p>
+  <p class="say" data-t="enfj">Ceritakan soal bintang itu, dong!</p>
 </section>
 <section class="finale" id="hoshizora" data-pos="9">
   <div>
     <h2>Jawabanmu menjadi rasi bintang.</h2>
-    <svg id="sky" viewBox="0 0 640 190" role="img" aria-label="Rasi bintang dari empat jawaban"></svg>
-    <div id="result" aria-live="polite"><p>Jawab empat pertanyaan di perjalanan, lalu bintangmu akan menyala di sini.</p></div>
-    <p class="go"><a class="btn" href="/test.html?lang=id">Pastikan dengan tes lengkap</a><button class="txt" id="again" type="button">Ulangi perjalanan</button></p>
+    <svg id="sky" viewBox="0 0 640 140" aria-hidden="true"></svg>
+    <div id="result" aria-live="polite"><p>Tinggal 40 pertanyaan sebelum kamu tahu siapa yang paling mirip denganmu.</p></div>
+    <p class="go"><a class="btn next" href="#stop1">Ikuti tes sambil berkelana</a><button class="txt" id="again" type="button">Ulangi perjalanan</button></p>
   </div>
 </section>
 </div>
@@ -246,7 +283,7 @@
   </nav></div>
   <nav class="langs" aria-label="Languages"><a href="/en/" lang="en">English</a><a href="/ja/" lang="ja">日本語</a><a href="/ko/" lang="ko">한국어</a><a href="/zh/" lang="zh">简体中文</a><a href="/zh_hant/" lang="zh-Hant">繁體中文</a><a href="/fr/" lang="fr">Français</a><a href="/es/" lang="es">Español</a><a href="/de/" lang="de">Deutsch</a><a href="/pt/" lang="pt">Português</a><a href="/it/" lang="it">Italiano</a><a href="/id/" lang="id">Bahasa Indonesia</a><a href="/hi/" lang="hi">हिन्दी</a><a href="/ar/" lang="ar">العربية</a></nav>
 </footer>
-<script type="application/json" id="strings">{"lang":"id","rtl":false,"names":{"estj":"Koordinasi","istj":"Ketelitian","intp":"Rasa ingin tahu","istp":"Keterampilan praktis","enfp":"Imajinasi","entp":"Kreativitas","estp":"Inisiatif","entj":"Ketegasan","intj":"Perencanaan","infp":"Refleksi","isfp":"Kepekaan","esfp":"Spontanitas","esfj":"Keramahan","isfj":"Perhatian","infj":"Empati","enfj":"Dukungan"},"signs":{"station":"STASIUN AWAL","cinema":"BIOSKOP","shop":"OLEH-OLEH","cafe":"CAFE","music":"LIVE"},"letters":{"E":"ke luar","I":"ke dalam","S":"detail","N":"firasat","T":"logika","F":"perasaan","J":"rencana","P":"spontan"},"comma":", ","both":"Sama-sama {p}","and":"{p} dan {q}","result":"\u003ch3>Teman perjalananmu: {type}\u003c/h3>\u003cp>Ini hanya empat pertanyaan dan suasana hati hari ini. \u003ca href=\"{url}\">Kunjungi {type}\u003c/a>\u003c/p>","left":"\u003cp>Tinggal {n} jawaban untuk melengkapi rasi bintangmu: {places}.\u003c/p>","left1":"\u003cp>Tinggal satu jawaban untuk melengkapi rasi bintangmu: {places}.\u003c/p>","axes":[["Cara kalian mengisi energi mirip","Kalian bisa saling mengenalkan serunya ramai dan tenang"],["Kalian memulai obrolan dari titik yang sama","Berdua, kalian melihat detail dan gambaran besarnya"],["Alasan yang meyakinkan kalian sama","Yang satu membawa keadilan, yang lain kehangatan"],["Kalian suka tempo yang sama","Rencana aman dan jalan memutar dalam satu perjalanan"]]}</script>
+<script type="application/json" id="strings">{"lang":"id","rtl":false,"names":{"estj":"Koordinasi","istj":"Ketelitian","intp":"Rasa ingin tahu","istp":"Keterampilan praktis","enfp":"Imajinasi","entp":"Kreativitas","estp":"Inisiatif","entj":"Ketegasan","intj":"Perencanaan","infp":"Refleksi","isfp":"Kepekaan","esfp":"Spontanitas","esfj":"Keramahan","isfj":"Perhatian","infj":"Empati","enfj":"Dukungan"},"signs":{"station":"STASIUN AWAL","cinema":"BIOSKOP","shop":"OLEH-OLEH","cafe":"CAFE","music":"LIVE"},"letters":{"E":"ke luar","I":"ke dalam","S":"detail","N":"firasat","T":"logika","F":"perasaan","J":"rencana","P":"spontan"},"both":"Sama-sama {p}","and":"{p} dan {q}","result":"Teman perjalananmu: {type}","visit":"Kunjungi {type}","axes":[["Cara kalian mengisi energi mirip","Kalian bisa saling mengenalkan serunya ramai dan tenang"],["Kalian memulai obrolan dari titik yang sama","Berdua, kalian melihat detail dan gambaran besarnya"],["Alasan yang meyakinkan kalian sama","Yang satu membawa keadilan, yang lain kehangatan"],["Kalian suka tempo yang sama","Rencana aman dan jalan memutar dalam satu perjalanan"]],"go":"Ikuti tes sambil berkelana","cont":"Lanjutkan perjalanan","left":"Tinggal {n} pertanyaan sebelum kamu tahu siapa yang paling mirip denganmu.","note":"Dipilih dari 40 jawabanmu. Halaman hasil juga membahas cara kamu bekerja dan belajar.","detail":"Lihat hasil lengkap","reset":"Mulai lagi dari awal?"}</script>
 <script type="module" src="/assets/planet/home.js"></script>
 </body>
 </html>
