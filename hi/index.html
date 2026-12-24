@@ -60,8 +60,8 @@
 <section class="hero" data-pos="0">
   <div>
     <h1>खुद से<br>मिलिए</h1>
-    <p>एक छोटे से ग्रह पर 16 व्यक्तित्व प्रकार रहते हैं। सुबह के स्टेशन से तारों भरी रात तक सफ़र कीजिए, अपने जैसे किसी से मिलिए और मुफ़्त टेस्ट दीजिए।</p>
-    <p class="go"><a class="btn" href="#stop1">सफ़र शुरू करें</a><a class="txt" href="/test.html?lang=hi">टेस्ट शुरू करें (40 सवाल · 5 मिनट)</a></p>
+    <p>एक छोटे ग्रह पर सफ़र करते हुए दिया जाने वाला मुफ़्त व्यक्तित्व टेस्ट। आठ जगहें, हर जगह पाँच सवाल, कुल 40। अंत में पता चलेगा कि 16 निवासियों में से कौन आपसे सबसे ज़्यादा मिलता है।</p>
+    <p class="go"><a class="btn next" href="#stop1">सफ़र के साथ टेस्ट दें</a><a class="txt" href="/test.html?lang=hi">सिर्फ़ सवाल (5 मिनट)</a></p>
   </div>
 </section>
 
@@ -70,115 +70,152 @@
     <p class="time">7:52</p>
     <h2>पहला स्टेशन</h2>
     <p>सब प्लेटफ़ॉर्म पर आ गए हैं। आठ मिनट बचे हैं।</p>
-    <ul>
-      <li><a href="/hi/mbti/estj/"><img src="/assets/planet/img/estj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTJ<small>तालमेल</small></b>आठ मिनट बचे हैं। आपको तुरंत समझ आता है कि कौन से काम साथ हो सकते हैं।</span></a></li>
-      <li><a href="/hi/mbti/istj/"><img src="/assets/planet/img/istj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTJ<small>सावधानी</small></b>समय सारणी के नीचे एक छोटी सी सूचना पुरानी भूल याद दिलाती है और ट्रेन मिल जाती है।</span></a></li>
-    </ul>
-    <fieldset data-axis="j"><legend>बैग में सबसे पहले क्या रखेंगे?</legend><label><input type="radio" name="j" value="J"><span>देखने लायक जगहों की सूची</span></label><label><input type="radio" name="j" value="P"><span>एक बड़ा खाली थैला, जो मिले उसके लिए</span></label></fieldset>
+    <p class="cast">यहाँ सोलह निवासी रहते हैं, हर एक का व्यक्तित्व प्रकार अलग है।</p>
+    <div class="ask">
+      <fieldset class="cur" data-q="20"><legend>मैं विवरणों के प्रति सजग और संपूर्णता से काम करता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="2"><legend>मैं स्थापित नियमों का पालन करना पसंद करता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="19"><legend>मैं जो कुछ भी करता हूँ उसमें उच्च मानकों को पूरा करने की कोशिश करता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="11"><legend>जब मैं स्थापित नियमों को तोड़ता हूँ तो मुझे बेचैनी होती है</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="6"><legend>मेरी दिनचर्या में बदलाव से मुझे उत्साह होता है</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>पूरी तरह सहमत</span><span>बिल्कुल असहमत</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">पीछे</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estj" href="/hi/mbti/estj/">टिकट मेरे ज़िम्मे, सीट कौन देखेगा?</a>
-  <a class="say" data-t="istj" href="/hi/mbti/istj/">शनिवार को आखिरी ट्रेन जल्दी जाती है।</a>
+  <p class="say" data-t="estj">टिकट मेरे ज़िम्मे, सीट कौन देखेगा?</p>
+  <p class="say" data-t="istj">शनिवार को आखिरी ट्रेन जल्दी जाती है।</p>
 </section>
 <section class="stop" id="stop2" data-pos="2">
   <div class="card">
     <p class="time">9:10</p>
     <h2>रूट मैप के सामने</h2>
     <p>ट्रेन बदलते हुए भी कुछ दिलचस्प मिल जाता है।</p>
-    <ul>
-      <li><a href="/hi/mbti/intp/"><img src="/assets/planet/img/intp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTP<small>जिज्ञासा</small></b>नक्शे का मोड़ देखकर आप सोचते हैं कि क्या यहाँ पहले नदी थी।</span></a></li>
-      <li><a href="/hi/mbti/istp/"><img src="/assets/planet/img/istp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTP<small>व्यावहारिक समझ</small></b>सूटकेस बाईं ओर खिंचता है। हर पहिया घुमाकर आप धुरी में फँसा धागा खोज लेते हैं।</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="16"><legend>मैं समस्याओं को तार्किक विश्लेषण से सुलझाता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="15"><legend>मुझे अमूर्त विचारों के बारे में सोचना पसंद है</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="32"><legend>मैं अपने निर्णयों में स्वतंत्र हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="10"><legend>मैं अक्सर अपने काम की आलोचना करता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="24"><legend>मैं अक्सर चुनौतियों को अकेले संभालना पसंद करता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>पूरी तरह सहमत</span><span>बिल्कुल असहमत</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">पीछे</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intp" href="/hi/mbti/intp/">मेट्रो यहाँ क्यों मुड़ती है?</a>
-  <a class="say" data-t="istp" href="/hi/mbti/istp/">पहिया दिखाना ज़रा।</a>
+  <p class="say" data-t="intp">मेट्रो यहाँ क्यों मुड़ती है?</p>
+  <p class="say" data-t="istp">पहिया दिखाना ज़रा।</p>
 </section>
 <section class="stop" id="stop3" data-pos="3">
   <div class="card">
     <p class="time">11:30</p>
     <h2>पुराना सिनेमाघर</h2>
     <p>हर जगह भीड़ है। अब कहाँ चलें?</p>
-    <ul>
-      <li><a href="/hi/mbti/enfp/"><img src="/assets/planet/img/enfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFP<small>कल्पनाशक्ति</small></b>पुराने सिनेमाघर के सामने एक दोस्त रुकता है और आपको सबके किरदार सूझने लगते हैं।</span></a></li>
-      <li><a href="/hi/mbti/entp/"><img src="/assets/planet/img/entp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTP<small>रचनात्मकता</small></b>हर जगह कतार है। आप सबसे शांत गली खोजने का खेल सुझाते हैं।</span></a></li>
-    </ul>
-    <fieldset data-axis="n"><legend>एक अनजान गली में मुड़े। पहले किस पर ध्यान गया?</legend><label><input type="radio" name="n" value="S"><span>ताज़ी रोटी की खुशबू</span></label><label><input type="radio" name="n" value="N"><span>आगे कुछ होने का एहसास</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="39"><legend>मुझे काल्पनिक परिदृश्यों की कल्पना करना पसंद है</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="30"><legend>मैं अक्सर कला, संगीत या साहित्य से प्रभावित होता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="21"><legend>मुझे सामाजिक आयोजनों में ऊर्जा लाना पसंद है</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="28"><legend>मैं अपने विचार व्यक्त करते समय आत्मविश्वासी महसूस करता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="26"><legend>ज़रूरत पड़ने पर मैं नियमों को थोड़ा लचीला बना सकता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>पूरी तरह सहमत</span><span>बिल्कुल असहमत</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">पीछे</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="enfp" href="/hi/mbti/enfp/">यहाँ फ़िल्म बनाएँ तो कैसा रहे?</a>
-  <a class="say" data-t="entp" href="/hi/mbti/entp/">नक्शा उलटा करके देखें?</a>
+  <p class="say" data-t="enfp">यहाँ फ़िल्म बनाएँ तो कैसा रहे?</p>
+  <p class="say" data-t="entp">नक्शा उलटा करके देखें?</p>
 </section>
 <section class="stop" id="stop4" data-pos="4">
   <div class="card">
     <p class="time">13:40</p>
     <h2>बंदरगाह</h2>
     <p>द्वीप जाने वाली नाव छूटने ही वाली है।</p>
-    <ul>
-      <li><a href="/hi/mbti/estp/"><img src="/assets/planet/img/estp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTP<small>पहल</small></b>खाली सीट देखकर आप पूछ लेते हैं और द्वीप पर एक घंटा ज़्यादा मिल जाता है।</span></a></li>
-      <li><a href="/hi/mbti/entj/"><img src="/assets/planet/img/entj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTJ<small>निर्णय क्षमता</small></b>आधे दिन में छह जगहें हैं। आप रास्ता छोटा करके पसंदीदा जगह के लिए समय बचाते हैं।</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="4"><legend>मैं नए लोगों से बात करना आसान समझता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="23"><legend>मैं अक्सर समूह में खुद का परिचय देने वाला पहला व्यक्ति होता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="3"><legend>मैं आमतौर पर अपने विचार स्पष्ट रूप से व्यक्त करता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="37"><legend>मैं अपनी क्षमताओं में आत्मविश्वास रखता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="29"><legend>मुझे सामाजिक चुनौतियों का सामना करना पसंद है</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>पूरी तरह सहमत</span><span>बिल्कुल असहमत</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">पीछे</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estp" href="/hi/mbti/estp/">पहली नाव पकड़ सकते हैं क्या?</a>
-  <a class="say" data-t="entj" href="/hi/mbti/entj/">द्वीप जाना है तो क्या छोड़ें?</a>
+  <p class="say" data-t="estp">पहली नाव पकड़ सकते हैं क्या?</p>
+  <p class="say" data-t="entj">द्वीप जाना है तो क्या छोड़ें?</p>
 </section>
 <section class="stop" id="stop5" data-pos="5">
   <div class="card">
     <p class="time">17:05</p>
     <h2>सूर्यास्त की पहाड़ी</h2>
     <p>आसमान का रंग बदलने ही वाला है।</p>
-    <ul>
-      <li><a href="/hi/mbti/intj/"><img src="/assets/planet/img/intj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTJ<small>दूरदर्शिता</small></b>सूर्यास्त से उलटी गिनती करके आप निकलने का समय और दूसरा रास्ता तय करते हैं।</span></a></li>
-      <li><a href="/hi/mbti/infp/"><img src="/assets/planet/img/infp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFP<small>आत्मचिंतन</small></b>खाली स्टेशन की तस्वीर से एक पुराना सपना याद आ जाता है।</span></a></li>
-    </ul>
-    <fieldset data-axis="t"><legend>दोस्त रास्ता भूल गया और उदास है। पहले क्या कहेंगे?</legend><label><input type="radio" name="t" value="T"><span>“इस रास्ते से अब भी समय पर पहुँचेंगे।”</span></label><label><input type="radio" name="t" value="F"><span>“कोई बात नहीं, घूमकर जाना भी मज़ेदार है।”</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="34"><legend>मैं अक्सर भविष्य को लेकर चिंतित रहता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="14"><legend>मुश्किलों के समय भी सकारात्मक बने रहना मेरे लिए आसान होता है</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="40"><legend>जब चीजें गलत होती हैं तो मैं अक्सर चिंतित हो जाता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="27"><legend>मैं अपने तनाव के स्तर को प्रभावी ढंग से प्रबंधित कर सकता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="36"><legend>मुझे दूसरों से बातें छिपाने में असहजता होती है</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>पूरी तरह सहमत</span><span>बिल्कुल असहमत</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">पीछे</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intj" href="/hi/mbti/intj/">सूरज कब डूबेगा?</a>
-  <a class="say" data-t="infp" href="/hi/mbti/infp/">भविष्य के नाम एक पोस्टकार्ड!</a>
+  <p class="say" data-t="intj">सूरज कब डूबेगा?</p>
+  <p class="say" data-t="infp">भविष्य के नाम एक पोस्टकार्ड!</p>
 </section>
 <section class="stop" id="stop6" data-pos="6">
   <div class="card">
     <p class="time">18:40</p>
     <h2>बारिश के बाद का चौक</h2>
     <p>पानी में नियॉन की रोशनी झिलमिला रही है।</p>
-    <ul>
-      <li><a href="/hi/mbti/isfp/"><img src="/assets/planet/img/isfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFP<small>संवेदनशीलता</small></b>बारिश के बाद सड़क पर गुलाबी रोशनी का अक्स आपको दिख जाता है।</span></a></li>
-      <li><a href="/hi/mbti/esfp/"><img src="/assets/planet/img/esfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFP<small>सहजता</small></b>दोस्त के पैर ताल पर हिलते हैं और आप उसी से नाच का नया कदम बना लेते हैं।</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="8"><legend>मैं दूसरों की भावनाओं के साथ सहानुभूति रखना आसान समझता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="33"><legend>मैं अपनी जीवंत व्यक्तित्व के लिए जाना जाता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="17"><legend>मैं अक्सर दूसरों की भावनाओं में छोटे बदलाव देखता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="5"><legend>मुझे समूहों के सामने बोलने में आत्मविश्वास होता है</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="13"><legend>मुझे सहानुभूति व्यक्त करना आसान लगता है</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>पूरी तरह सहमत</span><span>बिल्कुल असहमत</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">पीछे</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="isfp" href="/hi/mbti/isfp/">थोड़ी देर और इस रोशनी में रुकें?</a>
-  <a class="say" data-t="esfp" href="/hi/mbti/esfp/">ये गाना आता है! नाचें?</a>
+  <p class="say" data-t="isfp">थोड़ी देर और इस रोशनी में रुकें?</p>
+  <p class="say" data-t="esfp">ये गाना आता है! नाचें?</p>
 </section>
 <section class="stop" id="stop7" data-pos="7">
   <div class="card">
     <p class="time">20:15</p>
     <h2>सराय में रात का खाना</h2>
     <p>सब आ गए। चाय के प्यालों से जश्न!</p>
-    <ul>
-      <li><a href="/hi/mbti/esfj/"><img src="/assets/planet/img/esfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFJ<small>मेहमाननवाज़ी</small></b>खाना बुक करते वक्त आप देर से आने वालों और सबकी पसंद का ध्यान रखते हैं।</span></a></li>
-      <li><a href="/hi/mbti/isfj/"><img src="/assets/planet/img/isfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFJ<small>परवाह</small></b>लंबी सैर के बाद आप दोस्त को वही चाय देते हैं जिसका ज़िक्र महीनों पहले हुआ था।</span></a></li>
-    </ul>
-    <fieldset data-axis="e"><legend>खाने के बाद कमरे में क्या करेंगे?</legend><label><input type="radio" name="e" value="E"><span>“एक बाज़ी और हो जाए?”</span></label><label><input type="radio" name="e" value="I"><span>खिड़की के पास चुपचाप बैठेंगे</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="9"><legend>मैं दूसरों की आवश्यकताओं के प्रति संवेदनशील हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="35"><legend>मैं दूसरों को नेतृत्व करने देने की प्रवृत्ति रखता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="1"><legend>मुझे दूसरों के साथ होने में असहजता महसूस होती है</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="25"><legend>मैं सामाजिक माहौल में शांत और आरक्षित रहने की प्रवृत्ति रखता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="38"><legend>मैं प्राधिकरण का सम्मान करने में सावधानी बरतता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>पूरी तरह सहमत</span><span>बिल्कुल असहमत</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">पीछे</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="esfj" href="/hi/mbti/esfj/">ऐसी मेज़ मिलेगी जहाँ सब बैठें?</a>
-  <a class="say" data-t="isfj" href="/hi/mbti/isfj/">तुम्हारी पसंद की चाय मिल गई!</a>
+  <p class="say" data-t="esfj">ऐसी मेज़ मिलेगी जहाँ सब बैठें?</p>
+  <p class="say" data-t="isfj">तुम्हारी पसंद की चाय मिल गई!</p>
 </section>
 <section class="stop" id="stop8" data-pos="8">
   <div class="card">
     <p class="time">22:30</p>
     <h2>तारों वाली पहाड़ी</h2>
     <p>अलाव के पास आवाज़ें थोड़ी धीमी हो जाती हैं।</p>
-    <ul>
-      <li><a href="/hi/mbti/infj/"><img src="/assets/planet/img/infj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFJ<small>सहानुभूति</small></b>कल तक ढेरों सुझाव देने वाला दोस्त आज सब आप पर छोड़ रहा है। आप अकेले में हाल पूछते हैं।</span></a></li>
-      <li><a href="/hi/mbti/enfj/"><img src="/assets/planet/img/enfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFJ<small>प्रोत्साहन</small></b>बादल हटते ही आप एक दोस्त को उसका पसंदीदा तारामंडल दिखाने का मौका देते हैं।</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="12"><legend>मैं अपने व्यक्तिगत मामलों को निजी रखता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="18"><legend>मेरे लिए बातें अपने तक रखना आसान होता है</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="31"><legend>मैं सामाजिक माहौल में अपनी गोपनीयता को महत्व देता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="22"><legend>मैं किसी पर भरोसा करने से पहले सावधानीपूर्वक मूल्यांकन करता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="7"><legend>मैं दूसरों की मंशा को लेकर सतर्क रहता हूँ</legend><div class="scale"><button type="button" value="2" aria-label="पूरी तरह सहमत" title="पूरी तरह सहमत" aria-pressed="false"></button><button type="button" value="1" aria-label="सहमत" title="सहमत" aria-pressed="false"></button><button type="button" value="0" aria-label="तटस्थ" title="तटस्थ" aria-pressed="false"></button><button type="button" value="-1" aria-label="असहमत" title="असहमत" aria-pressed="false"></button><button type="button" value="-2" aria-label="बिल्कुल असहमत" title="बिल्कुल असहमत" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>पूरी तरह सहमत</span><span>बिल्कुल असहमत</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">पीछे</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="infj" href="/hi/mbti/infj/">थोड़ा आराम करना है?</a>
-  <a class="say" data-t="enfj" href="/hi/mbti/enfj/">वो तारों वाली कहानी सुनाओ!</a>
+  <p class="say" data-t="infj">थोड़ा आराम करना है?</p>
+  <p class="say" data-t="enfj">वो तारों वाली कहानी सुनाओ!</p>
 </section>
 <section class="finale" id="hoshizora" data-pos="9">
   <div>
     <h2>आपके जवाब एक तारामंडल बनाते हैं।</h2>
-    <svg id="sky" viewBox="0 0 640 190" role="img" aria-label="चार जवाबों से बना तारामंडल"></svg>
-    <div id="result" aria-live="polite"><p>सफ़र के चार सवालों के जवाब दीजिए, आपके तारे यहाँ चमकेंगे।</p></div>
-    <p class="go"><a class="btn" href="/test.html?lang=hi">पूरे टेस्ट से जाँचें</a><button class="txt" id="again" type="button">फिर से सफ़र करें</button></p>
+    <svg id="sky" viewBox="0 0 640 140" aria-hidden="true"></svg>
+    <div id="result" aria-live="polite"><p>आपसे कौन मिलता है, यह जानने में 40 सवाल बाकी हैं।</p></div>
+    <p class="go"><a class="btn next" href="#stop1">सफ़र के साथ टेस्ट दें</a><button class="txt" id="again" type="button">फिर से सफ़र करें</button></p>
   </div>
 </section>
 </div>
@@ -247,7 +284,7 @@
   </nav></div>
   <nav class="langs" aria-label="Languages"><a href="/en/" lang="en">English</a><a href="/ja/" lang="ja">日本語</a><a href="/ko/" lang="ko">한국어</a><a href="/zh/" lang="zh">简体中文</a><a href="/zh_hant/" lang="zh-Hant">繁體中文</a><a href="/fr/" lang="fr">Français</a><a href="/es/" lang="es">Español</a><a href="/de/" lang="de">Deutsch</a><a href="/pt/" lang="pt">Português</a><a href="/it/" lang="it">Italiano</a><a href="/id/" lang="id">Bahasa Indonesia</a><a href="/hi/" lang="hi">हिन्दी</a><a href="/ar/" lang="ar">العربية</a></nav>
 </footer>
-<script type="application/json" id="strings">{"lang":"hi","rtl":false,"names":{"estj":"तालमेल","istj":"सावधानी","intp":"जिज्ञासा","istp":"व्यावहारिक समझ","enfp":"कल्पनाशक्ति","entp":"रचनात्मकता","estp":"पहल","entj":"निर्णय क्षमता","intj":"दूरदर्शिता","infp":"आत्मचिंतन","isfp":"संवेदनशीलता","esfp":"सहजता","esfj":"मेहमाननवाज़ी","isfj":"परवाह","infj":"सहानुभूति","enfj":"प्रोत्साहन"},"signs":{"station":"पहला स्टेशन","cinema":"सिनेमा","shop":"तोहफ़े","cafe":"CAFE","music":"LIVE"},"letters":{"E":"बाहर की ओर","I":"भीतर की ओर","S":"बारीकी","N":"अंदाज़ा","T":"तर्क","F":"भावना","J":"योजना","P":"सहज"},"comma":", ","both":"दोनों {p}","and":"{p} और {q}","result":"\u003ch3>आपका हमसफ़र: {type}\u003c/h3>\u003cp>बस चार सवाल और आज का मूड। \u003ca href=\"{url}\">{type} से मिलिए\u003c/a>\u003c/p>","left":"\u003cp>तारामंडल पूरा होने में {n} जवाब बाकी हैं: {places}।\u003c/p>","left1":"\u003cp>तारामंडल पूरा होने में एक जवाब बाकी है: {places}।\u003c/p>","axes":[["आप दोनों को ऊर्जा एक ही तरह मिलती है","एक रौनक का मज़ा दिखाता है, दूसरा सुकून का"],["आप दोनों बात एक ही जगह से शुरू करते हैं","साथ में बारीकियाँ भी दिखती हैं और पूरी तस्वीर भी"],["आप दोनों एक जैसे कारणों से फ़ैसला करते हैं","एक इंसाफ़ लाता है, दूसरा अपनापन"],["आप दोनों की रफ़्तार एक जैसी है","पक्की योजना और नए रास्ते, एक ही सफ़र में"]]}</script>
+<script type="application/json" id="strings">{"lang":"hi","rtl":false,"names":{"estj":"तालमेल","istj":"सावधानी","intp":"जिज्ञासा","istp":"व्यावहारिक समझ","enfp":"कल्पनाशक्ति","entp":"रचनात्मकता","estp":"पहल","entj":"निर्णय क्षमता","intj":"दूरदर्शिता","infp":"आत्मचिंतन","isfp":"संवेदनशीलता","esfp":"सहजता","esfj":"मेहमाननवाज़ी","isfj":"परवाह","infj":"सहानुभूति","enfj":"प्रोत्साहन"},"signs":{"station":"पहला स्टेशन","cinema":"सिनेमा","shop":"तोहफ़े","cafe":"CAFE","music":"LIVE"},"letters":{"E":"बाहर की ओर","I":"भीतर की ओर","S":"बारीकी","N":"अंदाज़ा","T":"तर्क","F":"भावना","J":"योजना","P":"सहज"},"both":"दोनों {p}","and":"{p} और {q}","result":"आपका हमसफ़र: {type}","visit":"{type} से मिलिए","axes":[["आप दोनों को ऊर्जा एक ही तरह मिलती है","एक रौनक का मज़ा दिखाता है, दूसरा सुकून का"],["आप दोनों बात एक ही जगह से शुरू करते हैं","साथ में बारीकियाँ भी दिखती हैं और पूरी तस्वीर भी"],["आप दोनों एक जैसे कारणों से फ़ैसला करते हैं","एक इंसाफ़ लाता है, दूसरा अपनापन"],["आप दोनों की रफ़्तार एक जैसी है","पक्की योजना और नए रास्ते, एक ही सफ़र में"]],"go":"सफ़र के साथ टेस्ट दें","cont":"सफ़र जारी रखें","left":"आपसे कौन मिलता है, यह जानने में {n} सवाल बाकी हैं।","note":"आपके 40 जवाबों से चुना गया। नतीजों में आपके काम करने और सीखने का ढंग भी है।","detail":"पूरे नतीजे देखें","reset":"फिर से शुरू करें?"}</script>
 <script type="module" src="/assets/planet/home.js"></script>
 </body>
 </html>

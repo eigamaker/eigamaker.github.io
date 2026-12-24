@@ -167,6 +167,12 @@ class ProfilecodeCalculator {
     };
   }
 
+  // いちばん高い項目。どれも0以下か、同点で決められないときは null
+  topScore(scores) {
+    const [first, second] = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    return first[1] > 0 && first[1] - second[1] > 1e-9 ? first[0] : null;
+  }
+
   // キャリア適性を計算
   calculateCareer(answers, questions) {
     const scores = {
@@ -187,44 +193,20 @@ class ProfilecodeCalculator {
       const mapping = question.mappings.profilecode.career;
       if (!mapping) return;
 
-      const value = answer.value * mapping.value;
-      const weightedValue = value * mapping.weight;
-
-      // 各次元にスコアを加算
-      if (mapping.dimension === 'job_preference') {
-        if (value > 0) {
-          scores.creative += weightedValue;
-          scores.growth += weightedValue * 0.5;
-        }
-      } else if (mapping.dimension === 'work_style') {
-        if (value > 0) {
-          scores.organizational += weightedValue;
-          scores.social += weightedValue * 0.5;
-        } else {
-          scores.independent += Math.abs(weightedValue);
-        }
-      }
+      scores[mapping.dimension] += answer.value * mapping.value * mapping.weight;
     });
+    Object.keys(scores).forEach(key => { scores[key] = Math.max(0, scores[key]); });
 
-    // 最も高いスコアのタイプを判定
-    const maxScore = Math.max(...Object.values(scores));
-    let type = 'balanced_type';
-
-    if (scores.creative >= maxScore * 0.8) {
-      type = 'creative_innovator';
-    } else if (scores.analytical >= maxScore * 0.8) {
-      type = 'analytical_expert';
-    } else if (scores.social >= maxScore * 0.8) {
-      type = 'social_contributor';
-    } else if (scores.organizational >= maxScore * 0.8) {
-      type = 'organizational_manager';
-    } else if (scores.independent >= maxScore * 0.8) {
-      type = 'independent_entrepreneur';
-    } else if (scores.stable >= maxScore * 0.8) {
-      type = 'stable_worker';
-    } else if (scores.growth >= maxScore * 0.8) {
-      type = 'growth_challenger';
-    }
+    const top = this.topScore(scores);
+    const type = top ? {
+      creative: 'creative_innovator',
+      analytical: 'analytical_expert',
+      social: 'social_contributor',
+      organizational: 'organizational_manager',
+      independent: 'independent_entrepreneur',
+      stable: 'stable_worker',
+      growth: 'growth_challenger'
+    }[top] : 'balanced_type';
 
     const careerTypes = this.getCareerTypes();
     return {
@@ -252,32 +234,12 @@ class ProfilecodeCalculator {
       const mapping = question.mappings.profilecode.learning;
       if (!mapping) return;
 
-      const value = answer.value * mapping.value;
-      const weightedValue = value * mapping.weight;
-
-      if (mapping.dimension === 'learning_method') {
-        if (value > 0) {
-          if (question.id === 13) scores.visual += weightedValue;
-          if (question.id === 3 || question.id === 8) scores.practical += weightedValue;
-          if (question.id === 21) scores.reading += weightedValue;
-          if (question.id === 27) scores.experiential += weightedValue;
-          if (question.id === 30) scores.integrated += weightedValue;
-        }
-      }
+      scores[mapping.dimension] += answer.value * mapping.value * mapping.weight;
     });
+    Object.keys(scores).forEach(key => { scores[key] = Math.max(0, scores[key]); });
 
-    const maxScore = Math.max(...Object.values(scores));
-    let type = 'integrated_learner';
-
-    if (scores.visual >= maxScore * 0.7) {
-      type = 'visual_learner';
-    } else if (scores.practical >= maxScore * 0.7) {
-      type = 'practical_learner';
-    } else if (scores.experiential >= maxScore * 0.7) {
-      type = 'experiential_learner';
-    } else if (scores.integrated >= maxScore * 0.5) {
-      type = 'integrated_learner';
-    }
+    const top = this.topScore(scores);
+    const type = top ? top + '_learner' : 'integrated_learner';
 
     const learningTypes = this.getLearningTypes();
     return {

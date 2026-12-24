@@ -4,40 +4,91 @@ const S = JSON.parse($('#strings').textContent); // 言語ごとの文言
 const typeUrl = t => `/${S.lang}/mbti/${t}/`, track = (n, p) => window.pcTrack?.(n, p);
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 
-/* ---------- 4つの質問と星座(3Dがなくても動く) ---------- */
-let world = null;
-const ORDER = ['e', 'n', 't', 'j'], LETTER = S.letters;
+/* ---------- 40問の診断と星座(3Dがなくても動く) ---------- */
+// 回答は診断ページ(/test.html)と同じ場所・同じ形で保存するので、どちらで答えても続きから始められる
+let world = null, type = null;
+const TOTAL = 40, KEY = 'personalityTestAnswers', TEST = `/test.html?lang=${S.lang}`;
 const ans = {};
-try { Object.assign(ans, JSON.parse(localStorage.getItem('pc-trip') || '{}')); } catch (e) {}
-function drawSky(animate, chosen) {
-  const y = { E: 45, I: 125, S: 130, N: 40, T: 50, F: 118, J: 58, P: 128 }, done = ORDER.every(k => ans[k]);
-  const pts = ORDER.map((k, i) => [80 + i * 160, ans[k] ? y[ans[k]] : 85, ans[k]]);
-  const star = (x, y, r) => `<polygon fill="#ffe37a" points="${Array.from({ length: 10 }, (_, i) => { const a = Math.PI / 2 + i * Math.PI / 5, l = i % 2 ? r * .48 : r; return (x + Math.cos(a) * l).toFixed(1) + ',' + (y - Math.sin(a) * l).toFixed(1); }).join(' ')}"/>`;
-  $('#sky').innerHTML = (done ? `<path d="M${pts.map(p => p[0] + ' ' + p[1]).join('L')}"/>` : '') + pts.map(([x, y, l]) => l ? star(x, y, 17) + `<text x="${x}" y="${y + 44}">${l} ${LETTER[l]}</text>` : `<circle cx="${x}" cy="${y}" r="5" fill="#8f9cff"/>`).join('');
-  const box = $('#result');
-  if (done) {
-    const t = ORDER.map(k => ans[k]).join('').toLowerCase();
-    box.innerHTML = fill(S.result, { type: t.toUpperCase(), name: S.names[t], url: typeUrl(t) });
-    if (chosen) track('trip_completed', { type: t.toUpperCase() });
-    if (world && (animate || world.st.guest?.userData.id !== t)) world.guest(t);
-  } else {
-    const left = ORDER.filter(k => !ans[k]).map(k => $(`[data-axis=${k}]`).closest('.stop'));
-    left.sort((a, b) => a.dataset.pos - b.dataset.pos);
-    box.innerHTML = fill(left.length === 1 ? S.left1 : S.left, { n: left.length, places: left.map(s => `<a href="#${s.id}">${$('h2', s).textContent}</a>`).join(S.comma) });
-  }
+try { for (const a of JSON.parse(localStorage.getItem(KEY) || '[]')) ans[a.questionId] = a.value; } catch (e) {}
+const stops = $$('.stop').map(el => ({ el, qs: $$('fieldset', el), at: 0 })), idOf = f => f.dataset.q;
+const count = () => Object.keys(ans).length, open = s => s.qs.findIndex(f => !(idOf(f) in ans));
+const list = () => Object.entries(ans).map(([k, value]) => ({ questionId: +k, value }));
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(list()));
+    localStorage.setItem('pcAnswersLocal', '1'); // 診断ページで、保存済みの古い回答に上書きされないようにする
+  } catch (e) {}
 }
-$$('fieldset input').forEach(i => {
-  if (ans[i.name] === i.value) i.checked = true;
-  i.addEventListener('change', () => {
-    ans[i.name] = i.value; try { localStorage.setItem('pc-trip', JSON.stringify(ans)); } catch (e) {}
-    track('trip_question_answered', { axis: i.name, answer: i.value });
-    drawSky(true, true); $$('.say', i.closest('.stop')).forEach(a => world?.hop(a.dataset.t));
+function goTo(el, focus) {
+  const y = el.getBoundingClientRect().top + scrollY, tall = innerWidth / innerHeight <= .95;
+  const top = !el.matches('.stop') ? y + innerHeight * .1 : tall ? y + el.offsetHeight - innerHeight : y + innerHeight * .2;
+  scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
+  if (focus) $('.cur button', el)?.focus({ preventScroll: true });
+}
+function show(s) {
+  s.qs.forEach((f, i) => {
+    f.classList.toggle('cur', i === s.at);
+    $$('button', f).forEach(b => b.setAttribute('aria-pressed', String(ans[idOf(f)] === +b.value)));
   });
+  $$('.dots i', s.el).forEach((d, i) => { d.className = (idOf(s.qs[i]) in ans ? 'on' : '') + (i === s.at ? ' now' : ''); });
+  $('.prev', s.el).disabled = s === stops[0] && !s.at;
+}
+// 次に答える停留所へ。いまの場所より先を優先し、なければ飛ばした場所へ戻る。全部答えていれば星空へ
+function advance(from, focus) {
+  const s = [...stops.slice(from + 1), ...stops.slice(0, from + 1)].find(s => open(s) >= 0);
+  if (!s) return goTo($('#hoshizora'));
+  s.at = open(s); show(s); goTo(s.el, focus);
+}
+const SKY = [[40, 96], [118, 44], [204, 84], [282, 34], [366, 92], [446, 46], [528, 108], [600, 58]];
+const star = (x, y, r) => `<polygon fill="#ffe37a" points="${Array.from({ length: 10 }, (_, i) => { const a = Math.PI / 2 + i * Math.PI / 5, l = i % 2 ? r * .48 : r; return (x + Math.cos(a) * l).toFixed(1) + ',' + (y - Math.sin(a) * l).toFixed(1); }).join(' ')}"/>`;
+function refresh() {
+  const n = count(), done = n === TOTAL;
+  $$('.count').forEach(e => { e.textContent = `${n} / ${TOTAL}`; });
+  $$('.btn.next').forEach(b => { b.textContent = done ? S.detail : n ? S.cont : S.go; b.href = done ? TEST + '&tab=mbti' : '#stop1'; });
+  // 停留所をひとつ答え終えるごとに、星がひとつともる
+  $('#sky').innerHTML = (done ? `<path d="M${SKY.map(p => p.join(' ')).join('L')}"/>` : '') + SKY.map(([x, y], i) => open(stops[i]) < 0 ? star(x, y, 17) : `<circle cx="${x}" cy="${y}" r="5" fill="#8f9cff"/>`).join('');
+  if (!done) { type = null; $('#result').innerHTML = `<p>${fill(S.left, { n: TOTAL - n })}</p>`; world?.guest(null); }
+}
+// タイプの判定は、診断ページと同じ採点をそのまま読み込んで使う
+let scoring = null;
+const load = src => new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.append(e); });
+async function reveal(finished) {
+  try { await (scoring ||= load('/js/questions.js').then(() => load('/js/calculators/four-indicator-calculator.js'))); } catch (e) { scoring = null; return; }
+  if (count() !== TOTAL) return;
+  const code = new FourIndicatorCalculator().calculate(list(), sharedQuestions).type;
+  type = code.toLowerCase();
+  $('#result').innerHTML = `<h3>${fill(S.result, { type: code, name: S.names[type] })}</h3><p class="letters">${[...code].map(l => `<span><b>${l}</b> ${S.letters[l]}</span>`).join('')}</p><p>${S.note} <a href="${typeUrl(type)}">${fill(S.visit, { type: code })}</a></p>`;
+  world?.guest(type);
+  if (finished) track('trip_completed', { type: code });
+}
+let busy = false;
+stops.forEach((s, n) => {
+  s.at = Math.max(0, open(s)); show(s);
+  s.qs.forEach(f => f.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || busy) return;
+    const before = count(), keys = !e.detail; // キーボードで選んだときは、次の質問へフォーカスも移す
+    ans[idOf(f)] = +b.value; save();
+    if (!before) track('test_started', { event_label: 'trip' });
+    if (count() > before) track('trip_question_answered', { question: +idOf(f), count: count() });
+    show(s); refresh(); if (count() === TOTAL) reveal(before < TOTAL);
+    $$('.say', s.el).forEach(a => world?.hop(a.dataset.t));
+    busy = true;
+    setTimeout(() => {
+      busy = false; const i = open(s);
+      if (i < 0) return advance(n, keys);
+      s.at = i; show(s); if (keys) $('button', s.qs[i]).focus({ preventScroll: true });
+    }, calm.matches ? 150 : 420);
+  }));
+  $('.prev', s.el).onclick = () => { if (s.at) { s.at--; show(s); } else { const p = stops[n - 1]; p.at = p.qs.length - 1; show(p); goTo(p.el); } };
 });
-$('#again').onclick = () => { for (const k in ans) delete ans[k]; try { localStorage.removeItem('pc-trip'); } catch (e) {} $$('fieldset input').forEach(i => i.checked = false); drawSky(); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); };
-drawSky();
-
-$('#trip').addEventListener('click', e => { const a = e.target.closest('.say,.card li a'); if (a) track('trip_type_clicked', { type: a.pathname.split('/')[3].toUpperCase() }); });
+$$('.btn.next').forEach(b => b.addEventListener('click', e => { if (count() < TOTAL) { e.preventDefault(); advance(-1, !e.detail); } }));
+$('#again').onclick = () => {
+  if (count() && !confirm(S.reset)) return;
+  for (const k in ans) delete ans[k];
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  stops.forEach(s => { s.at = 0; show(s); }); refresh(); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+};
+refresh(); if (count() === TOTAL) reveal();
 
 /* ---------- ふたり ---------- */
 const AX = S.axes; // 4軸それぞれの [同じとき, 違うとき]
@@ -78,7 +129,7 @@ async function start() {
   }
   const posAt = y => { let i = marks.findIndex(m => m[0] > y); if (i < 0) return 9; if (i === 0) return 0; const [a, p] = marks[i - 1], [b, q] = marks[i]; return p + (q - p) * (y - a) / (b - a); };
   measure(); new ResizeObserver(measure).observe(document.body); addEventListener('resize', measure);
-  if (ORDER.every(k => ans[k])) drawSky(true);
+  if (type) world.guest(type);
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !calm.matches) { world.st.mx = e.clientX / W * 2 - 1; world.st.my = 1 - e.clientY / H * 2; } }, { passive: true });
   trip.addEventListener('click', e => { if (e.target.closest('a,button,.card')) return; const c = world.pick(e.clientX, e.clientY); if (c) c.userData.hop = 1; });
   let t0 = performance.now(), T = 0, first = true;

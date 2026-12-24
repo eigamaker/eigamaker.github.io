@@ -59,8 +59,8 @@
 <section class="hero" data-pos="0">
   <div>
     <h1>Descubre<br>cómo eres</h1>
-    <p>Dieciséis tipos de personalidad viven en un pequeño planeta. Viaja de la mañana a las estrellas, conoce a alguien que se te parece y haz el test gratis.</p>
-    <p class="go"><a class="btn" href="#stop1">Empezar el viaje</a><a class="txt" href="/test.html?lang=es">Hacer el test (40 preguntas · 5 min)</a></p>
+    <p>Un test de personalidad gratis que respondes mientras viajas por un pequeño planeta. Ocho lugares, cinco preguntas en cada uno, 40 en total. Al final sabrás cuál de sus 16 habitantes se parece más a ti.</p>
+    <p class="go"><a class="btn next" href="#stop1">Hacer el test viajando</a><a class="txt" href="/test.html?lang=es">Solo las preguntas (5 min)</a></p>
   </div>
 </section>
 
@@ -69,115 +69,152 @@
     <p class="time">7:52</p>
     <h2>La estación de salida</h2>
     <p>Todos en el andén. Faltan ocho minutos.</p>
-    <ul>
-      <li><a href="/es/mbti/estj/"><img src="/assets/planet/img/estj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTJ<small>Organización</small></b>Quedan ocho minutos y enseguida ves qué tareas se pueden hacer a la vez.</span></a></li>
-      <li><a href="/es/mbti/istj/"><img src="/assets/planet/img/istj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTJ<small>Rigor</small></b>Una nota al pie del horario te recuerda otra excursión y ahorra al grupo una caminata nocturna.</span></a></li>
-    </ul>
-    <fieldset data-axis="j"><legend>¿Qué metes primero en la mochila?</legend><label><input type="radio" name="j" value="J"><span>Una lista de sitios que ver</span></label><label><input type="radio" name="j" value="P"><span>Una bolsa vacía para lo que encuentre</span></label></fieldset>
+    <p class="cast">Aquí viven dieciséis habitantes, cada uno con un tipo de personalidad distinto.</p>
+    <div class="ask">
+      <fieldset class="cur" data-q="20"><legend>Estoy orientado a los detalles y soy meticuloso</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="2"><legend>Prefiero seguir las reglas establecidas</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="19"><legend>Trabajo para cumplir altos estándares en todo lo que hago</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="11"><legend>Me siento incómodo cuando rompo reglas establecidas</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="6"><legend>Me emocionan los cambios en mi rutina</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Muy de acuerdo</span><span>Muy en desacuerdo</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Anterior</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estj" href="/es/mbti/estj/">Yo saco los billetes. ¿Buscas sitio?</a>
-  <a class="say" data-t="istj" href="/es/mbti/istj/">Los sábados sale antes el último tren.</a>
+  <p class="say" data-t="estj">Yo saco los billetes. ¿Buscas sitio?</p>
+  <p class="say" data-t="istj">Los sábados sale antes el último tren.</p>
 </section>
 <section class="stop" id="stop2" data-pos="2">
   <div class="card">
     <p class="time">9:10</p>
     <h2>Ante el plano de líneas</h2>
     <p>Hasta en un transbordo hay algo curioso.</p>
-    <ul>
-      <li><a href="/es/mbti/intp/"><img src="/assets/planet/img/intp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTP<small>Curiosidad</small></b>Una curva en el plano te hace pensar en el cauce de un antiguo río.</span></a></li>
-      <li><a href="/es/mbti/istp/"><img src="/assets/planet/img/istp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTP<small>Habilidad práctica</small></b>La maleta se desvía. Giras las ruedas una por una hasta dar con un hilo en el eje.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="16"><legend>Abordo los problemas con análisis lógico</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="15"><legend>Disfruto pensando en ideas abstractas</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="32"><legend>Soy independiente en mis decisiones</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="10"><legend>A menudo soy crítico con mi propio trabajo</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="24"><legend>A menudo elijo enfrentar los desafíos solo</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Muy de acuerdo</span><span>Muy en desacuerdo</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Anterior</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intp" href="/es/mbti/intp/">¿Por qué gira aquí el metro?</a>
-  <a class="say" data-t="istp" href="/es/mbti/istp/">Déjame ver esa rueda.</a>
+  <p class="say" data-t="intp">¿Por qué gira aquí el metro?</p>
+  <p class="say" data-t="istp">Déjame ver esa rueda.</p>
 </section>
 <section class="stop" id="stop3" data-pos="3">
   <div class="card">
     <p class="time">11:30</p>
     <h2>El viejo cine</h2>
     <p>Todo está lleno. ¿Adónde vamos?</p>
-    <ul>
-      <li><a href="/es/mbti/enfp/"><img src="/assets/planet/img/enfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFP<small>Imaginación</small></b>Un amigo se detiene ante un cine antiguo y ya imaginas un papel para cada persona.</span></a></li>
-      <li><a href="/es/mbti/entp/"><img src="/assets/planet/img/entp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTP<small>Ingenio</small></b>Hay colas por todas partes. Propones un concurso para encontrar la calle más tranquila.</span></a></li>
-    </ul>
-    <fieldset data-axis="n"><legend>Entras en un callejón desconocido. ¿Qué notas primero?</legend><label><input type="radio" name="n" value="S"><span>El olor a pan recién hecho</span></label><label><input type="radio" name="n" value="N"><span>La sensación de que hay algo más allá</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="39"><legend>Disfruto imaginando escenarios hipotéticos</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="30"><legend>A menudo me conmueve el arte, la música o la literatura</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="21"><legend>Disfruto aportando energía a las reuniones sociales</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="28"><legend>Me siento seguro al expresar mis ideas</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="26"><legend>Estoy cómodo con infringir las reglas si es necesario</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Muy de acuerdo</span><span>Muy en desacuerdo</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Anterior</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="enfp" href="/es/mbti/enfp/">¿Y si rodamos una peli aquí?</a>
-  <a class="say" data-t="entp" href="/es/mbti/entp/">¿Le damos la vuelta al mapa?</a>
+  <p class="say" data-t="enfp">¿Y si rodamos una peli aquí?</p>
+  <p class="say" data-t="entp">¿Le damos la vuelta al mapa?</p>
 </section>
 <section class="stop" id="stop4" data-pos="4">
   <div class="card">
     <p class="time">13:40</p>
     <h2>El puerto</h2>
     <p>El ferry a la isla está a punto de salir.</p>
-    <ul>
-      <li><a href="/es/mbti/estp/"><img src="/assets/planet/img/estp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTP<small>Iniciativa</small></b>Ves plazas libres, preguntas en taquilla y ganas una hora en la isla.</span></a></li>
-      <li><a href="/es/mbti/entj/"><img src="/assets/planet/img/entj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTJ<small>Decisión</small></b>Seis visitas en una tarde. Recortas el recorrido para dedicar tiempo a la favorita.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="4"><legend>Encuentro fácil acercarme a personas nuevas</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="23"><legend>A menudo soy el primero en presentarme en un grupo</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="3"><legend>Suelo expresar mis opiniones con claridad</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="37"><legend>Confío en mis habilidades</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="29"><legend>Disfruto asumir desafíos sociales</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Muy de acuerdo</span><span>Muy en desacuerdo</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Anterior</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estp" href="/es/mbti/estp/">¿Llegamos al ferry de las doce?</a>
-  <a class="say" data-t="entj" href="/es/mbti/entj/">Si vamos a la isla, ¿qué quitamos?</a>
+  <p class="say" data-t="estp">¿Llegamos al ferry de las doce?</p>
+  <p class="say" data-t="entj">Si vamos a la isla, ¿qué quitamos?</p>
 </section>
 <section class="stop" id="stop5" data-pos="5">
   <div class="card">
     <p class="time">17:05</p>
     <h2>La colina del atardecer</h2>
     <p>El cielo está a punto de cambiar de color.</p>
-    <ul>
-      <li><a href="/es/mbti/intj/"><img src="/assets/planet/img/intj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTJ<small>Previsión</small></b>Calculas la salida desde la hora del atardecer y trazas otra ruta por si falla el autobús.</span></a></li>
-      <li><a href="/es/mbti/infp/"><img src="/assets/planet/img/infp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFP<small>Reflexión</small></b>Una postal de una estación vacía te recuerda un sueño que habías dejado de lado.</span></a></li>
-    </ul>
-    <fieldset data-axis="t"><legend>Una amiga se ha equivocado de camino y se siente mal. ¿Qué le dices?</legend><label><input type="radio" name="t" value="T"><span>«Por aquí aún llegamos a tiempo»</span></label><label><input type="radio" name="t" value="F"><span>«Tranquila, me gustan los desvíos»</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="34"><legend>A menudo me siento ansioso por el futuro</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="14"><legend>Encuentro fácil mantenerme positivo durante las dificultades</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="40"><legend>A menudo me siento ansioso cuando las cosas salen mal</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="27"><legend>Puedo manejar mi nivel de estrés de manera efectiva</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="36"><legend>Me incomoda mantener cosas ocultas a los demás</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Muy de acuerdo</span><span>Muy en desacuerdo</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Anterior</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intj" href="/es/mbti/intj/">¿A qué hora se pone el sol?</a>
-  <a class="say" data-t="infp" href="/es/mbti/infp/">Una postal para mi yo del futuro.</a>
+  <p class="say" data-t="intj">¿A qué hora se pone el sol?</p>
+  <p class="say" data-t="infp">Una postal para mi yo del futuro.</p>
 </section>
 <section class="stop" id="stop6" data-pos="6">
   <div class="card">
     <p class="time">18:40</p>
     <h2>La plaza tras la lluvia</h2>
     <p>Los neones se reflejan en los charcos.</p>
-    <ul>
-      <li><a href="/es/mbti/isfp/"><img src="/assets/planet/img/isfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFP<small>Sensibilidad</small></b>Cuando para la lluvia ves el reflejo rosa de los letreros en el suelo.</span></a></li>
-      <li><a href="/es/mbti/esfp/"><img src="/assets/planet/img/esfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFP<small>Espontaneidad</small></b>Alguien marca el ritmo con el pie y tú conviertes el gesto en un paso de baile.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="8"><legend>Me resulta fácil empatizar con las emociones de los demás</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="33"><legend>Soy conocido por mi personalidad animada</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="17"><legend>A menudo noto pequeños cambios en las emociones de los demás</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="5"><legend>Me siento seguro hablando frente a grupos</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="13"><legend>Me resulta fácil expresar empatía</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Muy de acuerdo</span><span>Muy en desacuerdo</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Anterior</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="isfp" href="/es/mbti/isfp/">Un minuto más con esta luz…</a>
-  <a class="say" data-t="esfp" href="/es/mbti/esfp/">¡Esta me la sé! ¿Bailamos?</a>
+  <p class="say" data-t="isfp">Un minuto más con esta luz…</p>
+  <p class="say" data-t="esfp">¡Esta me la sé! ¿Bailamos?</p>
 </section>
 <section class="stop" id="stop7" data-pos="7">
   <div class="card">
     <p class="time">20:15</p>
     <h2>Cena en la posada</h2>
     <p>Ya estamos todos. Brindamos con té.</p>
-    <ul>
-      <li><a href="/es/mbti/esfj/"><img src="/assets/planet/img/esfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFJ<small>Hospitalidad</small></b>Antes de reservar piensas en quienes llegan tarde y en las opciones sin alcohol.</span></a></li>
-      <li><a href="/es/mbti/isfj/"><img src="/assets/planet/img/isfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFJ<small>Atención</small></b>Tras una larga caminata sorprendes a un amigo con el té que mencionó hace meses.</span></a></li>
-    </ul>
-    <fieldset data-axis="e"><legend>Después de cenar, ¿qué haces en la habitación?</legend><label><input type="radio" name="e" value="E"><span>«¿Otra partida?»</span></label><label><input type="radio" name="e" value="I"><span>Un rato en silencio junto a la ventana</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="9"><legend>Soy sensible a las necesidades de los demás</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="35"><legend>Tiendo a dejar que otros tomen la iniciativa</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="1"><legend>Me siento incómodo al estar rodeado de otras personas</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="25"><legend>Tiendo a ser tranquilo y reservado en entornos sociales</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="38"><legend>Soy cuidadoso al respetar la autoridad</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Muy de acuerdo</span><span>Muy en desacuerdo</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Anterior</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="esfj" href="/es/mbti/esfj/">¿Un sitio donde quepamos todos?</a>
-  <a class="say" data-t="isfj" href="/es/mbti/isfj/">Encontré aquel té que te gustaba.</a>
+  <p class="say" data-t="esfj">¿Un sitio donde quepamos todos?</p>
+  <p class="say" data-t="isfj">Encontré aquel té que te gustaba.</p>
 </section>
 <section class="stop" id="stop8" data-pos="8">
   <div class="card">
     <p class="time">22:30</p>
     <h2>La colina de las estrellas</h2>
     <p>Junto al fuego, las voces se suavizan.</p>
-    <ul>
-      <li><a href="/es/mbti/infj/"><img src="/assets/planet/img/infj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFJ<small>Empatía</small></b>Quien ayer proponía mil planes hoy solo dice que le da igual. Buscas un momento a solas para preguntar.</span></a></li>
-      <li><a href="/es/mbti/enfj/"><img src="/assets/planet/img/enfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFJ<small>Motivación</small></b>Se despeja el cielo y animas a una amiga a mostrar su constelación favorita.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="12"><legend>Mantengo mis asuntos personales en privado</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="18"><legend>Me resulta fácil guardarme las cosas para mí mismo</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="31"><legend>Valoro mi privacidad en entornos sociales</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="22"><legend>Soy cuidadoso al evaluar a las personas antes de confiar en ellas</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="7"><legend>Soy cauteloso con las intenciones de los demás</legend><div class="scale"><button type="button" value="2" aria-label="Muy de acuerdo" title="Muy de acuerdo" aria-pressed="false"></button><button type="button" value="1" aria-label="De acuerdo" title="De acuerdo" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="En desacuerdo" title="En desacuerdo" aria-pressed="false"></button><button type="button" value="-2" aria-label="Muy en desacuerdo" title="Muy en desacuerdo" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Muy de acuerdo</span><span>Muy en desacuerdo</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Anterior</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="infj" href="/es/mbti/infj/">¿Te apetece descansar un rato?</a>
-  <a class="say" data-t="enfj" href="/es/mbti/enfj/">¡Cuéntales lo de las estrellas!</a>
+  <p class="say" data-t="infj">¿Te apetece descansar un rato?</p>
+  <p class="say" data-t="enfj">¡Cuéntales lo de las estrellas!</p>
 </section>
 <section class="finale" id="hoshizora" data-pos="9">
   <div>
     <h2>Tus respuestas forman una constelación.</h2>
-    <svg id="sky" viewBox="0 0 640 190" role="img" aria-label="Constelación formada por cuatro respuestas"></svg>
-    <div id="result" aria-live="polite"><p>Responde a las cuatro preguntas del viaje y tus estrellas se encenderán aquí.</p></div>
-    <p class="go"><a class="btn" href="/test.html?lang=es">Comprobarlo con el test completo</a><button class="txt" id="again" type="button">Repetir el viaje</button></p>
+    <svg id="sky" viewBox="0 0 640 140" aria-hidden="true"></svg>
+    <div id="result" aria-live="polite"><p>Preguntas que faltan para saber quién se parece más a ti: 40.</p></div>
+    <p class="go"><a class="btn next" href="#stop1">Hacer el test viajando</a><button class="txt" id="again" type="button">Repetir el viaje</button></p>
   </div>
 </section>
 </div>
@@ -246,7 +283,7 @@
   </nav></div>
   <nav class="langs" aria-label="Languages"><a href="/en/" lang="en">English</a><a href="/ja/" lang="ja">日本語</a><a href="/ko/" lang="ko">한국어</a><a href="/zh/" lang="zh">简体中文</a><a href="/zh_hant/" lang="zh-Hant">繁體中文</a><a href="/fr/" lang="fr">Français</a><a href="/es/" lang="es">Español</a><a href="/de/" lang="de">Deutsch</a><a href="/pt/" lang="pt">Português</a><a href="/it/" lang="it">Italiano</a><a href="/id/" lang="id">Bahasa Indonesia</a><a href="/hi/" lang="hi">हिन्दी</a><a href="/ar/" lang="ar">العربية</a></nav>
 </footer>
-<script type="application/json" id="strings">{"lang":"es","rtl":false,"names":{"estj":"Organización","istj":"Rigor","intp":"Curiosidad","istp":"Habilidad práctica","enfp":"Imaginación","entp":"Ingenio","estp":"Iniciativa","entj":"Decisión","intj":"Previsión","infp":"Reflexión","isfp":"Sensibilidad","esfp":"Espontaneidad","esfj":"Hospitalidad","isfj":"Atención","infj":"Empatía","enfj":"Motivación"},"signs":{"station":"PRIMERA PARADA","cinema":"CINE","shop":"RECUERDOS","cafe":"CAFE","music":"LIVE"},"letters":{"E":"hacia fuera","I":"hacia dentro","S":"detalles","N":"intuición","T":"lógica","F":"corazón","J":"plan","P":"improvisar"},"comma":", ","both":"{p} en común","and":"{p} y {q}","result":"\u003ch3>Tu compañía de viaje: {type}\u003c/h3>\u003cp>Son solo cuatro preguntas y el ánimo de hoy. \u003ca href=\"{url}\">Visitar a {type}\u003c/a>\u003c/p>","left":"\u003cp>Faltan {n} respuestas para completar tu constelación: {places}.\u003c/p>","left1":"\u003cp>Falta una respuesta para completar tu constelación: {places}.\u003c/p>","axes":[["Recargáis energía de la misma forma","Podéis enseñaros lo bueno del bullicio y de la calma"],["Empezáis a hablar desde el mismo punto","Juntos veis los detalles y el conjunto"],["Os convencen las mismas razones","Uno aporta justicia y el otro, cariño"],["Os gusta el mismo ritmo","Un plan seguro y algún desvío en el mismo viaje"]]}</script>
+<script type="application/json" id="strings">{"lang":"es","rtl":false,"names":{"estj":"Organización","istj":"Rigor","intp":"Curiosidad","istp":"Habilidad práctica","enfp":"Imaginación","entp":"Ingenio","estp":"Iniciativa","entj":"Decisión","intj":"Previsión","infp":"Reflexión","isfp":"Sensibilidad","esfp":"Espontaneidad","esfj":"Hospitalidad","isfj":"Atención","infj":"Empatía","enfj":"Motivación"},"signs":{"station":"PRIMERA PARADA","cinema":"CINE","shop":"RECUERDOS","cafe":"CAFE","music":"LIVE"},"letters":{"E":"hacia fuera","I":"hacia dentro","S":"detalles","N":"intuición","T":"lógica","F":"corazón","J":"plan","P":"improvisar"},"both":"{p} en común","and":"{p} y {q}","result":"Tu compañía de viaje: {type}","visit":"Visitar a {type}","axes":[["Recargáis energía de la misma forma","Podéis enseñaros lo bueno del bullicio y de la calma"],["Empezáis a hablar desde el mismo punto","Juntos veis los detalles y el conjunto"],["Os convencen las mismas razones","Uno aporta justicia y el otro, cariño"],["Os gusta el mismo ritmo","Un plan seguro y algún desvío en el mismo viaje"]],"go":"Hacer el test viajando","cont":"Seguir el viaje","left":"Preguntas que faltan para saber quién se parece más a ti: {n}.","note":"Elegido a partir de tus 40 respuestas. En los resultados también verás cómo trabajas y aprendes.","detail":"Ver mis resultados completos","reset":"¿Volver a empezar?"}</script>
 <script type="module" src="/assets/planet/home.js"></script>
 </body>
 </html>

@@ -64,8 +64,8 @@
 <section class="hero" data-pos="0">
   <div>
     <h1>Meet your<br>inner self.</h1>
-    <p>Sixteen personality types share one small planet. Travel from morning to starry night, meet someone a lot like you, then take the free personality test.</p>
-    <p class="go"><a class="btn" href="#stop1">Start the trip</a><a class="txt" href="/test.html?lang=en">Skip to the test (40 questions, 5 min)</a></p>
+    <p>A free personality test you answer while traveling a small planet. Eight places, five questions each, 40 in all. At the end, you’ll learn which of its 16 residents is most like you.</p>
+    <p class="go"><a class="btn next" href="#stop1">Take the test as a trip</a><a class="txt" href="/test.html?lang=en">Just the questions (5 min)</a></p>
   </div>
 </section>
 
@@ -74,115 +74,152 @@
     <p class="time">7:52</p>
     <h2>First Stop station</h2>
     <p>Everyone’s on the platform. Eight minutes to go.</p>
-    <ul>
-      <li><a href="/en/mbti/estj/"><img src="/assets/planet/img/estj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTJ<small>The Executive</small></b>Sees at once who should do what.</span></a></li>
-      <li><a href="/en/mbti/istj/"><img src="/assets/planet/img/istj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTJ<small>The Logistician</small></b>Has already read the timetable’s footnote.</span></a></li>
-    </ul>
-    <fieldset data-axis="j"><legend>What goes in your bag first?</legend><label><input type="radio" name="j" value="J"><span>A list of places I want to see</span></label><label><input type="radio" name="j" value="P"><span>A big empty tote, for whatever I find</span></label></fieldset>
+    <p class="cast">Sixteen residents live here, each with a different personality type.</p>
+    <div class="ask">
+      <fieldset class="cur" data-q="20"><legend>I am detail-oriented and thorough</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="2"><legend>I prefer to follow established rules</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="19"><legend>I work to meet high standards in everything I do</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="11"><legend>I feel uneasy when I break established rules</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="6"><legend>I feel excited by changes in my routine</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Strongly Agree</span><span>Strongly Disagree</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Previous</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estj" href="/en/mbti/estj/">I’ll get tickets. Seats?</a>
-  <a class="say" data-t="istj" href="/en/mbti/istj/">Last train’s earlier on Saturdays.</a>
+  <p class="say" data-t="estj">I’ll get tickets. Seats?</p>
+  <p class="say" data-t="istj">Last train’s earlier on Saturdays.</p>
 </section>
 <section class="stop" id="stop2" data-pos="2">
   <div class="card">
     <p class="time">9:10</p>
     <h2>By the route map</h2>
     <p>Even a change of trains has something to look into.</p>
-    <ul>
-      <li><a href="/en/mbti/intp/"><img src="/assets/planet/img/intp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTP<small>The Logician</small></b>Builds and tests explanations for fun.</span></a></li>
-      <li><a href="/en/mbti/istp/"><img src="/assets/planet/img/istp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTP<small>The Virtuoso</small></b>Tests one part at a time to find the fault.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="16"><legend>I approach problems with logical analysis</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="15"><legend>I enjoy thinking about abstract ideas</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="32"><legend>I am independent in my decisions</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="10"><legend>I am often critical of my own work</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="24"><legend>I often choose to handle challenges alone</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Strongly Agree</span><span>Strongly Disagree</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Previous</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intp" href="/en/mbti/intp/">Why does the line bend here?</a>
-  <a class="say" data-t="istp" href="/en/mbti/istp/">Can I see that wheel?</a>
+  <p class="say" data-t="intp">Why does the line bend here?</p>
+  <p class="say" data-t="istp">Can I see that wheel?</p>
 </section>
 <section class="stop" id="stop3" data-pos="3">
   <div class="card">
     <p class="time">11:30</p>
     <h2>The old cinema</h2>
     <p>Every landmark is packed. Where to instead?</p>
-    <ul>
-      <li><a href="/en/mbti/enfp/"><img src="/assets/planet/img/enfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFP<small>The Campaigner</small></b>Turns a flicker of interest into a game.</span></a></li>
-      <li><a href="/en/mbti/entp/"><img src="/assets/planet/img/entp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTP<small>The Debater</small></b>When a plan stalls, changes the question.</span></a></li>
-    </ul>
-    <fieldset data-axis="n"><legend>You turn down an unknown alley. What do you notice first?</legend><label><input type="radio" name="n" value="S"><span>The smell of fresh bread nearby</span></label><label><input type="radio" name="n" value="N"><span>A hunch there’s something further on</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="39"><legend>I enjoy imagining hypothetical scenarios</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="30"><legend>I am often moved by art, music, or literature</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="21"><legend>I enjoy bringing energy to social gatherings</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="28"><legend>I am confident when expressing my ideas</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="26"><legend>I am comfortable bending the rules if necessary</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Strongly Agree</span><span>Strongly Disagree</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Previous</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="enfp" href="/en/mbti/enfp/">What if we shot a movie here?</a>
-  <a class="say" data-t="entp" href="/en/mbti/entp/">What if we flip the map?</a>
+  <p class="say" data-t="enfp">What if we shot a movie here?</p>
+  <p class="say" data-t="entp">What if we flip the map?</p>
 </section>
 <section class="stop" id="stop4" data-pos="4">
   <div class="card">
     <p class="time">13:40</p>
     <h2>The harbor</h2>
     <p>The island ferry is about to leave.</p>
-    <ul>
-      <li><a href="/en/mbti/estp/"><img src="/assets/planet/img/estp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTP<small>The Entrepreneur</small></b>Learns fast by acting on what’s there.</span></a></li>
-      <li><a href="/en/mbti/entj/"><img src="/assets/planet/img/entj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTJ<small>The Commander</small></b>Trims the route to protect what matters.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="4"><legend>I find it easy to approach new people</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="23"><legend>I am often the first to introduce myself in a group</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="3"><legend>I am quick to assert my opinions</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="37"><legend>I am confident in my abilities</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="29"><legend>I enjoy taking on social challenges</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Strongly Agree</span><span>Strongly Disagree</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Previous</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estp" href="/en/mbti/estp/">Could we catch that ferry?</a>
-  <a class="say" data-t="entj" href="/en/mbti/entj/">What can we skip for the island?</a>
+  <p class="say" data-t="estp">Could we catch that ferry?</p>
+  <p class="say" data-t="entj">What can we skip for the island?</p>
 </section>
 <section class="stop" id="stop5" data-pos="5">
   <div class="card">
     <p class="time">17:05</p>
     <h2>Sunset hill</h2>
     <p>The sky is about to change color.</p>
-    <ul>
-      <li><a href="/en/mbti/intj/"><img src="/assets/planet/img/intj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTJ<small>The Architect</small></b>Plans several moves ahead for one moment.</span></a></li>
-      <li><a href="/en/mbti/infp/"><img src="/assets/planet/img/infp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFP<small>The Mediator</small></b>Finds meaning in ordinary objects.</span></a></li>
-    </ul>
-    <fieldset data-axis="t"><legend>A friend got everyone lost and feels bad. What do you say first?</legend><label><input type="radio" name="t" value="T"><span>“This road still gets us there in time.”</span></label><label><input type="radio" name="t" value="F"><span>“It’s fine, I like a detour.”</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="34"><legend>I often feel anxious about the future</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="14"><legend>I find it easy to stay positive during difficulties</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="40"><legend>I often feel anxious when things go wrong</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="27"><legend>I can manage my stress levels effectively</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="36"><legend>I am uncomfortable keeping things hidden from others</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Strongly Agree</span><span>Strongly Disagree</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Previous</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intj" href="/en/mbti/intj/">Let’s work back from sunset.</a>
-  <a class="say" data-t="infp" href="/en/mbti/infp/">A postcard to my future self?</a>
+  <p class="say" data-t="intj">Let’s work back from sunset.</p>
+  <p class="say" data-t="infp">A postcard to my future self?</p>
 </section>
 <section class="stop" id="stop6" data-pos="6">
   <div class="card">
     <p class="time">18:40</p>
     <h2>The square after rain</h2>
     <p>Neon signs ripple in the puddles.</p>
-    <ul>
-      <li><a href="/en/mbti/isfp/"><img src="/assets/planet/img/isfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFP<small>The Adventurer</small></b>Shares feelings through color and sound.</span></a></li>
-      <li><a href="/en/mbti/esfp/"><img src="/assets/planet/img/esfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFP<small>The Entertainer</small></b>Shares the moment before a word is said.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="8"><legend>I find it easy to empathize with others' emotions</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="33"><legend>I am known for my lively personality</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="17"><legend>I often notice small changes in others' emotions</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="5"><legend>I feel confident speaking in front of groups</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="13"><legend>I find it easy to express empathy</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Strongly Agree</span><span>Strongly Disagree</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Previous</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="isfp" href="/en/mbti/isfp/">Can we stay for this light?</a>
-  <a class="say" data-t="esfp" href="/en/mbti/esfp/">I know this song!</a>
+  <p class="say" data-t="isfp">Can we stay for this light?</p>
+  <p class="say" data-t="esfp">I know this song!</p>
 </section>
 <section class="stop" id="stop7" data-pos="7">
   <div class="card">
     <p class="time">20:15</p>
     <h2>Dinner at the inn</h2>
     <p>All here at last. Cheers, with teacups.</p>
-    <ul>
-      <li><a href="/en/mbti/esfj/"><img src="/assets/planet/img/esfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFJ<small>The Consul</small></b>Weaves individual needs into one plan.</span></a></li>
-      <li><a href="/en/mbti/isfj/"><img src="/assets/planet/img/isfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFJ<small>The Defender</small></b>Remembers small things and acts on them.</span></a></li>
-    </ul>
-    <fieldset data-axis="e"><legend>After dinner, back at the room?</legend><label><input type="radio" name="e" value="E"><span>“One more game, anyone?”</span></label><label><input type="radio" name="e" value="I"><span>A quiet seat by the window</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="9"><legend>I am sensitive to the needs of others</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="35"><legend>I tend to let others take the lead</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="1"><legend>I feel uncomfortable being around others</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="25"><legend>I tend to be quiet and reserved in social settings</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="38"><legend>I am careful to respect authority</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Strongly Agree</span><span>Strongly Disagree</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Previous</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="esfj" href="/en/mbti/esfj/">Let’s find a table for everyone.</a>
-  <a class="say" data-t="isfj" href="/en/mbti/isfj/">I found that tea you liked.</a>
+  <p class="say" data-t="esfj">Let’s find a table for everyone.</p>
+  <p class="say" data-t="isfj">I found that tea you liked.</p>
 </section>
 <section class="stop" id="stop8" data-pos="8">
   <div class="card">
     <p class="time">22:30</p>
     <h2>Stargazing hill</h2>
     <p>By the campfire, voices get a little softer.</p>
-    <ul>
-      <li><a href="/en/mbti/infj/"><img src="/assets/planet/img/infj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFJ<small>The Advocate</small></b>Notices the change, and asks quietly.</span></a></li>
-      <li><a href="/en/mbti/enfj/"><img src="/assets/planet/img/enfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFJ<small>The Protagonist</small></b>Knows who has something to share.</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="12"><legend>I keep my personal matters private</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="18"><legend>I find it easy to keep things to myself</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="31"><legend>I value my privacy in social settings</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="22"><legend>I am careful to assess people before trusting them</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="7"><legend>I am cautious about others' intentions</legend><div class="scale"><button type="button" value="2" aria-label="Strongly Agree" title="Strongly Agree" aria-pressed="false"></button><button type="button" value="1" aria-label="Agree" title="Agree" aria-pressed="false"></button><button type="button" value="0" aria-label="Neutral" title="Neutral" aria-pressed="false"></button><button type="button" value="-1" aria-label="Disagree" title="Disagree" aria-pressed="false"></button><button type="button" value="-2" aria-label="Strongly Disagree" title="Strongly Disagree" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>Strongly Agree</span><span>Strongly Disagree</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">Previous</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="infj" href="/en/mbti/infj/">Would a break feel good?</a>
-  <a class="say" data-t="enfj" href="/en/mbti/enfj/">Tell them about the stars!</a>
+  <p class="say" data-t="infj">Would a break feel good?</p>
+  <p class="say" data-t="enfj">Tell them about the stars!</p>
 </section>
 <section class="finale" id="hoshizora" data-pos="9">
   <div>
     <h2>Your answers become a constellation.</h2>
-    <svg id="sky" viewBox="0 0 640 190" role="img" aria-label="A constellation made from four answers"></svg>
-    <div id="result" aria-live="polite"><p>Answer the four questions along the way and your stars light up here.</p></div>
-    <p class="go"><a class="btn" href="/test.html?lang=en">Check it with the full test</a><button class="txt" id="again" type="button">Start over</button></p>
+    <svg id="sky" viewBox="0 0 640 140" aria-hidden="true"></svg>
+    <div id="result" aria-live="polite"><p>40 more to go before you learn who’s most like you.</p></div>
+    <p class="go"><a class="btn next" href="#stop1">Take the test as a trip</a><button class="txt" id="again" type="button">Start over</button></p>
   </div>
 </section>
 </div>
@@ -251,7 +288,7 @@
   </nav></div>
   <nav class="langs" aria-label="Languages"><a href="/en/" lang="en">English</a><a href="/ja/" lang="ja">日本語</a><a href="/ko/" lang="ko">한국어</a><a href="/zh/" lang="zh">简体中文</a><a href="/zh_hant/" lang="zh-Hant">繁體中文</a><a href="/fr/" lang="fr">Français</a><a href="/es/" lang="es">Español</a><a href="/de/" lang="de">Deutsch</a><a href="/pt/" lang="pt">Português</a><a href="/it/" lang="it">Italiano</a><a href="/id/" lang="id">Bahasa Indonesia</a><a href="/hi/" lang="hi">हिन्दी</a><a href="/ar/" lang="ar">العربية</a></nav>
 </footer>
-<script type="application/json" id="strings">{"lang":"en","names":{"estj":"The Executive","istj":"The Logistician","intp":"The Logician","istp":"The Virtuoso","enfp":"The Campaigner","entp":"The Debater","estp":"The Entrepreneur","entj":"The Commander","intj":"The Architect","infp":"The Mediator","isfp":"The Adventurer","esfp":"The Entertainer","esfj":"The Consul","isfj":"The Defender","infj":"The Advocate","enfj":"The Protagonist"},"signs":{"station":"FIRST STOP","cinema":"CINEMA","shop":"GIFTS","cafe":"CAFE","music":"LIVE"},"letters":{"E":"outward","I":"inward","S":"details","N":"hunches","T":"reason","F":"feeling","J":"plan","P":"improvise"},"comma":", ","both":"Both {p}","and":"{p} and {q}","result":"\u003ch3>You’re traveling with {type}, {name}\u003c/h3>\u003cp>Just four questions, and just today’s mood. \u003ca href=\"{url}\">Visit {type}\u003c/a>\u003c/p>","left":"\u003cp>{n} more answers complete your constellation: {places}.\u003c/p>","left1":"\u003cp>One more answer completes your constellation: {places}.\u003c/p>","axes":[["You recharge in the same way","You can show each other the fun in noise and in quiet"],["You start conversations from the same place","Together you see the details and the big picture"],["The same things settle your decisions","One brings fairness, the other brings kindness"],["You like the same pace","One trip gets both a safe plan and a detour"]]}</script>
+<script type="application/json" id="strings">{"lang":"en","names":{"estj":"The Executive","istj":"The Logistician","intp":"The Logician","istp":"The Virtuoso","enfp":"The Campaigner","entp":"The Debater","estp":"The Entrepreneur","entj":"The Commander","intj":"The Architect","infp":"The Mediator","isfp":"The Adventurer","esfp":"The Entertainer","esfj":"The Consul","isfj":"The Defender","infj":"The Advocate","enfj":"The Protagonist"},"signs":{"station":"FIRST STOP","cinema":"CINEMA","shop":"GIFTS","cafe":"CAFE","music":"LIVE"},"letters":{"E":"outward","I":"inward","S":"details","N":"hunches","T":"reason","F":"feeling","J":"plan","P":"improvise"},"both":"Both {p}","and":"{p} and {q}","result":"You’re traveling with {type}, {name}","visit":"Visit {type}","axes":[["You recharge in the same way","You can show each other the fun in noise and in quiet"],["You start conversations from the same place","Together you see the details and the big picture"],["The same things settle your decisions","One brings fairness, the other brings kindness"],["You like the same pace","One trip gets both a safe plan and a detour"]],"go":"Take the test as a trip","cont":"Continue the trip","left":"{n} more to go before you learn who’s most like you.","note":"Chosen from your 40 answers. The results page also covers how you work and learn.","detail":"See your full results","reset":"Do you want to reset the assessment from the beginning?"}</script>
 <script type="module" src="/assets/planet/home.js"></script>
 </body>
 </html>

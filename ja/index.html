@@ -54,8 +54,8 @@
 <section class="hero" data-pos="0">
   <div>
     <h1>知らない自分に、<br>会いにいこう。</h1>
-    <p>16の性格タイプが暮らす、小さな星へ。朝の駅から夜の星空まで旅して、あなたに似た誰かに出会う無料の性格診断です。</p>
-    <p class="go"><a class="btn" href="#stop1">旅に出る</a><a class="txt" href="/test.html?lang=ja">すぐ診断する(40問・約5分)</a></p>
+    <p>小さな星を旅しながら答える、無料の性格診断です。8つの場所で5問ずつ、全部で40問。旅の終わりに、16人の住人のうち誰があなたに近いかが分かります。</p>
+    <p class="go"><a class="btn next" href="#stop1">旅しながら診断する</a><a class="txt" href="/test.html?lang=ja">質問だけに答える(約5分)</a></p>
   </div>
 </section>
 
@@ -64,115 +64,152 @@
     <p class="time">7:52</p>
     <h2>はじまり駅</h2>
     <p>ホームに集合。発車まで、あと8分。</p>
-    <ul>
-      <li><a href="/ja/mbti/estj/"><img src="/assets/planet/img/estj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTJ<small>管理者</small></b>誰が何をすれば間に合うかが、すぐ見えてくる。</span></a></li>
-      <li><a href="/ja/mbti/istj/"><img src="/assets/planet/img/istj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTJ<small>管理者</small></b>時刻表の隅の小さな注記に、もう気づいている。</span></a></li>
-    </ul>
-    <fieldset data-axis="j"><legend>旅の朝。かばんに最初に入れたのは？</legend><label><input type="radio" name="j" value="J"><span>行きたい場所を書いたメモ</span></label><label><input type="radio" name="j" value="P"><span>なんでも入る、大きな空き袋</span></label></fieldset>
+    <p class="cast">住人たちは16人。それぞれが、ちがう性格タイプです。</p>
+    <div class="ask">
+      <fieldset class="cur" data-q="20"><legend>私は細部に注意を払い丁寧に物事を行う</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="2"><legend>定められたルールに従うことを好む</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="19"><legend>常に高い基準を満たすよう努力している</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="11"><legend>定められたルールを破ると落ち着かない</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="6"><legend>日常の変化にワクワクする</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>強く同意</span><span>強く反対</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">前へ</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estj" href="/ja/mbti/estj/">切符は私。席、お願い！</a>
-  <a class="say" data-t="istj" href="/ja/mbti/istj/">帰りの最終、土曜は早いよ</a>
+  <p class="say" data-t="estj">切符は私。席、お願い！</p>
+  <p class="say" data-t="istj">帰りの最終、土曜は早いよ</p>
 </section>
 <section class="stop" id="stop2" data-pos="2">
   <div class="card">
     <p class="time">9:10</p>
     <h2>路線図のまえ</h2>
     <p>乗り換えのすきまにも、気になることは見つかる。</p>
-    <ul>
-      <li><a href="/ja/mbti/intp/"><img src="/assets/planet/img/intp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTP<small>論理学者</small></b>昔の川の跡？ 腑に落ちるまで仮説を組み立てる。</span></a></li>
-      <li><a href="/ja/mbti/istp/"><img src="/assets/planet/img/istp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISTP<small>職人</small></b>手を動かし、違いを確かめながら原因を絞る。</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="16"><legend>論理的に問題を分析する傾向がある</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="15"><legend>抽象的なアイデアを考えるのが好きだ</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="32"><legend>私は意思決定において自立している</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="10"><legend>自分の仕事に対してよく批判的になる</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="24"><legend>私は課題に一人で取り組むことをよく選ぶ</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>強く同意</span><span>強く反対</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">前へ</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intp" href="/ja/mbti/intp/">この路線、なぜここで曲がる？</a>
-  <a class="say" data-t="istp" href="/ja/mbti/istp/">その車輪、ちょっと見せて</a>
+  <p class="say" data-t="intp">この路線、なぜここで曲がる？</p>
+  <p class="say" data-t="istp">その車輪、ちょっと見せて</p>
 </section>
 <section class="stop" id="stop3" data-pos="3">
   <div class="card">
     <p class="time">11:30</p>
     <h2>名画座のある街</h2>
     <p>定番はどこも混雑中。さて、どこへ行こう。</p>
-    <ul>
-      <li><a href="/ja/mbti/enfp/"><img src="/assets/planet/img/enfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFP<small>キャンペーナー</small></b>誰かの小さな「好き」を、みんなの遊びに変える。</span></a></li>
-      <li><a href="/ja/mbti/entp/"><img src="/assets/planet/img/entp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTP<small>討論者</small></b>行き詰まったら、問いそのものをひっくり返す。</span></a></li>
-    </ul>
-    <fieldset data-axis="n"><legend>知らない路地に入った。先に気づくのは？</legend><label><input type="radio" name="n" value="S"><span>どこかから届く、焼きたての匂い</span></label><label><input type="radio" name="n" value="N"><span>この先に何かありそう、という予感</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="39"><legend>私は仮のシナリオを想像するのが好きだ</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="30"><legend>私は芸術や音楽、文学に感動することが多い</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="21"><legend>私は社交的な場に活気をもたらすことを楽しむ</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="28"><legend>自分の考えを表現することに自信がある</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="26"><legend>必要に応じてルールを曲げることに抵抗はない</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>強く同意</span><span>強く反対</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">前へ</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="enfp" href="/ja/mbti/enfp/">この街で映画を撮るなら？</a>
-  <a class="say" data-t="entp" href="/ja/mbti/entp/">地図を逆さにしてみない？</a>
+  <p class="say" data-t="enfp">この街で映画を撮るなら？</p>
+  <p class="say" data-t="entp">地図を逆さにしてみない？</p>
 </section>
 <section class="stop" id="stop4" data-pos="4">
   <div class="card">
     <p class="time">13:40</p>
     <h2>みなと</h2>
     <p>島へ渡る船が、もうすぐ出る。</p>
-    <ul>
-      <li><a href="/ja/mbti/estp/"><img src="/assets/planet/img/estp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESTP<small>起業家</small></b>動きながら確かめて、選択肢を増やしていく。</span></a></li>
-      <li><a href="/ja/mbti/entj/"><img src="/assets/planet/img/entj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENTJ<small>指揮官</small></b>いちばん大事なものを軸に、時間を作り出す。</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="4"><legend>新しい人に話しかけるのは簡単だと感じる</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="23"><legend>私はグループで最初に自己紹介することが多い</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="3"><legend>自分の意見をはっきりと伝えることが多い</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="37"><legend>私は自分の能力に自信がある</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="29"><legend>社交的な挑戦に取り組むのが好きだ</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>強く同意</span><span>強く反対</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">前へ</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="estp" href="/ja/mbti/estp/">一本早い船、まだ乗れるかも</a>
-  <a class="say" data-t="entj" href="/ja/mbti/entj/">島に行くなら、何を削ろう？</a>
+  <p class="say" data-t="estp">一本早い船、まだ乗れるかも</p>
+  <p class="say" data-t="entj">島に行くなら、何を削ろう？</p>
 </section>
 <section class="stop" id="stop5" data-pos="5">
   <div class="card">
     <p class="time">17:05</p>
     <h2>夕日の丘</h2>
     <p>空の色が変わるまで、あと少し。</p>
-    <ul>
-      <li><a href="/ja/mbti/intj/"><img src="/assets/planet/img/intj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INTJ<small>建築家</small></b>大切な一瞬のために、先回りして道筋を描く。</span></a></li>
-      <li><a href="/ja/mbti/infp/"><img src="/assets/planet/img/infp.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFP<small>仲介者</small></b>何気ない出来事に、大切な意味を見つける。</span></a></li>
-    </ul>
-    <fieldset data-axis="t"><legend>友だちが道を間違えて、しょんぼり。最初のひと言は？</legend><label><input type="radio" name="t" value="T"><span>「この道なら、まだ間に合うよ」</span></label><label><input type="radio" name="t" value="F"><span>「大丈夫、寄り道も楽しいよ」</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="34"><legend>私は将来について不安を感じることが多い</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="14"><legend>困難なときでも前向きでいられる</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="40"><legend>物事がうまくいかないと不安を感じることが多い</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="27"><legend>私はストレスを効果的に管理できる</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="36"><legend>他人に隠し事をするのは気が引ける</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>強く同意</span><span>強く反対</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">前へ</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="intj" href="/ja/mbti/intj/">夕日から逆算しよう</a>
-  <a class="say" data-t="infp" href="/ja/mbti/infp/">未来の自分に手紙を書こう</a>
+  <p class="say" data-t="intj">夕日から逆算しよう</p>
+  <p class="say" data-t="infp">未来の自分に手紙を書こう</p>
 </section>
 <section class="stop" id="stop6" data-pos="6">
   <div class="card">
     <p class="time">18:40</p>
     <h2>雨上がりの広場</h2>
     <p>夕立のあと、水たまりにネオンが映る。</p>
-    <ul>
-      <li><a href="/ja/mbti/isfp/"><img src="/assets/planet/img/isfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFP<small>冒険家</small></b>言葉にしづらい気持ちを、色や音で伝える。</span></a></li>
-      <li><a href="/ja/mbti/esfp/"><img src="/assets/planet/img/esfp.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFP<small>エンターテイナー</small></b>言葉を交わす前に、一緒に楽しむきっかけを作る。</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="8"><legend>他人の感情に共感しやすい</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="33"><legend>私は活発な性格で知られている</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="17"><legend>他人の感情の小さな変化によく気づく</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="5"><legend>集団の前で話すことに自信がある</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="13"><legend>共感を表現するのが得意だ</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>強く同意</span><span>強く反対</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">前へ</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="isfp" href="/ja/mbti/isfp/">この光、あと少し見てたい</a>
-  <a class="say" data-t="esfp" href="/ja/mbti/esfp/">今の曲、みんなで踊ろう！</a>
+  <p class="say" data-t="isfp">この光、あと少し見てたい</p>
+  <p class="say" data-t="esfp">今の曲、みんなで踊ろう！</p>
 </section>
 <section class="stop" id="stop7" data-pos="7">
   <div class="card">
     <p class="time">20:15</p>
     <h2>宿の夕ごはん</h2>
     <p>全員そろって、湯のみで乾杯。</p>
-    <ul>
-      <li><a href="/ja/mbti/esfj/"><img src="/assets/planet/img/esfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ESFJ<small>領事</small></b>一人ひとりの事情をつないで、輪を作る。</span></a></li>
-      <li><a href="/ja/mbti/isfj/"><img src="/assets/planet/img/isfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ISFJ<small>擁護者</small></b>何気ない会話を覚えていて、気遣いを形にする。</span></a></li>
-    </ul>
-    <fieldset data-axis="e"><legend>夕ごはんのあと、部屋に戻ったら？</legend><label><input type="radio" name="e" value="E"><span>「もうひと遊び、しない？」</span></label><label><input type="radio" name="e" value="I"><span>窓辺でひとり、今日を思い返す</span></label></fieldset>
+    <div class="ask">
+      <fieldset class="cur" data-q="9"><legend>他人のニーズに敏感だ</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="35"><legend>私は他人に主導権を任せる傾向がある</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="1"><legend>他人と一緒にいると居心地が悪く感じる</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="25"><legend>私は社交の場では静かで控えめな傾向がある</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="38"><legend>私は権威を尊重することに気をつけている</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>強く同意</span><span>強く反対</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">前へ</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="esfj" href="/ja/mbti/esfj/">全員で乾杯できる店にしよう</a>
-  <a class="say" data-t="isfj" href="/ja/mbti/isfj/">前に好きって言ってたお茶だよ</a>
+  <p class="say" data-t="esfj">全員で乾杯できる店にしよう</p>
+  <p class="say" data-t="isfj">前に好きって言ってたお茶だよ</p>
 </section>
 <section class="stop" id="stop8" data-pos="8">
   <div class="card">
     <p class="time">22:30</p>
     <h2>星見の丘</h2>
     <p>たき火のそばで、声が少し小さくなる。</p>
-    <ul>
-      <li><a href="/ja/mbti/infj/"><img src="/assets/planet/img/infj.webp" alt="" width="64" height="64" loading="lazy"><span><b>INFJ<small>提唱者</small></b>言葉の奥にある気持ちを想像して、そっと確かめる。</span></a></li>
-      <li><a href="/ja/mbti/enfj/"><img src="/assets/planet/img/enfj.webp" alt="" width="64" height="64" loading="lazy"><span><b>ENFJ<small>教師</small></b>誰のどんな一面が輝きそうか、よく見ている。</span></a></li>
-    </ul>
+    <div class="ask">
+      <fieldset class="cur" data-q="12"><legend>個人的なことは秘密にしておく</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="18"><legend>自分のことを秘密にしておくのが簡単だ</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="31"><legend>私は社交の場でのプライバシーを大切にする</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="22"><legend>人を信頼する前に慎重に見極める</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <fieldset data-q="7"><legend>他人の意図には慎重である</legend><div class="scale"><button type="button" value="2" aria-label="強く同意" title="強く同意" aria-pressed="false"></button><button type="button" value="1" aria-label="同意" title="同意" aria-pressed="false"></button><button type="button" value="0" aria-label="どちらでもない" title="どちらでもない" aria-pressed="false"></button><button type="button" value="-1" aria-label="反対" title="反対" aria-pressed="false"></button><button type="button" value="-2" aria-label="強く反対" title="強く反対" aria-pressed="false"></button></div></fieldset>
+      <p class="ends" aria-hidden="true"><span>強く同意</span><span>強く反対</span></p>
+    </div>
+    <p class="step"><button type="button" class="txt prev">前へ</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" dir="ltr">0 / 40</span></p>
   </div>
-  <a class="say" data-t="infj" href="/ja/mbti/infj/">本当は、少し休みたい？</a>
-  <a class="say" data-t="enfj" href="/ja/mbti/enfj/">あの話、みんなにも聞かせて</a>
+  <p class="say" data-t="infj">本当は、少し休みたい？</p>
+  <p class="say" data-t="enfj">あの話、みんなにも聞かせて</p>
 </section>
 <section class="finale" id="hoshizora" data-pos="9">
   <div>
     <h2>選んだ答えが、星座になる。</h2>
-    <svg id="sky" viewBox="0 0 640 190" role="img" aria-label="4つの答えでできた星座"></svg>
-    <div id="result" aria-live="polite"><p>旅の途中の4つの質問に答えると、ここに星がともります。</p></div>
-    <p class="go"><a class="btn" href="/test.html?lang=ja">40問の本診断で確かめる</a><button class="txt" id="again" type="button">旅をやり直す</button></p>
+    <svg id="sky" viewBox="0 0 640 140" aria-hidden="true"></svg>
+    <div id="result" aria-live="polite"><p>あと40問で、あなたに近い住人が分かります。</p></div>
+    <p class="go"><a class="btn next" href="#stop1">旅しながら診断する</a><button class="txt" id="again" type="button">旅をやり直す</button></p>
   </div>
 </section>
 </div>
@@ -241,7 +278,7 @@
   </nav></div>
   <nav class="langs" aria-label="言語"><a href="/en/" lang="en">English</a><a href="/ja/" lang="ja">日本語</a><a href="/ko/" lang="ko">한국어</a><a href="/zh/" lang="zh">简体中文</a><a href="/zh_hant/" lang="zh-Hant">繁體中文</a><a href="/fr/" lang="fr">Français</a><a href="/es/" lang="es">Español</a><a href="/de/" lang="de">Deutsch</a><a href="/pt/" lang="pt">Português</a><a href="/it/" lang="it">Italiano</a><a href="/id/" lang="id">Bahasa Indonesia</a><a href="/hi/" lang="hi">हिन्दी</a><a href="/ar/" lang="ar">العربية</a></nav>
 </footer>
-<script type="application/json" id="strings">{"lang":"ja","names":{"estj":"管理者","istj":"管理者","intp":"論理学者","istp":"職人","enfp":"キャンペーナー","entp":"討論者","estp":"起業家","entj":"指揮官","intj":"建築家","infp":"仲介者","isfp":"冒険家","esfp":"エンターテイナー","esfj":"領事","isfj":"擁護者","infj":"提唱者","enfj":"教師"},"signs":{"station":"はじまり駅","cinema":"名画座","shop":"おみやげ","cafe":"喫茶","music":"音楽"},"letters":{"E":"広がる","I":"深まる","S":"確かめる","N":"ひらめく","T":"筋道","F":"気持ち","J":"計画","P":"即興"},"comma":"、","both":"どちらも{p}","and":"{p}と{q}","result":"\u003ch3>旅の相棒は、{type}({name})\u003c/h3>\u003cp>4問だけの、今日の気分の見立てです。\u003ca href=\"{url}\">{type}を訪ねる\u003c/a>\u003c/p>","left":"\u003cp>あと{n}問で星座が完成します。{places}で待っています。\u003c/p>","left1":"\u003cp>あと1問で星座が完成します。{places}で待っています。\u003c/p>","axes":[["エネルギーのたまり方が似ている","にぎやかさと静けさ、両方の楽しみ方を知れる"],["話の入り口が似ている","細部と全体を、ふたりで見渡せる"],["決め手になるものが似ている","正しさと優しさを、持ち寄れる"],["旅の進め方が似ている","安心と寄り道が、同じ旅に入る"]]}</script>
+<script type="application/json" id="strings">{"lang":"ja","names":{"estj":"管理者","istj":"管理者","intp":"論理学者","istp":"職人","enfp":"キャンペーナー","entp":"討論者","estp":"起業家","entj":"指揮官","intj":"建築家","infp":"仲介者","isfp":"冒険家","esfp":"エンターテイナー","esfj":"領事","isfj":"擁護者","infj":"提唱者","enfj":"教師"},"signs":{"station":"はじまり駅","cinema":"名画座","shop":"おみやげ","cafe":"喫茶","music":"音楽"},"letters":{"E":"広がる","I":"深まる","S":"確かめる","N":"ひらめく","T":"筋道","F":"気持ち","J":"計画","P":"即興"},"both":"どちらも{p}","and":"{p}と{q}","result":"旅の相棒は、{type}({name})","visit":"{type}を訪ねる","axes":[["エネルギーのたまり方が似ている","にぎやかさと静けさ、両方の楽しみ方を知れる"],["話の入り口が似ている","細部と全体を、ふたりで見渡せる"],["決め手になるものが似ている","正しさと優しさを、持ち寄れる"],["旅の進め方が似ている","安心と寄り道が、同じ旅に入る"]],"go":"旅しながら診断する","cont":"旅をつづける","left":"あと{n}問で、あなたに近い住人が分かります。","note":"40問の答えから選びました。仕事や学びかたの傾向も、結果のページで読めます。","detail":"くわしい結果を見る","reset":"診断を最初からやり直しますか？"}</script>
 <script type="module" src="/assets/planet/home.js"></script>
 </body>
 </html>
